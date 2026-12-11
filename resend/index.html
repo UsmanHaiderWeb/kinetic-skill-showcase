@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Usman Haider · Payments for developers</title>
+<meta name="description" content="Usman Haider builds payment infrastructure for developers: cards, wallets and bank transfers that settle without drama.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="chev" viewBox="0 0 12 12"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="chr" viewBox="0 0 12 12"><path d="M4.5 3 7.5 6 4.5 9" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="copy" viewBox="0 0 16 16"><rect x="5" y="5" width="8.5" height="8.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M3 10.5V3.6C3 3.2 3.2 3 3.6 3h6.9" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></symbol>
+  <symbol id="mark" viewBox="0 0 24 24"><path d="M5 4h4v9.5a3 3 0 0 0 6 0V4h4v9.5a7 7 0 0 1-14 0Z" fill="currentColor"/></symbol>
+  <symbol id="hex" viewBox="0 0 24 24"><path d="M12 2.5 20.2 7.2v9.6L12 21.5 3.8 16.8V7.2Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5 16 9.8v4.4L12 16.5 8 14.2V9.8Z" fill="currentColor"/></symbol>
+  <symbol id="ring" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="12" cy="12" r="3.2" fill="currentColor"/></symbol>
+  <symbol id="bolt" viewBox="0 0 24 24"><path d="M13.5 2 5 13.5h6L10 22l9-12h-6.2Z" fill="currentColor"/></symbol>
+  <symbol id="sq" viewBox="0 0 24 24"><path d="M3 3h11v11H3Z" fill="currentColor"/><path d="M10 10h11v11H10Z" fill="none" stroke="currentColor" stroke-width="2.2"/></symbol>
+  <symbol id="leaf" viewBox="0 0 24 24"><path d="M4 20C4 9 10 4 21 3c-1 11-6 17-17 17Z" fill="currentColor"/><path d="M4 20 13 11" stroke="#000" stroke-width="1.8"/></symbol>
+  <symbol id="tri" viewBox="0 0 24 24"><path d="M12 3 22 20H2Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></symbol>
+  <symbol id="wave" viewBox="0 0 24 24"><path d="M2 14c3-6 6-6 8 0s5 6 8 0 3-4 4-4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+  <symbol id="star4" viewBox="0 0 24 24"><path d="M12 2c.7 5.2 4.8 9.3 10 10-5.2.7-9.3 4.8-10 10-.7-5.2-4.8-9.3-10-10 5.2-.7 9.3-4.8 10-10Z" fill="currentColor"/></symbol>
+  <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5" fill="currentColor"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="3.75" fill="currentColor"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="3.75" fill="currentColor"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5" fill="currentColor"/></symbol>
+  <symbol id="arc" viewBox="0 0 24 24"><path d="M3 20A9 9 0 0 1 21 20" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M8 20a4 4 0 0 1 8 0" fill="none" stroke="currentColor" stroke-width="2.6"/></symbol>
+  <symbol id="dot3" viewBox="0 0 24 24"><circle cx="5" cy="12" r="3" fill="currentColor"/><circle cx="12" cy="12" r="3" fill="currentColor" opacity=".7"/><circle cx="19" cy="12" r="3" fill="currentColor" opacity=".4"/></symbol>
+  <symbol id="flask" viewBox="0 0 20 20"><path d="M7.5 2.5h5M8.5 2.5v5L4.2 15.3a1.5 1.5 0 0 0 1.3 2.2h9a1.5 1.5 0 0 0 1.3-2.2L11.5 7.5v-5M6 12h8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="hook" viewBox="0 0 20 20"><circle cx="10" cy="5" r="2.2" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="4.5" cy="14.5" r="2.2" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="15.5" cy="14.5" r="2.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8.8 7 5.6 12.5M11.2 7l3.2 5.5M6.7 14.5h6.6" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+  <symbol id="users" viewBox="0 0 20 20"><circle cx="7" cy="6.5" r="2.4" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="13.5" cy="7.5" r="2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M2.5 16c.4-3 2.2-4.6 4.5-4.6s4.1 1.6 4.5 4.6M12 11.6c2.6-.4 4.6 1 5 4.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></symbol>
+  <symbol id="chart" viewBox="0 0 20 20"><path d="M3 3v14h14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="m6 12 3-3.5 2.5 2 4-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="ban" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m5 15 10-10" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="inbox" viewBox="0 0 20 20"><rect x="2.5" y="3.5" width="15" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M2.5 11h4l1 2h5l1-2h4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+  <symbol id="medal" viewBox="0 0 20 20"><circle cx="10" cy="7.5" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M7.5 12 7 18l3-1.6 3 1.6-.5-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+  <symbol id="globe" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M2.5 10h15M10 2.5c2.2 2.2 3 4.7 3 7.5s-.8 5.3-3 7.5c-2.2-2.2-3-4.7-3-7.5s.8-5.3 3-7.5Z" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="hand" viewBox="0 0 20 20"><path d="M6 10V4.5a1.2 1.2 0 0 1 2.4 0V9M8.4 8.5V3.2a1.2 1.2 0 0 1 2.4 0V9M10.8 8.6V4a1.2 1.2 0 0 1 2.4 0v5.2M13.2 9.2V6.5a1.2 1.2 0 0 1 2.4 0v5c0 3.6-2.4 6-5.6 6-2.4 0-3.6-1-4.8-3L3.6 11a1.2 1.2 0 0 1 2-1.3L6 10" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="server" viewBox="0 0 20 20"><rect x="2.5" y="3" width="15" height="6" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="2.5" y="11" width="15" height="6" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 6h1.5M5.5 14h1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="shield" viewBox="0 0 20 20"><path d="M10 2.5 16 5v4.5c0 4-2.6 6.8-6 8-3.4-1.2-6-4-6-8V5Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+  <symbol id="mask" viewBox="0 0 20 20"><path d="M4 9h12M5.5 9 7 4.5h6L14.5 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="6.5" cy="13.5" r="2.3" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="13.5" cy="13.5" r="2.3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8.8 13.5h2.4" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="mail" viewBox="0 0 20 20"><rect x="2.5" y="4" width="15" height="12" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m3 5.5 7 5 7-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+  <symbol id="clock" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 6v4l2.5 1.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="check" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m6.8 10.2 2.2 2.2 4.2-4.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="warn" viewBox="0 0 20 20"><path d="M10 3 18 16.5H2Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M10 8v3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="10" cy="13.8" r=".9" fill="currentColor"/></symbol>
+  <symbol id="lock" viewBox="0 0 20 20"><rect x="4" y="9" width="12" height="8.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6.8 9V6.5a3.2 3.2 0 0 1 6.4 0V9" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="up" viewBox="0 0 20 20"><path d="M10 16V4M5 9l5-5 5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="link" viewBox="0 0 20 20"><path d="M6 10h8M10 6l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 4.5h3M4 15.5h3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="brush" viewBox="0 0 20 20"><path d="m8 3 8 8-5 5-8-8Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 8h13" stroke="currentColor" stroke-width="1.5"/><path d="M17 13c1 1.4 1.5 2.3 1.5 3a1.5 1.5 0 0 1-3 0c0-.7.5-1.6 1.5-3Z" fill="currentColor"/></symbol>
+  <symbol id="code" viewBox="0 0 20 20"><path d="M7 6 3 10l4 4M13 6l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="term" viewBox="0 0 20 20"><path d="m4 6 4 4-4 4M10 14.5h6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="drop" viewBox="0 0 20 20"><path d="M10 2.5c3 3.8 5 6.6 5 9.2a5 5 0 0 1-10 0c0-2.6 2-5.4 5-9.2Z" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="gem" viewBox="0 0 20 20"><path d="M5 3.5h10L18 8l-8 9-8-9Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M2 8h16M7.5 3.5 6 8l4 9 4-9-1.5-4.5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></symbol>
+  <symbol id="snake" viewBox="0 0 20 20"><path d="M10 2.5c-3 0-3.5 1.2-3.5 2.5v2h4v1H5c-1.6 0-2.5 1.3-2.5 3.2S3.4 14 5 14h1.5v-2.2c0-1.4 1.1-2.3 2.5-2.3h3.5c1.2 0 2-.9 2-2V5c0-1.4-1.5-2.5-4.5-2.5Z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M10 17.5c3 0 3.5-1.2 3.5-2.5v-2h-4v-1H15c1.6 0 2.5-1.3 2.5-3.2S16.6 6 15 6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></symbol>
+  <symbol id="gear" viewBox="0 0 20 20"><circle cx="10" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M10 2.5v2.2M10 15.3v2.2M2.5 10h2.2M15.3 10h2.2M4.7 4.7l1.6 1.6M13.7 13.7l1.6 1.6M4.7 15.3l1.6-1.6M13.7 6.3l1.6-1.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></symbol>
+  <symbol id="cup" viewBox="0 0 20 20"><path d="M4 9h10v3.5a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4Z" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M14 10.5h1a2 2 0 0 1 0 4h-1.4M8 2.5c-1 1.3 1 2 0 3.5M11 2.5c-1 1.3 1 2 0 3.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></symbol>
+  <symbol id="cards" viewBox="0 0 20 20"><rect x="2.5" y="4.5" width="15" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M2.5 8h15M5.5 12.5h3" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="bank" viewBox="0 0 20 20"><path d="M3 8 10 3.5 17 8ZM4.5 8.5v6M8 8.5v6M12 8.5v6M15.5 8.5v6M3 16.5h14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+  <symbol id="list" viewBox="0 0 20 20"><rect x="3" y="3.5" width="14" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M6 7.5h8M6 10.5h8M6 13.5h5" stroke="currentColor" stroke-width="1.4"/></symbol>
+  <symbol id="key" viewBox="0 0 20 20"><circle cx="7" cy="12" r="3.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="m9.5 9.5 7-7M14 5l2 2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></symbol>
+  <symbol id="swap" viewBox="0 0 20 20"><path d="M6 16V4M3 7l3-3 3 3M14 4v12M11 13l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="sliders" viewBox="0 0 20 20"><path d="M3 5.5h14M3 10h14M3 14.5h14" stroke="currentColor" stroke-width="1.4"/><circle cx="7" cy="5.5" r="1.6" fill="#000" stroke="currentColor" stroke-width="1.4"/><circle cx="13" cy="10" r="1.6" fill="#000" stroke="currentColor" stroke-width="1.4"/><circle cx="8" cy="14.5" r="1.6" fill="#000" stroke="currentColor" stroke-width="1.4"/></symbol>
+  <symbol id="bars" viewBox="0 0 20 20"><path d="M4 16V9M8 16V4M12 16v-5M16 16V7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="moon" viewBox="0 0 20 20"><path d="M15.5 12.5A6.5 6.5 0 0 1 7.5 4.5a6.5 6.5 0 1 0 8 8Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+  <symbol id="sun" viewBox="0 0 20 20"><circle cx="10" cy="10" r="3" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M10 3v1.5M10 15.5V17M3 10h1.5M15.5 10H17M5 5l1 1M14 14l1 1M5 15l1-1M14 6l1-1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></symbol>
+  <symbol id="desk" viewBox="0 0 20 20"><rect x="3" y="4" width="14" height="9.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M10 13.5V16M7 16.5h6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></symbol>
+  <symbol id="phone" viewBox="0 0 20 20"><rect x="6" y="2.5" width="8" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+  <symbol id="dl" viewBox="0 0 20 20"><path d="M10 3v10M6 9.5l4 4 4-4M4 17h12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="branch" viewBox="0 0 20 20"><circle cx="6" cy="4.5" r="2" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="6" cy="15.5" r="2" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="14" cy="7" r="2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M6 6.5v7M14 9c0 3-4 3-7.5 5" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+  <symbol id="xs" viewBox="0 0 20 20"><path d="M4 4l12 12M16 4 4 16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="cat" viewBox="0 0 20 20"><path d="M4 8.5 3.5 3.5l3.5 2.5h6l3.5-2.5L16 8.5c.8 1 1 2 1 3 0 3.5-3 5.5-7 5.5s-7-2-7-5.5c0-1 .2-2 1-3Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><circle cx="7.5" cy="11.5" r=".9" fill="currentColor"/><circle cx="12.5" cy="11.5" r=".9" fill="currentColor"/></symbol>
+  <symbol id="inl" viewBox="0 0 20 20"><rect x="3" y="3" width="14" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M7 9v5M7 6.4v.1M10 14V9M10 11c0-1.3 1-2 2-2s2 .7 2 2v3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></symbol>
+  <symbol id="play" viewBox="0 0 20 20"><rect x="2.5" y="4.5" width="15" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8.5 7.8v4.4l3.6-2.2Z" fill="currentColor"/></symbol>
+  <symbol id="pkg" viewBox="0 0 20 20"><path d="M10 2.5 17 6v8l-7 3.5L3 14V6Z M3 6l7 3.5L17 6M10 9.5v8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+  <symbol id="spark" viewBox="0 0 20 20"><path d="M10 2v16M2 10h16M4.3 4.3l11.4 11.4M15.7 4.3 4.3 15.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="knot" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M10 2.5c-2 2.5-2 5 0 7.5s2 5 0 7.5M2.5 10c2.5-2 5-2 7.5 0s5 2 7.5 0" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+  <symbol id="half" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7" fill="currentColor"/><path d="M10 3a7 7 0 0 1 0 14Z" fill="#000" opacity=".35"/><circle cx="13" cy="7" r="1.6" fill="#000"/></symbol>
+</svg>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#"><svg><use href="#mark"/></svg>Usman Haider</a>
+    <nav class="nav-links">
+      <a href="#features">Features <svg><use href="#chev"/></svg></a>
+      <a href="#">Company <svg><use href="#chev"/></svg></a>
+      <a href="#">Enterprise <svg><use href="#chev"/></svg></a>
+      <a href="#">Help <svg><use href="#chev"/></svg></a>
+      <a href="#">Docs <svg><use href="#chev"/></svg></a>
+      <a href="#">AI <svg><use href="#chev"/></svg></a>
+      <a href="#">Pricing</a>
+    </nav>
+    <div class="nav-right"><a href="#">Log in</a><a class="btn-sm" href="#">Get started</a></div>
+    <button class="burger" aria-label="Menu"><i></i><i></i></button>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="hero-art" aria-hidden="true"><i class="beam"></i><i class="rib r1"></i><i class="rib r2"></i><i class="rib r3"></i></div>
+  <div class="wrap hero-in">
+    <h1 class="serif">Payments for <br>developers</h1>
+    <p class="hero-p">The calm way to get paid instead of chasing callbacks. <br>Settle cards, wallets and bank transfers at scale.</p>
+    <div class="hero-cta">
+      <a class="btn" href="#">Get started</a>
+      <a class="btn-ghost" href="#"><svg><use href="#copy"/></svg>Setup prompt</a>
+    </div>
+  </div>
+</section>
+
+<section class="logos">
+  <div class="arch" aria-hidden="true"></div>
+  <p class="logos-p">Teams of every size trust Usman Haider <br>to settle their most important payments.</p>
+  <div class="logo-grid">
+    <span><svg><use href="#hex"/></svg>NORTHWIND</span>
+    <span class="lg-b">kestrel</span>
+    <span><svg><use href="#ring"/></svg>Lumen</span>
+    <span class="lg-m"><svg><use href="#grid"/></svg>TESSEL <br>LATE_</span>
+    <span class="lg-mono"><svg><use href="#sq"/></svg>orbitly</span>
+    <span><svg><use href="#arc"/></svg>halcyon</span>
+    <span class="lg-b">QUARRYO</span>
+    <span class="lg-i"><svg><use href="#leaf"/></svg>FIELDNOTE</span>
+    <span><svg><use href="#bolt"/></svg>brightline</span>
+    <span class="lg-l"><svg><use href="#sq"/></svg>Mosaic</span>
+    <span class="lg-l"><svg><use href="#tri"/></svg>Parcel</span>
+    <span class="lg-l"><svg><use href="#wave"/></svg>Atlas</span>
+  </div>
+  <a class="more" href="#">See enterprise plans <svg><use href="#chr"/></svg></a>
+</section>
+
+<section class="sec integrate" id="features">
+  <div class="tile t-mail" aria-hidden="true"><div class="tile-glyph"><svg><use href="#cards"/></svg></div></div>
+  <h2 class="h2 center">Integrate <span class="amber">before lunch</span></h2>
+  <p class="sub center">A small, honest API so you can start taking payments in minutes. It drops <br>right into your code with SDKs for the languages you already ship in.</p>
+  <div class="sdks">
+    <button class="on"><i><svg><use href="#hex"/></svg></i><span>Node.js</span></button>
+    <button><i><svg><use href="#bolt"/></svg></i><span>Serverless</span></button>
+    <button><i><svg><use href="#gem"/></svg></i><span>Ruby</span></button>
+    <button><i><svg><use href="#snake"/></svg></i><span>Python</span></button>
+    <button><i><b>php</b></i><span>PHP</span></button>
+    <button><i><svg><use href="#term"/></svg></i><span>CLI</span></button>
+    <button><i><b>GO</b></i><span>Go</span></button>
+    <button><i><svg><use href="#gear"/></svg></i><span>Rust</span></button>
+    <button><i><svg><use href="#cup"/></svg></i><span>Java</span></button>
+    <button><i><svg><use href="#drop"/></svg></i><span>Elixir</span></button>
+    <button><i><b class="net">.NET</b></i><span>.NET</span></button>
+    <button><i><b class="brace">{ }</b></i><span>REST</span></button>
+    <button><i><b class="sm">HTTP</b></i><span>HTTP</span></button>
+  </div>
+  <div class="codebox">
+    <div class="cb-tabs">
+      <button class="on"><i><svg><use href="#hex"/></svg></i>Node.js</button>
+      <button><i>N</i>Next.js</button>
+      <button><i>R</i>Remix</button>
+      <button><i><svg><use href="#tri"/></svg></i>Nuxt</button>
+      <button><i>ex</i>Express</button>
+      <button><i><svg><use href="#drop"/></svg></i>Hono</button>
+      <button><i>※</i>Redwood</button>
+      <button><i><svg><use href="#ring"/></svg></i>Bun</button>
+      <button><i>▴</i>Astro</button>
+      <span class="cb-copy"><svg><use href="#list"/></svg></span>
+    </div>
+<pre class="cb-code"><span class="ln">1</span><span class="k">import</span> { <b>Ledger</b> } <span class="k">from</span> <s>'usman-pay'</s>;
+<span class="ln">2</span>
+<span class="ln">3</span><span class="k">const</span> <b>ledger</b> = <span class="k">new</span> <span class="k">Ledger</span>(<s>'uh_xxxxxxxxx'</s>);
+<span class="ln">4</span>
+<span class="ln">5</span>(<span class="k">async</span> <span class="k">function</span>() {
+<span class="ln">6</span>  <span class="k">const</span> { <b>data</b>, <b>error</b> } = <span class="k">await</span> <b>ledger</b>.<b>payments</b>.<b>create</b>({
+<span class="ln">7</span>    <b>amount:</b> <s>'2500'</s>,
+<span class="ln">8</span>    <b>currency:</b> <s>'PKR'</s>,
+<span class="ln">9</span>    <b>method:</b> <s>'wallet'</s>,
+<span class="ln">10</span>    <b>reference:</b> <s>'order_1042'</s>
+<span class="ln">11</span>  });
+<span class="ln">12</span>
+<span class="ln">13</span>  <span class="k">if</span> (<b>error</b>) {
+<span class="ln">14</span>    <span class="k">return</span> <b>console</b>.<b>log</b>(<b>error</b>);
+<span class="ln">15</span>  }
+<span class="ln">16</span>
+<span class="ln">17</span>  <b>console</b>.<b>log</b>(<b>data</b>);
+<span class="ln">18</span>})();</pre>
+    <div class="cb-foot"><a href="#"><svg><use href="#branch"/></svg>View the source</a><a href="#"><svg><use href="#dl"/></svg>Download ZIP</a></div>
+  </div>
+</section>
+
+<section class="sec dx">
+  <div class="wrap">
+    <h2 class="h2">Honest tooling <br>for people who ship</h2>
+    <p class="sub">I am an engineer who loves building tools for other engineers. <br>My goal is to build the payments platform I always wished I had — one that <em>just settles</em>.</p>
+    <div class="duo">
+      <article class="fcard">
+        <div class="fc-vis v-test">
+          <div class="sendbar"><span class="pill g">Paid</span><span class="sb-to">buyer@usmanhaider.dev <svg><use href="#chev"/></svg></span><span class="sb-btn"><svg><use href="#lock"/></svg>Charge</span></div>
+          <div class="http">
+            <p>HTTP 200:  { "id": <s>"f3c9ae6f-1ba0-4e98-8e31-a0be752e1ccd"</s> }</p>
+            <p>HTTP 200:  { "id": <s>"13359f77-466e-436d-9cb2-ff0b0c9a8af4"</s> }</p>
+            <p>HTTP 200:  { "id": <s>"c3be1838-b80e-457a-9fc5-3abf49c3b33e"</s> }</p>
+            <p>HTTP 200:  { "id": <s>"a08045a6-122a-4e16-ace1-aa81df4278ac"</s> }</p>
+          </div>
+        </div>
+        <div class="fc-txt">
+          <svg class="fc-ic"><use href="#flask"/></svg>
+          <h3>Sandbox mode</h3>
+          <p>Simulate payments and experiment with the API without the risk of accidentally charging real cards from real people.</p>
+          <a href="#">Learn more</a>
+        </div>
+      </article>
+      <article class="fcard">
+        <div class="fc-vis v-hooks">
+          <div class="tl">
+            <div class="tl-row"><span class="tl-ic ok"><svg><use href="#check"/></svg></span><span class="pill g">Settled</span><span class="tl-time"><svg><use href="#clock"/></svg>Dec 10  02:32:00</span></div>
+            <div class="tl-line"><span>from</span><b>sara.malik@mail.com</b><span>with item</span><b>Spring pass</b></div>
+            <div class="tl-line"><span>via</span><b><i class="sw a"></i>Wallet</b><span>paid on</span><b><i class="sw b"></i>Android</b></div>
+            <div class="tl-row tl2"><span class="tl-ic bad"><svg><use href="#warn"/></svg></span><span class="pill r">Declined</span><span class="tl-time"><svg><use href="#clock"/></svg>Dec 10  02:31:39</span></div>
+            <div class="tl-line"><span>from</span><b>omar.farooq@mail.com</b><span>with reason</span><b>Limit</b></div>
+            <div class="tl-line"><span>via</span><b><i class="sw a"></i>Card</b><span>paid on</span><b><i class="sw b"></i>iPhone 15</b></div>
+          </div>
+        </div>
+        <div class="fc-txt">
+          <svg class="fc-ic"><use href="#hook"/></svg>
+          <h3>Signed webhooks</h3>
+          <p>Get real-time notifications straight to your server. Every time a payment is captured, refunded, settled, or disputed.</p>
+          <a href="#">Learn more</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec mcp">
+  <h2 class="h2 center">Full account control <br>through MCP</h2>
+  <p class="sub center">Connect any MCP client to Usman Haider and let your agents run your account.</p>
+  <div class="cta-row">
+    <a class="btn" href="#">Connect your agent <svg><use href="#chr"/></svg></a>
+    <span class="urlbox">https://mcp.usmanhaider.dev/mcp <svg><use href="#copy"/></svg></span>
+  </div>
+  <div class="wrap mcp-grid">
+    <div class="win w-term">
+      <div class="dots"><i></i><i></i><i></i></div>
+      <div class="agent"><span class="pix"></span>Agent CLI</div>
+      <div class="prompt"><span>$</span> Refund order 1042<svg><use href="#up"/></svg></div>
+    </div>
+    <span class="bridge"><svg><use href="#link"/></svg></span>
+    <div class="win w-tbl">
+      <div class="dots"><i></i><i></i><i></i></div>
+      <div class="tbl-head"><b>Payments</b><span class="seg"><i class="on">Incoming</i><i>Outgoing</i></span></div>
+      <div class="tbl">
+        <div class="th"><span>Customer</span><span>Status</span><span>Item</span><span>Paid</span></div>
+        <div class="tr"><span class="ava c1"><svg><use href="#cards"/></svg></span><span class="em">sara@northwind.io</span><span class="tag t-blue">Captured</span><span class="sj">Spring pass</span><span class="ago">4 minutes ago</span></div>
+        <div class="tr"><span class="ava c2"><svg><use href="#cards"/></svg></span><span class="em">hamza@mail.c...</span><span class="tag t-green">Settled</span><span class="sj">Team ticket</span><span class="ago">12 minutes ago</span></div>
+        <div class="tr"><span class="ava c3"><svg><use href="#cards"/></svg></span><span class="em">ali@kestrel.c...</span><span class="tag t-violet">Pending</span><span class="sj">Workshop seat</span><span class="ago">1 hour ago</span></div>
+        <div class="tr"><span class="ava c4"><svg><use href="#cards"/></svg></span><span class="em">zara@mail.com</span><span class="tag t-red">Refunded</span><span class="sj">Early bird ...</span><span class="ago">2 hours ago</span></div>
+      </div>
+    </div>
+  </div>
+  <p class="works">Works with any agent you use</p>
+  <div class="agents"><svg><use href="#spark"/></svg><svg><use href="#pkg"/></svg><svg><use href="#knot"/></svg><svg><use href="#half"/></svg><svg><use href="#star4"/></svg></div>
+</section>
+
+<section class="sec editor">
+  <div class="tile t-sphere" aria-hidden="true"><div class="orb"></div></div>
+  <h2 class="h2 center">Build checkouts in a calm editor</h2>
+  <p class="sub center">A modern builder that makes it easy for anyone to set up, style, and share checkouts. <br>Visually lay out your page and change the look by adding custom styles.</p>
+  <div class="ed">
+    <div class="ed-bar">
+      <span class="ed-styles"><svg><use href="#brush"/></svg>Styles</span>
+      <span class="ed-title">Spring Market Checkout</span>
+      <span class="ed-r"><svg><use href="#clock"/></svg>a day ago<i class="ed-test">Test</i><i class="ed-send">Publish</i></span>
+    </div>
+    <div class="ed-mail">
+      <div class="em-row"><span>Seller</span><b>usman@haider.dev</b></div>
+      <div class="em-row"><span>For</span><b class="chip"><svg><use href="#users"/></svg>Ticket holders</b></div>
+      <div class="em-row"><span>Title</span><b>Spring Market Pass</b></div>
+      <div class="em-banner" aria-hidden="true"><i class="bb b1"></i><i class="bb b2"></i><i class="bb b3"></i><span class="disc"><i></i><i></i><i></i></span></div>
+      <div class="em-body">Press '/' for commands</div>
+    </div>
+  </div>
+</section>
+
+<section class="sec beyond">
+  <div class="wrap">
+    <h2 class="h2">Go beyond checkout</h2>
+    <p class="sub">Group and understand your customers in a simple and intuitive way. <br>Straightforward reports and reconciliation tools that help you settle with confidence.</p>
+    <div class="duo">
+      <article class="fcard">
+        <div class="fc-vis v-aud">
+          <div class="aud">
+            <div class="aud-top"><span class="aud-ic"><svg><use href="#users"/></svg></span><div><small>Segment</small><b>Returning buyers <svg><use href="#chev"/></svg></b></div></div>
+            <div class="aud-stats">
+              <div><small>ALL CUSTOMERS</small><span>1,034</span></div>
+              <div><small>CHURNED</small><span>5</span></div>
+              <div><small>METRICS</small><i class="spark"></i></div>
+              <div><small>SEGMENT</small><span class="idchip">a91</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="fc-txt">
+          <svg class="fc-ic"><use href="#users"/></svg>
+          <h3>Customer records</h3>
+          <p>Import your buyers in minutes, regardless of how many you have. Get full visibility of each customer and their payment history.</p>
+          <a href="#">Learn more</a>
+        </div>
+      </article>
+      <article class="fcard">
+        <div class="fc-vis v-ana">
+          <div class="ana a1">
+            <i class="glow"></i>
+            <small>SUCCESS RATE</small><span class="big">98%</span>
+            <p><i class="d g"></i>Settled<b>3,204</b></p>
+            <p><i class="d r"></i>Failed<b>60</b></p>
+          </div>
+          <div class="ana a2">
+            <small>REFUNDS</small><span class="big">41%</span>
+            <p><i class="d c"></i>Partial<b></b></p>
+            <p><i class="d m"></i>Full<b></b></p>
+          </div>
+        </div>
+        <div class="fc-txt">
+          <svg class="fc-ic"><use href="#chart"/></svg>
+          <h3>Settlement analytics</h3>
+          <p>Unlock clear insights and understand exactly how your money moves from the first charge to the final payout.</p>
+          <a href="#">Learn more</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec react">
+  <div class="tile t-atom" aria-hidden="true"><div class="atom"><i></i><i></i><i></i><b></b></div></div>
+  <h2 class="h2 center">Design receipts using React</h2>
+  <p class="sub center">Create clean receipts without having to fight &lt;table&gt; layouts and inline CSS. <br>Powered by an open source component kit that I maintain.</p>
+  <div class="cta-row">
+    <a class="btn" href="#">Get started <svg><use href="#chr"/></svg></a>
+    <a class="btn-ghost" href="#">Read the docs <svg><use href="#chr"/></svg></a>
+  </div>
+  <div class="wrap">
+    <div class="ide">
+      <div class="ide-bar"><span class="lights"><i></i><i></i><i></i></span><span class="ide-tools"><span><svg><use href="#desk"/></svg><svg><use href="#phone"/></svg></span><span><svg><use href="#moon"/></svg><svg><use href="#sun"/></svg></span></span></div>
+      <div class="ide-body">
+        <ul class="files">
+          <li class="on"><i>TS</i>receipt-paid.tsx</li>
+          <li><i>TS</i>refund-issued.tsx</li>
+          <li><i>TS</i>payout-sent.tsx</li>
+          <li><i>TS</i>weekly-summary.tsx</li>
+        </ul>
+<pre class="ide-code"><span class="ln">1</span><span class="k">import</span> {
+<span class="ln">2</span>  <b>Body</b>,
+<span class="ln">3</span>  <b>Button</b>,
+<span class="ln">4</span>  <b>Column</b>,
+<span class="ln">5</span>  <b>Container</b>,
+<span class="ln">6</span>  <b>Head</b>,
+<span class="ln">7</span>  <b>Heading</b>,
+<span class="ln">8</span>  <b>Hr</b>,
+<span class="ln">9</span>  <b>Html</b>,
+<span class="ln">10</span>  <b>Img</b>,
+<span class="ln">11</span>  <b>Link</b>,
+<span class="ln">12</span>  <b>Preview</b>,
+<span class="ln">13</span>  <b>Row</b>,
+<span class="ln">14</span>  <b>Section</b>,
+<span class="ln">15</span>  <b>Text</b>,
+<span class="ln">16</span>  <b>Tailwind</b>,
+<span class="ln">17</span>} <span class="k">from</span> 'receipt-kit';
+<span class="ln">18</span><span class="k">import</span> <span class="k">*</span> <span class="k">as</span> <b>React</b> <span class="k">from</span> 'react';
+<span class="ln">19</span>
+<span class="ln">20</span><span class="k">const</span> <b>ReceiptPaid</b> = ({
+<span class="ln">21</span>  <b>customer</b> = 'Sara',
+<span class="ln">22</span>  <b>store</b> = 'NORTHWIND',
+<span class="ln">23</span>}: <b>ReceiptPaidProps</b>) <span class="k">=&gt;</span> {
+<span class="ln">24</span>  <span class="k">const</span> <b>previewText</b> = `Thanks for your order, ${customer}!`;
+<span class="ln">25</span>
+<span class="ln">26</span>  <span class="k">return</span> (
+<span class="ln">27</span>    <span class="k">&lt;Html&gt;</span>
+<span class="ln">28</span>      <span class="k">&lt;Head /&gt;</span>
+<span class="ln">29</span>      <span class="k">&lt;Preview&gt;</span>{<b>previewText</b>}<span class="k">&lt;/Preview&gt;</span>
+<span class="ln">30</span>      <span class="k">&lt;Tailwind&gt;</span>
+<span class="ln">31</span>        <span class="k">&lt;Body</span> className="bg-white my-auto mx-auto font-sans"&gt;
+<span class="ln">32</span>          <span class="k">&lt;Container</span> className="my-10 mx-auto p-5 w-[465px]"&gt;
+<span class="ln">33</span>            <span class="k">&lt;Section</span> className="mt-8"&gt;
+<span class="ln">34</span>              <span class="k">&lt;Img</span>
+<span class="ln">35</span>                src={`${baseUrl}/static/store-logo.png`}
+<span class="ln">36</span>                width="80"
+<span class="ln">37</span>                height="80"
+<span class="ln">38</span>                alt="Store logo"
+<span class="ln">39</span>                className="my-0 mx-auto"
+<span class="ln">40</span>              /&gt;</pre>
+        <div class="preview">
+          <span class="pv-logo"></span>
+          <h4>Thanks for your order, <b>Sara</b>!</h4>
+          <p>Hello Sara,</p>
+          <p>Your payment to <b>NORTHWIND</b> has settled. Your pass is attached below, and you can show the QR code at the gate.</p>
+          <span class="pv-btn">View receipt</span>
+          <p>Cheers, <br>The NORTHWIND Team</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec reach">
+  <div class="arch wide" aria-hidden="true"></div>
+  <div class="wrap">
+    <h2 class="h2">Settle money, not <br>support tickets</h2>
+    <div class="feats">
+      <div class="ft"><svg><use href="#ban"/></svg><h4>Proactive fraud screening</h4><p>Be the first to know when a card looks risky, with <u>velocity checks</u> and <u>device signals</u> scored on every attempt before it ever reaches the bank.</p></div>
+      <div class="ft"><svg><use href="#inbox"/></svg><h4>Faster time to payout</h4><p>Route payments through the rail closest to your buyers. Cut settlement delays across cards, wallets, bank transfers and instant QR.</p></div>
+      <div class="ft"><svg><use href="#medal"/></svg><h4>Build trust with 3-D Secure</h4><p>Show buyers a familiar check at the right moment with <u>3DS</u>. Get guidance on <u>SCA</u> rules - the payment version of a seatbelt for your store.</p></div>
+      <div class="ft"><svg><use href="#globe"/></svg><h4>Managed bank routing</h4><p>Get fully managed acquirer routing that warms up and fails over based on your volume and success rates, no manual switching.</p></div>
+      <div class="ft"><svg><use href="#hand"/></svg><h4>Dynamic retry schedule</h4><p>Stop charging buyers who already paid or cancelled, and stay in line with standards like the <u>PCI DSS</u> and others.</p></div>
+      <div class="ft"><svg><use href="#globe"/></svg><h4>Callback and ledger monitoring</h4><p>Monitor your gateway callbacks for any errors or regressions. Be told about every mismatch that could hurt your books.</p></div>
+      <div class="ft"><svg><use href="#server"/></svg><h4>Verify every webhook</h4><p>Protect your ledger by verifying that each event is genuine. Secure your server with <u>HMAC</u> and <u>replay</u> checks.</p></div>
+      <div class="ft"><svg><use href="#shield"/></svg><h4>Battle-tested infrastructure</h4><p>Rely on a platform that has moved real money for real events, with idempotent writes across every gateway.</p></div>
+      <div class="ft"><svg><use href="#mask"/></svg><h4>Prevent double charges</h4><p>Avoid duplicate captures by locking each order with <u>idempotency</u> keys and telling gateways how to treat repeat calls.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec quote">
+  <div class="arch small" aria-hidden="true"></div>
+  <span class="q-badge"><svg><use href="#hex"/></svg></span>
+  <blockquote>Usman Haider is transforming payments for developers. <br>Simple interface, easy integrations, handy <br>dashboards. What else could we ask for.</blockquote>
+  <div class="q-by"><span class="q-av">HQ</span><div><b>Hamza Qureshi</b><small>CTO at Northwind</small></div></div>
+</section>
+
+<section class="sec control">
+  <div class="tile t-globe" aria-hidden="true"><div class="gl"></div></div>
+  <h2 class="h2 center">Everything in plain sight</h2>
+  <p class="sub center">All the features you need to run your payments, troubleshoot with detailed <br>logs, and protect your merchant reputation – without the friction.</p>
+  <div class="wrap">
+    <div class="ctabs">
+      <button class="on"><i><svg><use href="#bars"/></svg></i>Clear analytics</button>
+      <button><i><svg><use href="#mail"/></svg></i>Every request logged</button>
+      <button><i><svg><use href="#globe"/></svg></i>Bank reconciliation</button>
+    </div>
+    <div class="dash">
+      <aside class="side">
+        <div class="ws"><span class="ws-l"><svg><use href="#mark"/></svg></span>Usman Haider<i>Pro</i><svg class="ws-c"><use href="#chev"/></svg></div>
+        <ul>
+          <li><svg><use href="#cards"/></svg>Payments</li>
+          <li><svg><use href="#inbox"/></svg>Payouts</li>
+          <li><svg><use href="#users"/></svg>Customers</li>
+          <li class="on"><svg><use href="#bars"/></svg>Metrics</li>
+          <li><svg><use href="#bank"/></svg>Banks</li>
+          <li><svg><use href="#list"/></svg>Logs</li>
+          <li><svg><use href="#key"/></svg>API Keys</li>
+          <li><svg><use href="#swap"/></svg>Webhooks</li>
+          <li><svg><use href="#sliders"/></svg>Settings</li>
+        </ul>
+        <div class="me"><i>Y</i>you@domain....<span>···</span></div>
+      </aside>
+      <div class="dmain">
+        <div class="dtop"><span>Help</span><span>Docs</span><span class="fb"><svg><use href="#list"/></svg>Feedback</span></div>
+        <h5>Metrics</h5>
+        <div class="mcards">
+          <div class="mc"><small>SUCCESS RATE</small><b>Good</b><p><i class="d bl"></i>Attempted<em>29,486</em><span>100%</span></p><p><i class="d g"></i>Settled<em>29,486</em><span>100%</span></p></div>
+          <div class="mc"><small>REPUTATION</small><b>Good</b><p><i class="d r"></i>Declined<em>546</em><span>1.85%</span></p><p><i class="d y"></i>Disputed<em>2</em><span>0.01%</span></p></div>
+          <div class="mc"><small>REFUNDS</small><b>Low</b><p><i class="d v"></i>Partial<em>0</em><span>0%</span></p><p><i class="d gr"></i>Full<em>137</em><span>0.46%</span></p></div>
+        </div>
+        <div class="chartc">
+          <small>SETTLED PAYMENTS</small><b>29,486</b>
+          <svg class="lc" viewBox="0 0 862 180" preserveAspectRatio="none"><defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22c55e" stop-opacity=".16"/><stop offset="1" stop-color="#22c55e" stop-opacity="0"/></linearGradient></defs><path d="M0 62 139 76 300 37 565 57 805 21 862 55V180H0Z" fill="url(#lg)"/><path d="M0 62 139 76 300 37 565 57 805 21 862 55" fill="none" stroke="#3fb96b" stroke-width="1.5"/><path d="M0 95H862" stroke="#3a3a3a" stroke-dasharray="3 3"/></svg>
+          <div class="yax"><span>6k</span><span>4.5k</span><span class="w">3k</span><span>2k</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec voices">
+  <h2 class="h2 center">Trusted by teams who ship</h2>
+  <p class="sub center">Usman Haider is behind calm checkout experiences that let organizers sell out, <br>help small businesses get paid, and keep money moving for teams and individuals.</p>
+  <div class="vrow">
+    <figure class="vc"><blockquote>"I want tools that feel stable, well thought out, and aligned with the standards we hold across our stack. This one meets those standards. It lets our team stay focused on building the larger platform instead of getting pulled into the overhead that usually comes with legacy payment plumbing."</blockquote><figcaption><span class="av2"><i class="i1">N</i><i class="i2">AR</i></span><div><b>Ayesha Rahman</b><small>VP of Engineering at Northwind</small></div></figcaption></figure>
+    <figure class="vc"><blockquote>"Working with Usman has been a great experience. He made sure we could focus on what we do best—running our events and growing our audience."</blockquote><figcaption><span class="av2"><i class="i3">K</i><i class="i2">BA</i></span><div><b>Bilal Ahmed</b><small>CEO of Kestrel</small></div></figcaption></figure>
+    <figure class="vc"><blockquote>"Switching to this from our old gateway was a real improvement in how we handle money. We began with a small test - ticket sales for a single weekend. Within 30 minutes, we were live."</blockquote><figcaption><span class="av2"><i class="i4">L</i><i class="i2">MK</i></span><div><b>Maryam Khan</b><small>Founder &amp; CEO of Lumen</small></div></figcaption></figure>
+  </div>
+</section>
+
+<section class="final">
+  <h2 class="serif">Payments, sorted. <br>Available today.</h2>
+  <a class="btn" href="#">Get started <svg><use href="#chr"/></svg></a>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="foot-glow" aria-hidden="true"></div>
+  <div class="wrap foot-in">
+    <div class="f-left">
+      <p class="addr">Gulberg III, Lahore 54660 <br>Pakistan · Remote worldwide</p>
+      <div class="socials"><a href="#" aria-label="X"><svg><use href="#xs"/></svg></a><a href="#" aria-label="Source"><svg><use href="#cat"/></svg></a><a href="#" aria-label="Network"><svg><use href="#inl"/></svg></a><a href="#" aria-label="Video"><svg><use href="#play"/></svg></a></div>
+      <span class="status"><i></i>All systems operational</span>
+      <p class="copy">© 2026 Usman Haider</p>
+    </div>
+    <div class="f-col"><h6>Features</h6><a href="#">Payments</a><a href="#">Customers</a><a href="#">Payouts</a><a href="#">Refunds</a><a href="#">Wallets</a><a href="#">Receipts</a><a href="#">Webhooks</a><a href="#">Bank routing</a></div>
+    <div class="f-col"><h6>Resources</h6><a href="#">Changelog</a><a href="#">Pricing</a><a href="#">Enterprise</a><a href="#">Security</a><a href="#">Compliance</a><a href="#">Privacy</a><a href="#">Brand</a></div>
+    <div class="f-col"><h6>Company</h6><a href="#">About</a><a href="#">Writing</a><a href="#">Hire me</a><a href="#">Talks</a><a href="#">Clients</a><a href="#">Now</a><a href="#">Principles</a></div>
+    <div class="f-col"><h6>Help</h6><a href="#">Support</a><a href="#">Status</a><a href="#">Migrate</a><a href="#">Guides</a><a href="#">Legal</a></div>
+    <div class="f-col"><h6>Community</h6><a href="#">Events</a><a href="#">Newsletter</a><a href="#">Open source</a><a href="#">Wallpapers</a></div>
+  </div>
+</footer>
+<script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latchkey</title>
+<meta name="description" content="Latchkey by Usman Haider: sign-in, sessions, users and teams for modern apps.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 24 24"><path d="M12 2.5a9.5 9.5 0 1 0 6.7 16.2l-3-3A5.3 5.3 0 1 1 15.7 8.3l3-3A9.5 9.5 0 0 0 12 2.5Z" fill="currentColor"/><circle cx="12" cy="12" r="2.6" fill="currentColor"/></symbol>
+  <symbol id="chev" viewBox="0 0 12 12"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="tri" viewBox="0 0 8 8"><path d="M2 1.2v5.6L6.6 4z" fill="currentColor"/></symbol>
+  <symbol id="key" viewBox="0 0 16 16"><circle cx="5.5" cy="10.5" r="3" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M7.7 8.3 13.5 2.5M11.5 4.5l1.8 1.8M10 6l1.4 1.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></symbol>
+  <symbol id="bldg" viewBox="0 0 16 16"><path d="M2.5 14V3.5l6-1.5V14M8.5 6h5v8M1.5 14h13M4.5 5.5h2M4.5 8h2M4.5 10.5h2M10.5 8.5h1M10.5 11h1" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></symbol>
+</svg>
+
+<div class="topbar"><div class="topbar-in"><span>Set up Latchkey with your coding agent</span><i></i><a href="#agents">Get the agent kit <svg class="tri"><use href="#tri"/></svg></a></div></div>
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="#"><svg><use href="#logo"/></svg>latchkey</a>
+    <span class="nav-sep"></span>
+    <nav class="nav-links">
+      <a href="#">Product <svg><use href="#chev"/></svg></a>
+      <a href="#">Docs <svg><use href="#chev"/></svg></a>
+      <a href="#">Updates <svg><use href="#chev"/></svg></a>
+      <a href="#">Company <svg><use href="#chev"/></svg></a>
+      <a href="#">Agents <svg><use href="#chev"/></svg></a>
+      <a href="#">Pricing</a>
+    </nav>
+    <div class="nav-right"><a href="#">Sign in</a><a href="#">Sign up</a></div>
+    <button class="burger" aria-label="Menu"><i></i><i></i></button>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap hero-top">
+    <div>
+      <h1>The whole user layer, <br>ready on day one</h1>
+      <p class="lead">Not just tokens. Accounts, sessions and teams, done for you.</p>
+    </div>
+    <div class="prompt">
+      <span class="aglist"><b class="a1"></b><b class="a2"></b><b class="a3"></b><b class="a4"></b></span>
+      <button class="btn-dark">Copy prompt</button>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="show">
+      <div class="show-tabs">
+        <button class="on"><i></i>User sign-in</button>
+        <button><i></i>Teams &amp; orgs</button>
+        <button><i></i>Enterprise SSO</button>
+        <button><i></i>Agent access</button>
+      </div>
+      <div class="show-stage">
+        <div class="ghost g-top">Have an account already? <b>Sign in</b></div>
+        <div class="ghost g-left1">
+          <div class="gl-row" style="top:48px">Phone</div>
+          <div class="gl-row" style="top:100px">+1 (555) 014-2290</div>
+          <div class="gl-row" style="top:128px">+ Add a phone number</div>
+          <div class="gl-row" style="top:180px">Passkey &middot; mara.okafor@example.com</div>
+          <div class="gl-row" style="top:208px">+ Link an account</div>
+        </div>
+        <div class="ghost g-left2"><h4>Pick an account</h4><p>Choose the account you want to keep using.</p><span>Personal account</span></div>
+        <div class="ghost g-right1"></div>
+        <div class="ghost g-right2"><h4>Sign in to Latchkey</h4><p>Welcome back. Sign in to carry on.</p><div class="gb"></div><div class="gb"></div><span>Email address</span><div class="gb"></div></div>
+        <div class="authcard">
+          <div class="ac-body">
+            <h3>Make an account</h3>
+            <p class="ac-sub">Good to see you. Add a few details to get going.</p>
+            <button class="ac-btn"><svg><use href="#key"/></svg>Continue with a passkey<em>Last used</em></button>
+            <button class="ac-btn"><svg><use href="#bldg"/></svg>Continue with work SSO</button>
+            <div class="ac-or"><span>or</span></div>
+            <label>Email address</label>
+            <div class="ac-in">you@company.com</div>
+            <label>Password</label>
+            <div class="ac-in">At least 12 characters</div>
+            <button class="ac-go">Continue <svg><use href="#tri"/></svg></button>
+          </div>
+          <div class="ac-foot">Have an account already? <b>Sign in</b></div>
+        </div>
+      </div>
+      <div class="subtabs"><button class="on"><i></i>Sign-in screens</button><button><i></i>Account menu</button><button><i></i>Profile page</button></div>
+    </div>
+  </div>
+
+  <div class="wrap logos">
+    <span class="lg lg1"><svg viewBox="0 0 24 24"><path d="M4 4v16M7 4v16M10 4v16M13 4v16M16 6v12M19 8v8" stroke="currentColor" stroke-width="1.4"/></svg>Halcyon</span>
+    <span class="lg lg2"><svg viewBox="0 0 24 24"><path d="M3 9 9 3h6l6 6-9 11z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/></svg>brightloop</span>
+    <span class="lg lg3"><svg viewBox="0 0 24 24"><path d="M4 16c3-6 5-6 7 0s4 6 9-8M4 10c2-4 4-4 6 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Quarrytide</span>
+    <span class="lg lg4">ostrava</span>
+    <span class="lg lg5"><svg viewBox="0 0 24 24"><path d="M4 4h4v4H4zM12 4h4v4h-4zM8 8h4v4H8zM16 8h4v4h-4zM4 12h4v4H4zM12 12h4v4h-4zM8 16h4v4H8z" fill="currentColor"/></svg>Fernhill</span>
+  </div>
+</section>
+
+<section class="dark d1">
+  <div class="tab-down"></div>
+  <div class="d1-art" aria-hidden="true">
+    <div class="circuit"></div>
+    <div class="beam"></div>
+  </div>
+  <div class="wrap center-head">
+    <p class="eyebrow violet">Sign-in and security</p>
+    <h2>Login that grows with you</h2>
+    <p class="sub">Tired of rewriting your login every time the rules change? <br>Latchkey tracks new standards and ships them before you ask.</p>
+    <a class="more" href="#">See every sign-in method <svg><use href="#tri"/></svg></a>
+  </div>
+  <div class="wrap">
+    <div class="fgrid">
+      <article class="fc c-mfa">
+        <div class="art"><div class="otp"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+        <h3>Two-step verification</h3>
+        <p>People turn on their own second factor, and we check it automatically on every sign-in.</p>
+      </article>
+      <article class="fc c-sess top">
+        <h3>Session control</h3>
+        <p>Latchkey runs the whole session lifecycle, from live device lists and activity checks to one-click sign-out.</p>
+        <div class="art">
+          <div class="hexframe"></div>
+          <div class="device">
+            <div class="laptop"></div>
+            <div class="dv-row">Device</div><div class="dv-row">Browser</div><div class="dv-row">Location</div>
+            <div class="dv-out">Sign out of device</div>
+          </div>
+        </div>
+      </article>
+      <article class="fc c-otp">
+        <div class="art">
+          <div class="phone"><b class="lock"></b>
+            <div class="apps"><span><i class="ic-call"></i>Call</span><span><i class="ic-msg"><em>1</em></i>Messages</span><span><i class="ic-note"></i>Notes</span><span><i class="ic-tv"></i>Video</span></div>
+          </div>
+        </div>
+        <h3>One-time codes by email and SMS</h3>
+        <p>Quick, dependable one-time codes with built-in limits that stop guessing attacks.</p>
+      </article>
+      <article class="fc c-fraud top">
+        <h3>Fake sign-up blocking</h3>
+        <p>Cut throwaway sign-ups and free-trial farming by rejecting disposable inbox domains and stopping people who reuse one address with the &ldquo;+&rdquo; trick.</p>
+        <div class="art">
+          <div class="alert"><span class="spin"></span>Suspicious sign-ups flagged<em>14:09</em></div>
+          <div class="trail"><i></i><i></i><i></i><i></i></div>
+        </div>
+      </article>
+      <article class="fc c-social">
+        <div class="art">
+          <div class="wires"></div>
+          <span class="node n1"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="2" fill="currentColor"/></svg></span>
+          <span class="node n2"><svg viewBox="0 0 20 20"><rect x="4" y="4" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 7v6M8 7l4 6V7" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></span>
+          <span class="hub"><svg viewBox="0 0 32 32"><path d="M9 22h15a5 5 0 0 0 .6-10A7 7 0 0 0 11 13a4.5 4.5 0 0 0-2 9Z" fill="currentColor"/></svg></span>
+          <span class="node n3"><svg viewBox="0 0 20 20"><path d="M10 4 16 16H4Z" fill="currentColor"/></svg></span>
+          <span class="node n4"><svg viewBox="0 0 20 20"><path d="M5 6l5-3 5 3-5 3zM5 12l5-3 5 3-5 3z" fill="currentColor"/></svg></span>
+        </div>
+        <h3>Social login</h3>
+        <p>Turn on one-tap login with the accounts people already have. Twenty-plus providers and counting.</p>
+      </article>
+      <article class="fc c-magic top">
+        <h3>Email links</h3>
+        <p>Let people in with one tap from their inbox and keep junk sign-ups out at the same time.</p>
+        <div class="art">
+          <div class="codewall"></div>
+          <div class="token">Qm7TzrB4kLwpe</div>
+          <div class="dome"></div>
+          <div class="avatar-card"><svg viewBox="0 0 40 48"><circle cx="20" cy="17" r="8" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M5 46c1-10 7-15 15-15s14 5 15 15" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></div>
+          <div class="who"><b>Rhea Daniels</b><span>r.daniels@example.com</span></div>
+        </div>
+      </article>
+      <article class="fc c-sec">
+        <div class="art"><div class="vline"></div><div class="fp"><svg viewBox="0 0 40 40"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 30c-2-3-3-6-3-10a11 11 0 0 1 22 0"/><path d="M16 33c-2-4-3-8-3-13a7 7 0 0 1 14 0c0 3 0 5-1 8"/><path d="M20 20c0 5 1 9 4 13"/><path d="M31 25c0 2-1 5-2 7"/></g></svg></div></div>
+        <h3>Hardened by default</h3>
+        <p>Independent audits and regular penetration tests back every release, and the reports are yours on request.</p>
+      </article>
+      <article class="fc c-bot">
+        <div class="art"><div class="radar"><b></b><i style="left:28%;top:52%"></i><i style="left:42%;top:70%"></i><i style="left:58%;top:35%"></i><i style="left:66%;top:62%"></i><i style="left:78%;top:30%"></i><i style="left:20%;top:72%"></i><i style="left:52%;top:88%"></i></div></div>
+        <h3>Bot screening</h3>
+        <p>Spot scripted sign-ups early with models that keep retraining on fresh attack traffic.</p>
+      </article>
+      <article class="fc c-pw">
+        <div class="art"><div class="slab"><i></i></div><div class="keyhole"><svg viewBox="0 0 40 40"><circle cx="20" cy="15" r="4" fill="currentColor"/><path d="M18 17h4l1.5 12h-7z" fill="currentColor"/></svg></div></div>
+        <h3>Passwords</h3>
+        <p>Classic password login done right, with leaked-password checks and painless account recovery.</p>
+      </article>
+      <article class="fc c-api top wide">
+        <h3>API keys</h3>
+        <p>Give every customer scoped, revocable API keys without building <br>the plumbing or the settings screen yourself.</p>
+        <div class="art">
+          <div class="laptop2"></div>
+          <div class="authbox"><span class="spin"></span>Verifying&hellip;</div>
+          <div class="racks"><div class="rack"><i></i><b></b><s></s><u></u></div><div class="rack"><i></i><b></b><s></s><u></u></div><div class="rack"><i></i><b></b><s></s><u></u></div></div>
+          <div class="cables"></div>
+        </div>
+      </article>
+      <article class="fc c-cli top">
+        <h3>Latchkey CLI</h3>
+        <p>Your coding agent can set up Latchkey straight from the terminal. No dashboards to click, no keys to paste.</p>
+        <div class="art">
+          <div class="term"></div>
+          <div class="links"></div>
+          <span class="bigdot"><svg><use href="#logo"/></svg></span>
+          <span class="sdot s1"><svg viewBox="0 0 20 20"><path d="M10 3v14M3 10h14M5 5l10 10M15 5 5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+          <span class="sdot s2"><svg viewBox="0 0 20 20"><path d="M10 3 16 6.5v7L10 17 4 13.5v-7z M10 10v7M10 10l6-3.5M10 10 4 6.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+          <span class="sdot s3"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>
+        </div>
+      </article>
+    </div>
+  </div>
+  <div class="tab-up"></div>
+</section>
+
+<section class="light l1">
+  <div class="wrap mt-wrap">
+    <div class="left-head">
+      <p class="eyebrow violet2">Teams and orgs</p>
+      <h2>Everything a B2B product needs</h2>
+      <p class="sub">Latchkey gives you the pieces to onboard companies and run the <br>people and workspaces inside your multi-tenant product.</p>
+      <a class="more" href="#">See team features <svg><use href="#tri"/></svg></a>
+    </div>
+    <div class="mgrid">
+      <article class="mc m-roles">
+        <h3>Roles and permissions</h3>
+        <p>Flexible building blocks that decide who can do what inside your product.</p>
+        <div class="tiles">
+          <i></i><i class="p pa">TA</i><i class="g"></i>
+          <i class="p pb">JL</i><i class="e"></i><i class="p pc">NB</i>
+          <i></i><i class="p pd">KS</i><i></i>
+        </div>
+        <div class="roles"><span>Viewer</span><span class="on">Owner</span><span>Editor</span><span>Billing</span></div>
+      </article>
+      <article class="mc m-join">
+        <div class="rings"></div>
+        <div class="trio"><i class="p pa">AR</i><i class="p pe">DM</i><i class="p pf">SK</i></div>
+        <div class="tree"></div>
+        <span class="chip-join"><b>+</b>Auto-join</span>
+        <h3>Domain auto-join</h3>
+        <p>New users find and join their company workspace straight from their email domain.</p>
+      </article>
+      <article class="mc m-inv">
+        <div class="path"></div>
+        <span class="chip-inv"><svg viewBox="0 0 16 16"><rect x="2.5" y="3.5" width="11" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="m3 5 5 4 5-4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>Send an invite</span>
+        <h3>Invites</h3>
+        <p>Grow every account faster by letting customers bring their whole team in a few clicks.</p>
+      </article>
+      <article class="mc m-org">
+        <h3>Workspace components</h3>
+        <p>Drop-in screens take the busywork out of creating, switching and managing workspaces.</p>
+        <span class="switcher"><svg><use href="#logo"/></svg>Acme<svg class="c"><use href="#chev"/></svg></span>
+        <div class="dashed"><div class="halo"></div></div>
+      </article>
+    </div>
+  </div>
+
+  <div class="wrap agents" id="agents">
+    <h2>Coding agents ship faster <br>and safer with Latchkey</h2>
+    <p class="sub">Latchkey was built for agent workflows from day one. Lean SDKs <br>and tight integrations mean fewer tokens to wire up auth and <br>build on a hardened backend.</p>
+    <div class="chips">
+      <div class="crow r1"><span>$ latchkey webhooks tail</span><span>$ latchkey config fetch</span><span>$ npx latchkey@next init</span><span class="ask">&gt; Show me how people sign in</span><span>$ latchkey keys rotate</span></div>
+      <div class="crow r2"><span class="ask">&gt; Require two-step for every admin</span><span>$ latchkey act-as</span><span>$ latchkey orgs enable</span><span>$ npx latchkey add</span><span>$ latchkey logs</span></div>
+      <div class="crow r3"><span class="ask">&gt; Add workspaces to my B2B app</span><span>$ latchkey ship</span><span>$ latchkey link</span><span>$ latchkey env fetch</span><span class="ask">&gt; Set my app up for teams</span></div>
+    </div>
+    <div class="feats">
+      <div class="ft"><svg class="fi" viewBox="0 0 16 16"><path d="M3 9.5 9.5 3M5.5 12 12 5.5M8 14l5.5-5.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><h4>Run it over MCP</h4><p>Let your agent change your Latchkey project&rsquo;s settings, users and domains.</p><a class="more" href="#">See the MCP server <svg><use href="#tri"/></svg></a></div>
+      <div class="ft"><svg class="fi" viewBox="0 0 16 16"><rect x="2.5" y="2.5" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="m5 6 2 2-2 2" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><h4>A CLI agents can drive</h4><p>No prompts to get stuck on, and every command can reply in plain JSON.</p><a class="more" href="#">See the CLI <svg><use href="#tri"/></svg></a></div>
+      <div class="ft"><svg class="fi" viewBox="0 0 16 16"><circle cx="6" cy="5.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M1.8 13.5c.6-2.6 2.2-4 4.2-4s3.6 1.4 4.2 4M11 3l1 1.5L13.5 3M11.5 8.5h3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg><h4>Fits your agent</h4><p>Any coding agent can set up Latchkey from a single prompt.</p><a class="more" href="#">Latchkey for agents <svg><use href="#tri"/></svg></a></div>
+    </div>
+  </div>
+</section>
+
+<section class="dark d2">
+  <div class="tab-down"></div>
+  <div class="wrap two">
+    <div class="col">
+      <div class="center-head">
+        <p class="eyebrow cyan">Frameworks</p>
+        <h2>SDKs for the stacks <br>you already use</h2>
+        <p class="sub">Latchkey keeps developer experience first, with tidy <br>SDKs for the popular web and mobile frameworks.</p>
+        <a class="more" href="#">Every framework <svg><use href="#tri"/></svg></a>
+      </div>
+      <div class="dgrid six">
+        <span><svg viewBox="0 0 40 40"><path d="M20 3 35 11.5v17L20 37 5 28.5v-17z"/><path d="M20 12 27 16v8l-7 4-7-4v-8z"/></svg></span>
+        <span><svg viewBox="0 0 40 40"><circle cx="15" cy="16" r="9"/><circle cx="25" cy="16" r="9"/><circle cx="20" cy="25" r="9"/></svg></span>
+        <span><svg viewBox="0 0 40 40"><path d="M6 32 20 6l14 26"/><path d="M12 32 20 17l8 15"/></svg></span>
+        <span><svg viewBox="0 0 40 40"><circle cx="8" cy="23" r="3"/><circle cx="16" cy="23" r="3"/><circle cx="20" cy="15" r="3"/><circle cx="28" cy="20" r="3"/><circle cx="33" cy="26" r="3"/></svg></span>
+        <span><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18"/><path d="M5 26h30M8 31h24M20 26V14M20 14c-4-3-8-2-10 0M20 14c4-3 8-2 10 0"/></svg></span>
+        <span><svg viewBox="0 0 40 40"><path d="M20 4 33 9v10c0 8-6 14-13 17C13 33 7 27 7 19V9z"/><path d="m14 20 4 4 8-8"/></svg></span>
+      </div>
+    </div>
+    <div class="col">
+      <div class="center-head">
+        <p class="eyebrow violet">Integrations</p>
+        <h2>Connect the tools <br>your team relies on</h2>
+        <p class="sub">Make Latchkey the source of truth for your user data and <br>sync it into the services you already depend on.</p>
+        <a class="more" href="#">Every integration <svg><use href="#tri"/></svg></a>
+      </div>
+      <div class="dgrid three">
+        <span><svg viewBox="0 0 40 40"><path d="M14 4v8M26 4v8M10 12h20v7a10 10 0 0 1-20 0zM20 29v7"/></svg></span>
+        <span><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17"/><path d="M8 14c6-6 18-6 24 2M10 28c6 4 14 4 20-2M13 20c4-3 10-3 14 0"/></svg></span>
+        <span><svg viewBox="0 0 40 40"><path d="M20 5 35 20 20 35 5 20z"/><path d="M20 13 27 20 20 27 13 20z"/></svg></span>
+      </div>
+    </div>
+  </div>
+  <div class="tab-up"></div>
+</section>
+
+<section class="light l2">
+  <div class="wrap faq">
+    <h2>Questions people <br>often ask</h2>
+    <div class="qa">
+      <details><summary>What is Latchkey?</summary><p>Latchkey is a hosted user layer: sign-in, sessions, profiles, teams and billing-ready user data, with drop-in screens and APIs for when you want your own.</p></details>
+      <details><summary>What comes included with Latchkey?</summary><p>Passwords, passkeys, email links, one-time codes, social login, enterprise SSO, workspaces with roles, bot screening and a full user admin.</p></details>
+      <details><summary>What is the quickest way to add sign-in with Latchkey?</summary><p>Run the init command or paste the setup prompt into your coding agent. Most apps have working sign-in in under ten minutes.</p></details>
+      <details><summary>How is Latchkey different from other auth services?</summary><p>You get the screens, the session handling and the team model together, so there is no glue code between three products.</p></details>
+      <details><summary>How does Latchkey pricing work?</summary><p>Free up to 50,000 monthly active users, then a flat rate per active user. Workspaces and SSO are add-ons you switch on when you need them.</p></details>
+      <details><summary>Does Latchkey handle B2B and enterprise customers?</summary><p>Yes. Workspaces, domain auto-join, custom roles, SAML and OIDC connections and audit logs are all built in.</p></details>
+    </div>
+  </div>
+
+  <div class="wrap trust">
+    <div class="trust-l">
+      <h2>Loved by builders everywhere</h2>
+      <p class="sub">Join the teams and makers who rely on Latchkey. <br>Free for your first 50,000 monthly active users and <br>100 monthly active workspaces.</p>
+      <span class="agentchip"><span class="aglist"><b class="a1"></b><b class="a2"></b><b class="a3"></b></span>Build with agents<svg viewBox="0 0 16 16"><rect x="5" y="5" width="8" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M3 10.5V4a1 1 0 0 1 1-1h6.5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></span>
+      <div class="dots"></div>
+      <svg class="qmark" viewBox="0 0 32 22"><path d="M2 21V12C2 6 5 2 11 1l1 3c-3 1-5 3-5 6h5v11zM19 21V12c0-6 3-10 9-11l1 3c-3 1-5 3-5 6h5v11z" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+      <blockquote>Getting <code>&lt;SignIn /&gt;</code> and <code>&lt;AccountMenu /&gt;</code> out of the box saved us months of in-house work, and we still kept every enterprise control and our own brand styling on top.</blockquote>
+      <div class="person"><span class="av dk">MO</span><div><b>Mara Okafor</b><span>Halcyon, CTO</span></div></div>
+    </div>
+    <div class="trust-r">
+      <div class="tcol t1">
+        <div class="tc"><p>Rolling my own auth meant two OAuth apps, email links, account linking and a reset flow I never finished. My code was almost certainly full of holes.</p><p>And yes, I know my framework has some of this built in.</p><div class="person"><span class="av c1">DV</span><div><b>DevWithVik</b><span>@devwithvik</span></div></div></div>
+        <div class="tc"><p>The Latchkey CLI is very good</p><p>Login used to be such a slog, but the CLI makes it painless</p><div class="person"><span class="av c2">JE</span><div><b>Jonah Eberly</b><span>@jonaheberly</span></div></div></div>
+        <div class="tc"><p>Wiring up login has always been a chore, even with an agent writing code (please don&rsquo;t let it build custom auth).</p><p>Huge thanks to Latchkey for making the hard parts boring.</p><div class="person"><span class="av c3">PN</span><div><b>Priya Nair</b><span>@priyabuilds</span></div></div></div>
+        <div class="tc"><p>Rolling my own auth meant two OAuth apps, email links, account linking and a reset flow I never finished.</p><div class="person"><span class="av c1">DV</span><div><b>DevWithVik</b><span>@devwithvik</span></div></div></div>
+      </div>
+      <div class="tcol t2">
+        <div class="tc"><p>Moved our whole stack over in an afternoon.</p><div class="person"><span class="av c4">TO</span><div><b>Theo Ash</b><span>@theoash</span></div></div></div>
+        <div class="tc"><p>I set up login in my starter kit with Latchkey&rsquo;s custom flow, and the freedom over how people sign in and register is great. The video walks through a demo app built on my template.</p><div class="person"><span class="av c5">RS</span><div><b>ruben soltero</b><span>@rsoltero</span></div></div></div>
+        <div class="tc"><p>One of the best auth products around. My first pick whenever I start something new</p><div class="person"><span class="av c6">CS</span><div><b>Cora Stefani</b><span>@corastefani</span></div></div></div>
+        <div class="tc"><p>Best login stack for startups?</p><p>1) Latchkey <br>2) Rolling it yourself <br>3) Something heavier <br>4) Nothing at all</p><div class="person"><span class="av c4">TO</span><div><b>Theo Ash</b><span>@theoash</span></div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="wrap foot">
+    <div class="foot-top">
+      <a class="brand" href="#"><svg><use href="#logo"/></svg>latchkey</a>
+      <div class="fcols">
+        <div><h5>Product</h5><a href="#">Sign-in</a><a href="#">Teams &amp; orgs</a><a href="#">Agent access</a><a href="#">Billing</a><a href="#">MCP server</a><a href="#">CLI</a><a href="#">Agents</a></div>
+        <div><h5>SDKs</h5><a href="#">Web</a><a href="#">Server</a><a href="#">Mobile</a><a href="#">See all</a></div>
+        <div><h5>Resources</h5><a href="#">Docs</a><a href="#">Updates</a><a href="#">Glossary</a><a href="#">Feature ideas</a><a href="#">Startup program</a><a href="#">For students</a><a href="#">Model leaderboard</a></div>
+        <div><h5>Company</h5><a href="#">About</a><a href="#">Jobs</a><a href="#">Blog</a><a href="#">Contact</a><a href="#">Brand kit</a><a href="#">Articles</a></div>
+        <div><h5>Legal</h5><a href="#">Terms of service</a><a href="#">Privacy notice</a><a href="#">Site terms of use</a><a href="#">Security</a><a href="#">Legal center</a><a href="#">Your privacy choices and personal data</a><a href="#">Cookie settings</a></div>
+      </div>
+    </div>
+    <div class="foot-bot">
+      <span>&copy; 2026 Latchkey by Usman Haider</span>
+      <div class="social">
+        <a href="#" aria-label="Updates"><svg viewBox="0 0 16 16"><path d="M3 3l10 10M13 3 3 13" stroke="currentColor" stroke-width="1.6"/></svg></a>
+        <a href="#" aria-label="Network"><svg viewBox="0 0 16 16"><rect x="2" y="2" width="12" height="12" rx="2" fill="currentColor"/><path d="M5 7v4M5 5v.1M8 11V7m0 1.5c0-1 3-2 3 .5V11" stroke="#f7f7f7" stroke-width="1.3"/></svg></a>
+        <a href="#" aria-label="Chat"><svg viewBox="0 0 16 16"><path d="M2 4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H6l-3 2v-2a2 2 0 0 1-1-2z" fill="currentColor"/></svg></a>
+        <a href="#" aria-label="Code"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="currentColor"/><path d="m6 6-2 2 2 2M10 6l2 2-2 2" fill="none" stroke="#f7f7f7" stroke-width="1.3"/></svg></a>
+        <a href="#" aria-label="Video"><svg viewBox="0 0 16 16"><rect x="1.5" y="3.5" width="13" height="9" rx="2.5" fill="currentColor"/><path d="M7 6v4l3-2z" fill="#f7f7f7"/></svg></a>
+      </div>
+    </div>
+  </footer>
+</section>
+</main>
+
+<button class="help" aria-label="Help"><svg><use href="#logo"/></svg></button>
+<script src="main.js"></script>
+</body>
+</html>
