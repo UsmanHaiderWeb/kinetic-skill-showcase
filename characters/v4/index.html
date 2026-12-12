@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kai explores — V4</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#3b3a78}
+body{font:14px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;color:#fff7ec;user-select:none;-webkit-user-select:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+#bg{z-index:0}
+#c{z-index:1;cursor:grab;touch-action:none}
+#c.drag{cursor:grabbing}
+.top{position:fixed;z-index:5;left:24px;top:18px;right:24px;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;pointer-events:none}
+.top h1{font-size:20px;font-weight:800;text-shadow:0 2px 12px rgba(30,20,60,.5)}
+.top p{opacity:.85;margin-top:4px;font-size:13px;max-width:520px;text-shadow:0 1px 8px rgba(30,20,60,.6)}
+.right{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.tabs{display:flex;gap:8px;pointer-events:auto}
+.tabs a{font-weight:700;font-size:13px;text-decoration:none;color:#2a2550;background:#fff7eccc;border-radius:999px;padding:6px 12px}
+.tabs a.on{background:#2a2550;color:#fff7ec}
+#tasks{list-style:none;background:#2a2550b3;border-radius:14px;padding:10px 14px;font-size:13px;font-weight:650;min-width:190px}
+#tasks li{padding:3px 0 3px 24px;position:relative;opacity:.9}
+#tasks li::before{content:"";position:absolute;left:0;top:4px;width:14px;height:14px;border-radius:50%;border:2px solid #fff7ec99}
+#tasks li.done{opacity:.55;text-decoration:line-through}
+#tasks li.done::before{background:#ffb35c;border-color:#ffb35c}
+#toast{position:fixed;z-index:6;left:50%;top:22%;transform:translate(-50%,8px) scale(.96);font-size:26px;font-weight:900;letter-spacing:.3px;text-shadow:0 3px 16px rgba(30,20,60,.6);opacity:0;transition:opacity .25s,transform .25s;pointer-events:none}
+#toast.on{opacity:1;transform:translate(-50%,0) scale(1)}
+.bar{position:fixed;z-index:5;left:50%;bottom:20px;transform:translateX(-50%);display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;width:min(980px,calc(100% - 32px))}
+.bar button{font:inherit;font-weight:700;border:0;border-radius:999px;padding:9px 16px;background:#fff7ece6;color:#2a2550;cursor:pointer;box-shadow:0 6px 18px rgba(20,10,50,.25)}
+.bar label{display:flex;align-items:center;gap:8px;background:#2a2550cc;border-radius:999px;padding:7px 14px;font-weight:650;font-size:13px}
+.bar input{width:150px;accent-color:#ff7a59}
+.bar .val{min-width:54px;opacity:.85}
+.keys{background:#2a2550cc;border-radius:999px;padding:8px 14px;font-size:12.5px;font-weight:600;opacity:.95}
+.keys b{background:#fff7ec;color:#2a2550;border-radius:5px;padding:1px 6px;margin:0 2px;font-size:11.5px}
+#joy,#jumpBtn{display:none}
+@media (pointer:coarse){
+  .keys{display:none}
+  #joy{display:block;position:fixed;z-index:7;left:26px;bottom:90px;width:130px;height:130px;border-radius:50%;background:#2a255066;border:2px solid #fff7ec55;touch-action:none}
+  #knob{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:#fff7ecdd;pointer-events:none}
+  #jumpBtn{display:block;position:fixed;z-index:7;right:28px;bottom:104px;width:84px;height:84px;border-radius:50%;border:0;background:#ff7a59;color:#fff;font:800 15px system-ui;touch-action:none;box-shadow:0 8px 20px rgba(20,10,50,.35)}
+}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+<canvas id="c"></canvas>
+<div class="top">
+  <div><h1>Kai explores</h1><p id="hint">You drive Kai. Night falls while you play, and the street lamps switch on as he walks past. Take the lantern from the bench to light your way.</p></div>
+  <div class="right">
+    <div class="tabs"><a href="../">V1 Pip</a><a href="../v2/">V2 Kai</a><a href="../v3/">V3 walk</a><a class="on" href="./">V4 explore</a></div>
+    <ul id="tasks"><li data-k="lantern">Find the lantern</li><li data-k="lookout">Climb to the lookout</li><li data-k="stream">Cross the stream</li><li data-k="ball">Kick the ball</li></ul>
+  </div>
+</div>
+<div id="toast"></div>
+<div id="joy"><div id="knob"></div></div>
+<button id="jumpBtn">jump</button>
+<div class="bar">
+  <span class="keys"><b>W A S D</b> or arrows to move · <b>Shift</b> walk · <b>Space</b> jump · drag to look around</span>
+  <label>time <input id="timeS" type="range" min="0" max="100" value="0"><span class="val" id="timeV">dusk</span></label>
+  <button id="restart">restart</button>
+</div>
+<script type="module" src="main.js"></script>
+</body>
+</html>

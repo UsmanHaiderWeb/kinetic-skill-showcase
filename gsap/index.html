@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>haider – Animate anything</title>
+<link rel="preload" href="assets/mori-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/mori-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add(location.search.indexOf('static')>-1?'static':'js')</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><image id="svg-noise" width="500" height="500" xlink:href="assets/noise.png" href="assets/noise.png"></image></defs></svg><header id="header" class="header">
+  <section class="banner" id="top-banner">
+    <div class="inner">
+      <p class="body-s">haider is now <a href="#">open for new projects</a>, thanks for stopping by!</p>
+    </div>
+  </section>
+  <div class="container container--wide">
+    <div class="header__inner">
+      <a href="#" class="header__logo" aria-label="haider home"><span class="wordmark">haider</span></a>
+      <button class="header__menu-toggle" type="button">Menu<svg width="12" height="8" viewBox="0 0 12 8" fill="none" aria-hidden="true"><path d="M0 1h12M0 7h12" stroke="currentColor" stroke-width="1.5"/></svg></button>
+      <div class="header__nav">
+        <nav>
+          <ul class="header__menu">
+            <li class="header__menu-item"><button class="header__menu-link" type="button">Tools</button></li>
+            <li class="header__menu-item"><a href="#" class="header__menu-link">Showcase</a></li>
+            <li class="header__menu-item"><a href="#" class="header__menu-link">Community</a></li>
+            <li class="header__menu-item"><a href="#" class="header__menu-link">Learn haider</a></li>
+            <li class="header__menu-item"><a href="#" class="header__menu-link">Docs</a></li>
+            <li class="header__menu-item"><a href="#" class="header__menu-link">Demos</a></li>
+          </ul>
+        </nav>
+        <nav>
+          <ul class="header__menu header__menu--secondary">
+            <li class="header__menu-item"><button class="header__menu-link" type="button">Login/Create Account</button></li>
+            <li class="header__menu-item header__menu-item--button"><a href="#" class="button button--stroke" style="--button-stroke: var(--color-surface-white);--button-hoverColor: var(--color-just-black);"><span class="button__flair"></span><span class="button__label">Get haider</span></a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </div>
+</header>
+<main id="skip">
+<section class="home-hero" data-block="home-hero">
+  <div class="container">
+    <div class="home-hero__inner">
+      <div class="home-hero__heading">
+        <h1 class="visually-hidden">
+          Animate Anything
+        </h1>
+        <div id="home-hero-heading" class="home-hero__heading-text heading-xl" aria-hidden="true"><span class="home-hero__animate"><span class="La clip"><span class="ch">A</span></span><span class="Ln"><div class="home-hero__flair home-hero__flair--windmill">
+                <svg viewBox="0 0 137 135" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true">
+<path d="M84.1148 67.3453H136.194C136.637 67.3453 137 67.7028 137 68.1397V134.043C137 134.484 136.633 134.845 136.186 134.841C99.0222 134.416 68.9737 104.827 68.502 68.2191V134.206C68.502 134.643 68.1392 135 67.6958 135H0.814284C0.366822 135 -2.06673e-05 134.639 0.00401052 134.198C0.439379 97.2879 30.9354 67.5042 68.498 67.5002H0.806238C0.362807 67.5002 0 67.1427 0 66.7057V0.802561C0 0.361644 0.366822 0.000171863 0.814284 0.00414409C37.9778 0.429172 68.0263 30.0183 68.498 66.6263V0.794617C68.498 0.357672 68.8608 0.000171819 69.3042 0.000171819H136.186C136.633 0.000171819 137 0.361644 136.996 0.802561C136.621 32.4969 114.079 58.94 83.9334 65.7802C83.0022 65.9907 83.1594 67.3453 84.1189 67.3453H84.1148Z" fill="url(#paint0_linear_1655_45397)"></path>
+<path d="M84.1148 67.3453H136.194C136.637 67.3453 137 67.7028 137 68.1397V134.043C137 134.484 136.633 134.845 136.186 134.841C99.0222 134.416 68.9737 104.827 68.502 68.2191V134.206C68.502 134.643 68.1392 135 67.6958 135H0.814284C0.366822 135 -2.06673e-05 134.639 0.00401052 134.198C0.439379 97.2879 30.9354 67.5042 68.498 67.5002H0.806238C0.362807 67.5002 0 67.1427 0 66.7057V0.802561C0 0.361644 0.366822 0.000171863 0.814284 0.00414409C37.9778 0.429172 68.0263 30.0183 68.498 66.6263V0.794617C68.498 0.357672 68.8608 0.000171819 69.3042 0.000171819H136.186C136.633 0.000171819 137 0.361644 136.996 0.802561C136.621 32.4969 114.079 58.94 83.9334 65.7802C83.0022 65.9907 83.1594 67.3453 84.1189 67.3453H84.1148Z" fill="url(#pattern-home-hero-windmill-0)" fill-opacity="0.6"></path>
+<defs>
+<pattern id="pattern-home-hero-windmill-0" patternContentUnits="objectBoundingBox" width="1.45985" height="1.48148">
+<use xlink:href="#svg-noise" transform="scale(0.00291971 0.00296296)"></use>
+</pattern>
+<linearGradient id="paint0_linear_1655_45397" x1="-76.6791" y1="-15.6157" x2="165.682" y2="81.0082" gradientUnits="userSpaceOnUse">
+<stop offset="0.427083" stop-color="#FF8709"></stop>
+<stop offset="0.791667" stop-color="#F7BDF8"></stop>
+</linearGradient>
+</defs>
+</svg>
+              </div><div class="home-hero__flair home-hero__flair--circles">
+                <svg viewBox="0 0 156 156" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M45.9341 76.316C43.4159 76.8454 40.8068 77.1236 38.1333 77.1236C17.0729 77.1236 0 59.8589 0 38.5618C0 17.2647 17.0729 0 38.1333 0C59.1938 0 76.2666 17.2647 76.2666 38.5618C76.2666 40.3457 76.1469 42.1013 75.915 43.8209H80.0849C79.853 42.1013 79.7332 40.3457 79.7332 38.5618C79.7332 17.2647 96.8061 0 117.867 0C138.927 0 156 17.2647 156 38.5618C156 59.8589 138.927 77.1236 117.867 77.1236C115.499 77.1236 113.182 76.9054 110.934 76.4879V79.5128C113.182 79.0953 115.499 78.8771 117.867 78.8771C138.927 78.8771 156 96.1418 156 117.439C156 138.736 138.927 156.001 117.867 156.001C96.8064 156.001 79.7335 138.736 79.7335 117.439C79.7335 114.736 80.0086 112.097 80.5319 109.551H75.6376C76.0508 111.825 76.2667 114.169 76.2667 116.564C76.2667 137.861 59.1938 155.126 38.1334 155.126C17.0729 155.126 6.30037e-05 137.861 6.30037e-05 116.564C6.30037e-05 95.2671 17.0729 78.0024 38.1334 78.0024C40.8068 78.0024 43.416 78.2806 45.9341 78.8099V76.316Z" fill="url(#paint0_radial_1336_100489)"></path>
+<path fill-opacity=".6" fill-rule="evenodd" clip-rule="evenodd" d="M45.9341 76.316C43.4159 76.8454 40.8068 77.1236 38.1333 77.1236C17.0729 77.1236 0 59.8589 0 38.5618C0 17.2647 17.0729 0 38.1333 0C59.1938 0 76.2666 17.2647 76.2666 38.5618C76.2666 40.3457 76.1469 42.1013 75.915 43.8209H80.0849C79.853 42.1013 79.7332 40.3457 79.7332 38.5618C79.7332 17.2647 96.8061 0 117.867 0C138.927 0 156 17.2647 156 38.5618C156 59.8589 138.927 77.1236 117.867 77.1236C115.499 77.1236 113.182 76.9054 110.934 76.4879V79.5128C113.182 79.0953 115.499 78.8771 117.867 78.8771C138.927 78.8771 156 96.1418 156 117.439C156 138.736 138.927 156.001 117.867 156.001C96.8064 156.001 79.7335 138.736 79.7335 117.439C79.7335 114.736 80.0086 112.097 80.5319 109.551H75.6376C76.0508 111.825 76.2667 114.169 76.2667 116.564C76.2667 137.861 59.1938 155.126 38.1334 155.126C17.0729 155.126 6.30037e-05 137.861 6.30037e-05 116.564C6.30037e-05 95.2671 17.0729 78.0024 38.1334 78.0024C40.8068 78.0024 43.416 78.2806 45.9341 78.8099V76.316Z" fill="url(#pattern-home-hero-circles-0)"></path>
+<defs>
+<pattern id="pattern-home-hero-circles-0" patternContentUnits="objectBoundingBox" width="0.641025" height="0.641023">
+<use xlink:href="#svg-noise" transform="scale(0.00128205)"></use>
+</pattern>
+<radialGradient id="paint0_radial_1336_100489" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(48.0022 111.876) rotate(-90) scale(122.883 122.883)">
+<stop stop-color="#E193FF"></stop>
+<stop offset="0.6721" stop-color="#8E78DA"></stop>
+<stop offset="0.7378" stop-color="#937DDB"></stop>
+<stop offset="0.8164" stop-color="#A28BDD"></stop>
+<stop offset="0.9014" stop-color="#BAA3E2"></stop>
+<stop offset="0.9905" stop-color="#DBC3E7"></stop>
+<stop offset="1" stop-color="#DFC7E8"></stop>
+</radialGradient>
+</defs>
+</svg>
+              </div><span class="clip"><span class="ch"><b class="g1">n</b><b class="g2">a</b></span></span></span><span class="Li clip"><span class="ch"><b class="g1">i</b><b class="g2">1</b></span></span><span class="Lm clip"><span class="ch">m</span></span><span class="La2"><div class="home-hero__flair home-hero__flair--star">
+                <svg viewBox="0 0 157 156" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M82.2214 104.04L105.483 143.586C108.242 148.276 114.274 149.852 118.974 147.112V147.112C123.675 144.371 125.275 138.345 122.552 133.634L99.5971 93.9091L144.009 105.424C149.276 106.79 154.656 103.639 156.042 98.3773V98.3773C157.428 93.1154 154.298 87.7233 149.042 86.317L104.72 74.4593L144.266 51.1978C148.957 48.439 150.533 42.407 147.792 37.7062V37.7062C145.052 33.0054 139.026 31.4057 134.314 34.1282L94.5898 57.0835L106.105 12.6719C107.471 7.40463 104.32 2.02469 99.058 0.638673V0.638673C93.7961 -0.747342 88.4041 2.38242 86.9977 7.63895L75.14 51.9603L51.8786 12.4142C49.1197 7.72403 43.0878 6.14763 38.387 8.8883V8.8883C33.6862 11.629 32.0865 17.6548 34.809 22.3662L57.7643 62.0908L13.3526 50.5758C8.08539 49.2101 2.70545 52.3607 1.31944 57.6226V57.6226C-0.0665745 62.8845 3.06319 68.2766 8.31971 69.6829L52.6411 81.5406L13.095 104.802C8.4048 107.561 6.8284 113.593 9.56907 118.294V118.294C12.3097 122.994 18.3356 124.594 23.0469 121.872L62.7716 98.9164L51.2566 143.328C49.8909 148.595 53.0414 153.975 58.3034 155.361V155.361C63.5653 156.747 68.9573 153.617 70.3637 148.361L82.2214 104.04Z" fill="white"></path>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M82.2214 104.04L105.483 143.586C108.242 148.276 114.274 149.852 118.974 147.112V147.112C123.675 144.371 125.275 138.345 122.552 133.634L99.5971 93.9091L144.009 105.424C149.276 106.79 154.656 103.639 156.042 98.3773V98.3773C157.428 93.1154 154.298 87.7233 149.042 86.317L104.72 74.4593L144.266 51.1978C148.957 48.439 150.533 42.407 147.792 37.7062V37.7062C145.052 33.0054 139.026 31.4057 134.314 34.1282L94.5898 57.0835L106.105 12.6719C107.471 7.40463 104.32 2.02469 99.058 0.638673V0.638673C93.7961 -0.747342 88.4041 2.38242 86.9977 7.63895L75.14 51.9603L51.8786 12.4142C49.1197 7.72403 43.0878 6.14763 38.387 8.8883V8.8883C33.6862 11.629 32.0865 17.6548 34.809 22.3662L57.7643 62.0908L13.3526 50.5758C8.08539 49.2101 2.70545 52.3607 1.31944 57.6226V57.6226C-0.0665745 62.8845 3.06319 68.2766 8.31971 69.6829L52.6411 81.5406L13.095 104.802C8.4048 107.561 6.8284 113.593 9.56907 118.294V118.294C12.3097 122.994 18.3356 124.594 23.0469 121.872L62.7716 98.9164L51.2566 143.328C49.8909 148.595 53.0414 153.975 58.3034 155.361V155.361C63.5653 156.747 68.9573 153.617 70.3637 148.361L82.2214 104.04Z" fill="url(#paint0_radial_1413_80169)"></path>
+<path fill-opacity=".6" fill-rule="evenodd" clip-rule="evenodd" d="M82.2214 104.04L105.483 143.586C108.242 148.276 114.274 149.852 118.974 147.112V147.112C123.675 144.371 125.275 138.345 122.552 133.634L99.5971 93.9091L144.009 105.424C149.276 106.79 154.656 103.639 156.042 98.3773V98.3773C157.428 93.1154 154.298 87.7233 149.042 86.317L104.72 74.4593L144.266 51.1978C148.957 48.439 150.533 42.407 147.792 37.7062V37.7062C145.052 33.0054 139.026 31.4057 134.314 34.1282L94.5898 57.0835L106.105 12.6719C107.471 7.40463 104.32 2.02469 99.058 0.638673V0.638673C93.7961 -0.747342 88.4041 2.38242 86.9977 7.63895L75.14 51.9603L51.8786 12.4142C49.1197 7.72403 43.0878 6.14763 38.387 8.8883V8.8883C33.6862 11.629 32.0865 17.6548 34.809 22.3662L57.7643 62.0908L13.3526 50.5758C8.08539 49.2101 2.70545 52.3607 1.31944 57.6226V57.6226C-0.0665745 62.8845 3.06319 68.2766 8.31971 69.6829L52.6411 81.5406L13.095 104.802C8.4048 107.561 6.8284 113.593 9.56907 118.294V118.294C12.3097 122.994 18.3356 124.594 23.0469 121.872L62.7716 98.9164L51.2566 143.328C49.8909 148.595 53.0414 153.975 58.3034 155.361V155.361C63.5653 156.747 68.9573 153.617 70.3637 148.361L82.2214 104.04Z" fill="url(#pattern-home-hero-star-0)"></path>
+<defs>
+<pattern id="pattern-home-hero-star-0" patternContentUnits="objectBoundingBox" width="0.625" height="0.625">
+<use xlink:href="#svg-noise" transform="scale(0.00125)"></use>
+</pattern>
+<radialGradient id="paint0_radial_1413_80169" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(124.192 87.08) rotate(149.757) scale(126.034)">
+<stop stop-color="#FFEBE7"></stop>
+<stop offset="0.6721" stop-color="#FF9C7C"></stop>
+<stop offset="0.8164" stop-color="#FF9983"></stop>
+<stop offset="0.9014" stop-color="#FF774B"></stop>
+<stop offset="1" stop-color="#E76F00"></stop>
+</radialGradient>
+</defs>
+</svg>
+              </div><span class="clip"><span class="ch">a</span></span></span><span class="Lt clip"><span class="ch"><b class="g1">t</b><b class="g2">0</b></span></span><span class="Le clip"><span class="ch">e</span></span></span><span class="home-hero__anything"><span class="La clip"><span class="ch"><b class="g1">a</b><b class="g2 lt">a</b></span></span><span class="Ln clip"><span class="ch"><b class="g1">n</b><b class="g2 lt">n</b></span></span><span class="Ly"><span class="ch nc">y</span></span><span class="Lt"><div class="home-hero__flair home-hero__flair--bolt">
+                <svg viewBox="0 0 134 229" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<path id="bolt-path" fill-rule="evenodd" clip-rule="evenodd" d="M101.08 11C102.439 11 103.402 12.3264 102.982 13.6187L78.6746 88.3335C78.2542 89.6259 79.2175 90.9522 80.5765 90.9522H108.983C110.634 90.9522 111.574 92.8401 110.579 94.1577L10.2304 227L39.4408 125.708C39.8095 124.429 38.8499 123.154 37.5191 123.154H7.82733C6.44727 123.154 5.48193 121.789 5.94147 120.488L44.1353 12.334C44.4176 11.5346 45.1733 11 46.0211 11H101.08Z" stroke="#0AE448" stroke-width="4"></path>
+<mask id="mask0_1413_68143" maskUnits="userSpaceOnUse" x="0" y="0" width="134" height="227">
+<rect id="bolt-rect" width="134" height="227" fill="#D9D9D9" transform="matrix(1,0,0,1,0,0)"></rect>
+</mask>
+<g mask="url(#mask0_1413_68143)">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M102.08 10C103.439 10 104.402 11.3264 103.982 12.6187L79.6746 87.3335C79.2542 88.6259 80.2175 89.9522 81.5765 89.9522H109.983C111.634 89.9522 112.574 91.8401 111.579 93.1577L11.2304 226L40.4408 124.708C40.8095 123.429 39.8499 122.154 38.5191 122.154H8.82733C7.44727 122.154 6.48193 120.789 6.94147 119.488L45.1353 11.334C45.4176 10.5346 46.1733 10 47.0211 10H102.08Z" fill="#0AE448"></path>
+</g>
+</svg>
+              </div><span class="clip"><span class="ch tt">t</span></span></span><span class="Lh"><div id="home-hero-squiggle" class="home-hero__flair home-hero__flair--worm"><img src="assets/worm.png" alt=""></div><span class="clip"><span class="ch">h</span></span></span><span class="Li clip"><span class="ch"><b class="g1">i</b><b class="g2">!</b></span></span><span class="Ln2 clip"><span class="ch">n</span></span><span class="Lg"><span class="ch nc">g</span></span></span></div>
+      </div>
+      <div class="home-hero__subtitle">
+        <h3 class="subtitle subtitle--large subtitle--left " data-block="subtitle">
+    <div class="subtitle__brace"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 27 78" aria-hidden="true">
+  <path fill="#FFFCE1" d="M26.52 77.21h-5.75c-6.83 0-12.38-5.56-12.38-12.38V48.38C8.39 43.76 4.63 40 .01 40v-4c4.62 0 8.38-3.76 8.38-8.38V12.4C8.38 5.56 13.94 0 20.77 0h5.75v4h-5.75c-4.62 0-8.38 3.76-8.38 8.38V27.6c0 4.34-2.25 8.17-5.64 10.38 3.39 2.21 5.64 6.04 5.64 10.38v16.45c0 4.62 3.76 8.38 8.38 8.38h5.75v4.02Z"></path>
+</svg>
+</div>
+    <p class="subtitle__label">Usman Haider – A wildly curious developer crafting motion for the modern web</p>
+    <div class="subtitle__brace"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 27 78" aria-hidden="true">
+  <path fill="#FFFCE1" d="M26.52 77.21h-5.75c-6.83 0-12.38-5.56-12.38-12.38V48.38C8.39 43.76 4.63 40 .01 40v-4c4.62 0 8.38-3.76 8.38-8.38V12.4C8.38 5.56 13.94 0 20.77 0h5.75v4h-5.75c-4.62 0-8.38 3.76-8.38 8.38V27.6c0 4.34-2.25 8.17-5.64 10.38 3.39 2.21 5.64 6.04 5.64 10.38v16.45c0 4.62 3.76 8.38 8.38 8.38h5.75v4.02Z"></path>
+</svg>
+</div>
+  </h3>
+      </div>
+      <div class="home-hero__button">
+        <div class="cta-btn cta-btn--fill" data-block="cta-btn">
+		<div id="btn-circles" class="cta-btn__flair"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" fill="none" width="23" height="23" viewBox="0 0 23 23" aria-hidden="true">
+  <path fill="url(#paint0_radial_2146_58993)" fill-rule="evenodd" d="M7.959 10.053a4.368 4.368 0 0 1-.889-.17c-2.327-.7-3.64-3.174-2.933-5.527C4.845 2.002 7.305.662 9.632 1.36c2.327.7 3.64 3.174 2.933 5.528-.06.197-.131.387-.214.57l.46.138c.032-.198.078-.396.137-.593.707-2.353 3.167-3.694 5.494-2.995 2.328.7 3.64 3.175 2.933 5.528-.707 2.353-3.167 3.694-5.494 2.995a4.377 4.377 0 0 1-.745-.3l-.1.333c.261.029.525.082.786.16 2.328.7 3.64 3.175 2.933 5.528-.707 2.353-3.167 3.694-5.494 2.995-2.327-.7-3.64-3.175-2.933-5.528a4.51 4.51 0 0 1 .35-.845l-.54-.163c-.03.265-.085.531-.164.796-.708 2.353-3.168 3.694-5.495 2.994-2.327-.7-3.64-3.174-2.933-5.527.708-2.354 3.168-3.694 5.495-2.995.295.089.574.206.835.349l.083-.276Z" clip-rule="evenodd"></path>
+  <path fill="url(#pattern-home-hero-btn-circles-0)" fill-opacity=".6" fill-rule="evenodd" d="M7.959 10.053a4.368 4.368 0 0 1-.889-.17c-2.327-.7-3.64-3.174-2.933-5.527C4.845 2.002 7.305.662 9.632 1.36c2.327.7 3.64 3.174 2.933 5.528-.06.197-.131.387-.214.57l.46.138c.032-.198.078-.396.137-.593.707-2.353 3.167-3.694 5.494-2.995 2.328.7 3.64 3.175 2.933 5.528-.707 2.353-3.167 3.694-5.494 2.995a4.377 4.377 0 0 1-.745-.3l-.1.333c.261.029.525.082.786.16 2.328.7 3.64 3.175 2.933 5.528-.707 2.353-3.167 3.694-5.494 2.995-2.327-.7-3.64-3.175-2.933-5.528a4.51 4.51 0 0 1 .35-.845l-.54-.163c-.03.265-.085.531-.164.796-.708 2.353-3.168 3.694-5.495 2.994-2.327-.7-3.64-3.174-2.933-5.527.708-2.354 3.168-3.694 5.495-2.995.295.089.574.206.835.349l.083-.276Z" clip-rule="evenodd"></path>
+  <defs>
+    <radialGradient id="paint0_radial_2146_58993" cx="0" cy="0" r="1" gradientTransform="rotate(-31.559 22.628 3.049) scale(17.064 11.3981)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFD9B0"></stop>
+      <stop offset=".807" stop-color="#FD9F3B"></stop>
+      <stop offset="1" stop-color="#FF8709"></stop>
+    </radialGradient>
+    <pattern id="pattern-home-hero-btn-circles-0" width="5.556" height="5.556" patternContentUnits="objectBoundingBox">
+      <use xlink:href="#svg-noise" transform="scale(.01111)"></use>
+    </pattern>
+  </defs>
+</svg>
+</div>
+		<div id="btn-windmill" class="cta-btn__flair"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" fill="none" width="62" height="63" viewBox="0 0 62 63" aria-hidden="true">
+  <path fill="url(#paint0_radial_2771_42684)" d="m34.246 27.525 10.197-13.201a.26.26 0 0 1 .362-.047L61.76 27.372a.26.26 0 0 1 .046.366c-7.386 9.336-20.882 11.074-30.391 3.919l16.975 13.112c.112.087.133.25.046.362L35.34 62.085a.26.26 0 0 1-.365.046c-9.41-7.444-11.1-21.093-3.746-30.616l-13.255 17.16a.259.259 0 0 1-.362.046L.658 35.626a.26.26 0 0 1-.046-.365c7.386-9.337 20.881-11.074 30.391-3.92l-16.935-13.08a.259.259 0 0 1-.047-.363L27.117.944a.26.26 0 0 1 .365-.046c8.08 6.393 10.469 17.361 6.326 26.362-.129.278.25.508.439.264l-.001.001Z"></path>
+  <path fill="url(#pattern-home-hero-btn-windmill-0)" fill-opacity=".6" d="m34.246 27.525 10.197-13.201a.26.26 0 0 1 .362-.047L61.76 27.372a.26.26 0 0 1 .046.366c-7.386 9.336-20.882 11.074-30.391 3.919l16.975 13.112c.112.087.133.25.046.362L35.34 62.085a.26.26 0 0 1-.365.046c-9.41-7.444-11.1-21.093-3.746-30.616l-13.255 17.16a.259.259 0 0 1-.362.046L.658 35.626a.26.26 0 0 1-.046-.365c7.386-9.337 20.881-11.074 30.391-3.92l-16.935-13.08a.259.259 0 0 1-.047-.363L27.117.944a.26.26 0 0 1 .365-.046c8.08 6.393 10.469 17.361 6.326 26.362-.129.278.25.508.439.264l-.001.001Z"></path>
+  <defs>
+    <radialGradient id="paint0_radial_2771_42684" cx="0" cy="0" r="1" gradientTransform="rotate(-142.317 24.316 16.274) scale(34.5669)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F0FCFF"></stop>
+      <stop offset=".672" stop-color="#9BEDFF"></stop>
+      <stop offset=".76" stop-color="#98ECFF"></stop>
+      <stop offset=".849" stop-color="#5BE1FF"></stop>
+      <stop offset=".948" stop-color="#00BAE2"></stop>
+    </radialGradient>
+    <pattern id="pattern-home-hero-btn-windmill-0" width="2.279" height="2.279" patternContentUnits="objectBoundingBox">
+      <use xlink:href="#svg-noise" transform="scale(.00456)"></use>
+    </pattern>
+  </defs>
+</svg>
+</div>
+		<div id="btn-square" class="cta-btn__flair"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" fill="none" width="19" height="19" viewBox="0 0 19 19" aria-hidden="true">
+  <path fill="url(#paint0_linear_2771_24471)" d="M.27 7.683a1 1 0 0 1 .372-1.364L10.995.409a1 1 0 0 1 1.364.373l5.91 10.352a1 1 0 0 1-.373 1.365l-10.353 5.91a1 1 0 0 1-1.364-.373L.27 7.683Z"></path>
+  <path fill="url(#pattern-home-hero-btn-square-0)" fill-opacity=".6" d="M.27 7.683a1 1 0 0 1 .372-1.364L10.995.409a1 1 0 0 1 1.364.373l5.91 10.352a1 1 0 0 1-.373 1.365l-10.353 5.91a1 1 0 0 1-1.364-.373L.27 7.683Z"></path>
+  <defs>
+    <linearGradient id="paint0_linear_2771_24471" x1="24.297" x2="3.329" y1="7.113" y2="17.933" gradientUnits="userSpaceOnUse">
+      <stop offset=".144" stop-color="#FFE9FE"></stop>
+      <stop offset="1" stop-color="#FF96F9"></stop>
+    </linearGradient>
+    <pattern id="pattern-home-hero-btn-square-0" width="5.08" height="5.08" patternContentUnits="objectBoundingBox">
+      <use xlink:href="#svg-noise" transform="scale(.01016)"></use>
+    </pattern>
+  </defs>
+</svg>
+</div>
+		<div id="btn-star" class="cta-btn__flair"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" fill="none" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+  <path fill="url(#paint0_linear_2771_24384)" fill-rule="evenodd" d="m6.324 7.326-4.936-.849a1.078 1.078 0 0 0-.374 2.124l4.93.887-4.091 2.89a1.078 1.078 0 0 0 1.238 1.766l4.112-2.858-.849 4.936a1.078 1.078 0 0 0 2.124.374l.887-4.93 2.89 4.09a1.078 1.078 0 0 0 1.766-1.238l-2.858-4.111 4.936.848a1.078 1.078 0 0 0 .374-2.124l-4.93-.887 4.09-2.89a1.078 1.078 0 0 0-1.238-1.766l-4.111 2.858.848-4.935a1.078 1.078 0 0 0-2.124-.374l-.886 4.93-2.89-4.091a1.078 1.078 0 0 0-1.766 1.238l2.858 4.112Z" clip-rule="evenodd"></path>
+  <path fill="url(#pattern-home-hero-btn-star-0)" fill-opacity=".6" fill-rule="evenodd" d="m6.324 7.326-4.936-.849a1.078 1.078 0 0 0-.374 2.124l4.93.887-4.091 2.89a1.078 1.078 0 0 0 1.238 1.766l4.112-2.858-.849 4.936a1.078 1.078 0 0 0 2.124.374l.887-4.93 2.89 4.09a1.078 1.078 0 0 0 1.766-1.238l-2.858-4.111 4.936.848a1.078 1.078 0 0 0 .374-2.124l-4.93-.887 4.09-2.89a1.078 1.078 0 0 0-1.238-1.766l-4.111 2.858.848-4.935a1.078 1.078 0 0 0-2.124-.374l-.886 4.93-2.89-4.091a1.078 1.078 0 0 0-1.766 1.238l2.858 4.112Z" clip-rule="evenodd"></path>
+  <defs>
+    <linearGradient id="paint0_linear_2771_24384" x1="24.729" x2="25.351" y1="8.665" y2="20.075" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0AE448"></stop>
+      <stop offset="1" stop-color="#0085D0"></stop>
+    </linearGradient>
+    <pattern id="pattern-home-hero-btn-star-0" width="11.452" height="11.452" patternContentUnits="objectBoundingBox">
+      <use xlink:href="#svg-noise" transform="scale(.0229)"></use>
+    </pattern>
+  </defs>
+</svg>
+</div>
+		<a href="#" class="cta-btn__button button button--stroke">
+			<span class="cta-btn__word">
+				<span class="button__label">Get</span>
+			</span>
+			<span class="cta-btn__word">
+				<span class="button__label">haider</span>
+				<span class="button__icon">
+					<span>
+						<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 10 11" aria-hidden="true">
+  <path fill="#fffce1" d="M4.055 0v7.71l-3-3L0 5.79l4.805 4.804 4.804-4.805-1.054-1.078-3 3V0h-1.5Z"></path>
+</svg>
+						<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 10 11" aria-hidden="true">
+  <path fill="#fffce1" d="M4.055 0v7.71l-3-3L0 5.79l4.805 4.804 4.804-4.805-1.054-1.078-3 3V0h-1.5Z"></path>
+</svg>
+					</span>
+				</span>
+			</span>
+		</a>
+	</div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="home-intro" data-block="home-intro">
+  <div class="container">
+    <div class="home-intro__inner">
+      <div class="home-intro__section-heading">
+        <h3 class="subtitle subtitle--regular subtitle--left " data-block="subtitle">
+    <div class="subtitle__brace"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 27 78" aria-hidden="true">
+  <path fill="#FFFCE1" d="M26.52 77.21h-5.75c-6.83 0-12.38-5.56-12.38-12.38V48.38C8.39 43.76 4.63 40 .01 40v-4c4.62 0 8.38-3.76 8.38-8.38V12.4C8.38 5.56 13.94 0 20.77 0h5.75v4h-5.75c-4.62 0-8.38 3.76-8.38 8.38V27.6c0 4.34-2.25 8.17-5.64 10.38 3.39 2.21 5.64 6.04 5.64 10.38v16.45c0 4.62 3.76 8.38 8.38 8.38h5.75v4.02Z"></path>
+</svg>
+</div>
+    <p class="subtitle__label">Why haider</p>
+    <div class="subtitle__brace"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 27 78" aria-hidden="true">
+  <path fill="#FFFCE1" d="M26.52 77.21h-5.75c-6.83 0-12.38-5.56-12.38-12.38V48.38C8.39 43.76 4.63 40 .01 40v-4c4.62 0 8.38-3.76 8.38-8.38V12.4C8.38 5.56 13.94 0 20.77 0h5.75v4h-5.75c-4.62 0-8.38 3.76-8.38 8.38V27.6c0 4.34-2.25 8.17-5.64 10.38 3.39 2.21 5.64 6.04 5.64 10.38v16.45c0 4.62 3.76 8.38 8.38 8.38h5.75v4.02Z"></path>
+</svg>
+</div>
+  </h3>
+      </div>
+      <div class="home-intro__copy">
+        <h2 class="visually-hidden">haider helps you to effortlessly animate anything JS can touch. Delivering silky-smooth performance and unmatched support so you can focus on the fun stuff.</h2>
+        <h2 class="body-xl" aria-hidden="true">haider helps you to <span class="home-intro__highlight">
+            <span>
+              <div class="home-intro__flair-wrapper">
+                <svg width="185" height="208" viewBox="0 0 185 208" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" class="home-intro__line-flower" aria-hidden="true">
+<path class="stem" d="M3.50195 161.887C12.7976 141.392 32.3752 123.415 54.857 124.66C74.6848 125.747 91.604 142.133 97.3981 161.124C102.428 177.606 96.9212 199.906 80.1131 203.506C63.3051 207.106 49.276 189.656 44.8852 173.034C38.2435 148.111 43.1529 120.5 57.9462 99.4357C72.7395 78.3717 97.0601 64.2721 122.724 62" stroke="#9D95FF" stroke-width="6.72106" stroke-miterlimit="10" stroke-linecap="round"></path>
+<g class="flower" transform="matrix(0,0,0,0,123,62)">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M104.184 54.2061L68.627 54.3435C64.41 54.3597 61 57.7829 61 62C61 66.2171 64.41 69.6403 68.627 69.6565L104.184 69.7939L79.1385 95.0335C76.1681 98.0269 76.1775 102.859 79.1594 105.841C82.1413 108.823 86.9731 108.832 89.9665 105.861L115.206 80.8161L115.343 116.373C115.36 120.59 118.783 124 123 124C127.217 124 130.64 120.59 130.657 116.373L130.794 80.8161L156.033 105.861C159.027 108.832 163.859 108.823 166.841 105.841C169.823 102.859 169.832 98.0269 166.861 95.0335L141.816 69.7939L177.373 69.6565C181.59 69.6403 185 66.2171 185 62C185 57.7829 181.59 54.3597 177.373 54.3435L141.816 54.2061L166.861 28.9665C169.832 25.9731 169.823 21.1413 166.841 18.1594C163.859 15.1775 159.027 15.1681 156.033 18.1385L130.794 43.1839L130.657 7.62704C130.64 3.40999 127.217 0 123 0C118.783 0 115.36 3.40998 115.343 7.62703L115.206 43.1839L89.9665 18.1385C86.9731 15.1681 82.1413 15.1775 79.1594 18.1594C76.1775 21.1413 76.1681 25.9731 79.1385 28.9665L104.184 54.2061Z" fill="white"></path>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M104.184 54.2061L68.627 54.3435C64.41 54.3597 61 57.7829 61 62C61 66.2171 64.41 69.6403 68.627 69.6565L104.184 69.7939L79.1385 95.0335C76.1681 98.0269 76.1775 102.859 79.1594 105.841C82.1413 108.823 86.9731 108.832 89.9665 105.861L115.206 80.8161L115.343 116.373C115.36 120.59 118.783 124 123 124C127.217 124 130.64 120.59 130.657 116.373L130.794 80.8161L156.033 105.861C159.027 108.832 163.859 108.823 166.841 105.841C169.823 102.859 169.832 98.0269 166.861 95.0335L141.816 69.7939L177.373 69.6565C181.59 69.6403 185 66.2171 185 62C185 57.7829 181.59 54.3597 177.373 54.3435L141.816 54.2061L166.861 28.9665C169.832 25.9731 169.823 21.1413 166.841 18.1594C163.859 15.1775 159.027 15.1681 156.033 18.1385L130.794 43.1839L130.657 7.62704C130.64 3.40999 127.217 0 123 0C118.783 0 115.36 3.40998 115.343 7.62703L115.206 43.1839L89.9665 18.1385C86.9731 15.1681 82.1413 15.1775 79.1594 18.1594C76.1775 21.1413 76.1681 25.9731 79.1385 28.9665L104.184 54.2061Z" fill="url(#paint0_radial_1987_36247)"></path>
+<path fill-opacity=".6" fill-rule="evenodd" clip-rule="evenodd" d="M104.184 54.2061L68.627 54.3435C64.41 54.3597 61 57.7829 61 62C61 66.2171 64.41 69.6403 68.627 69.6565L104.184 69.7939L79.1385 95.0335C76.1681 98.0269 76.1775 102.859 79.1594 105.841C82.1413 108.823 86.9731 108.832 89.9665 105.861L115.206 80.8161L115.343 116.373C115.36 120.59 118.783 124 123 124C127.217 124 130.64 120.59 130.657 116.373L130.794 80.8161L156.033 105.861C159.027 108.832 163.859 108.823 166.841 105.841C169.823 102.859 169.832 98.0269 166.861 95.0335L141.816 69.7939L177.373 69.6565C181.59 69.6403 185 66.2171 185 62C185 57.7829 181.59 54.3597 177.373 54.3435L141.816 54.2061L166.861 28.9665C169.832 25.9731 169.823 21.1413 166.841 18.1594C163.859 15.1775 159.027 15.1681 156.033 18.1385L130.794 43.1839L130.657 7.62704C130.64 3.40999 127.217 0 123 0C118.783 0 115.36 3.40998 115.343 7.62703L115.206 43.1839L89.9665 18.1385C86.9731 15.1681 82.1413 15.1775 79.1594 18.1594C76.1775 21.1413 76.1681 25.9731 79.1385 28.9665L104.184 54.2061Z" fill="url(#pattern-home-intro-flair-0)"></path>
+</g>
+<defs>
+<pattern id="pattern-home-intro-flair-0" patternContentUnits="objectBoundingBox" width="0.806452" height="0.806452">
+<use xlink:href="#svg-noise" transform="scale(0.0016129)"></use>
+</pattern>
+<radialGradient id="paint0_radial_1987_36247" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(99.1556 88.9263) rotate(-90) scale(97.6761)">
+<stop stop-color="#FFEBE7"></stop>
+<stop offset="0.6721" stop-color="#FF9C7C"></stop>
+<stop offset="0.8164" stop-color="#FF9983"></stop>
+<stop offset="0.9014" stop-color="#FF774B"></stop>
+<stop offset="1" stop-color="#E76F00"></stop>
+</radialGradient>
+</defs>
+</svg>
+                <svg width="31" height="31" viewBox="0 0 45 44" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" class="home-intro__flair-one" aria-hidden="true">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M20.5723 0L28.5744 6.79816L21.9381 14.6098L29.5593 21.0843L36.1956 13.2726L44.1978 20.0708L37.3996 28.073L29.5879 21.4367L23.1135 29.0578L30.9252 35.6941L24.127 43.6963L16.1248 36.8981L22.7611 29.0864L15.14 22.612L8.50368 30.4237L0.501494 23.6255L7.29966 15.6233L15.1113 22.2596L21.5858 14.6385L13.7741 8.00218L20.5723 0Z" fill="url(#paint0_linear_1655_45313)"></path>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M20.5723 0L28.5744 6.79816L21.9381 14.6098L29.5593 21.0843L36.1956 13.2726L44.1978 20.0708L37.3996 28.073L29.5879 21.4367L23.1135 29.0578L30.9252 35.6941L24.127 43.6963L16.1248 36.8981L22.7611 29.0864L15.14 22.612L8.50368 30.4237L0.501494 23.6255L7.29966 15.6233L15.1113 22.2596L21.5858 14.6385L13.7741 8.00218L20.5723 0Z" fill="url(#pattern-home-intro-flair-1)" fill-opacity="0.6"></path>
+<defs>
+<pattern id="pattern-home-intro-flair-1" patternContentUnits="objectBoundingBox" width="6.45161" height="6.45161">
+<use xlink:href="#svg-noise" transform="scale(0.0129032)"></use>
+</pattern>
+<linearGradient id="paint0_linear_1655_45313" x1="26.3176" y1="8.8195" x2="18.7715" y2="39.2342" gradientUnits="userSpaceOnUse">
+<stop offset="0.198661" stop-color="#F7BDF8"></stop>
+<stop offset="1" stop-color="#2F3CC0"></stop>
+</linearGradient>
+</defs>
+</svg>
+                <img class="home-intro__flair-two" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACEAAAAgCAMAAACrZuH4AAABj1BMVEUAAAD9xfv+v/n9v/+vv/P/xfwuved2v+0suecws9//xPz9xft9wO/hw/lxv+7/xfv5xfs+veipwvJDvegovOf+xfyvwvSgwPExu+b/xftNvuv/w/vfw/duv+s0u+fPv/Onv+9Yv+fqxPnUw/iwwvOhwfJnvuxPvuoxvecmvebUw/fCwvaQwPDMw/aFv+9fvusrvOboxPhovuzHwfRWvumIwPFTveoluuQjuuTvxvu9wfViveuTwfHEwvSNv+8oveTPxPoquuT+xfz8xftZvustvOcnvOZwv+7kxPlrv+3oxPkpvOb2xfrLw/a8wvW2wvR/v+9Nveo4veg1veinwfOjwfNFvenTw/eWwfGRwPF5v+5Uvus7vegxvOf3xfvyxPrhxPjbw/jEw/aywvR1v+5dvuxBven5xfvsxPrXw/jRw/fAwvWwwvOtwfOewfKawPGGwPBivuw+vejvxPrGw/aqwfOMwPBKvurNw/aOwPCDwO9ov+1lvuxPvepDvenzxfrdxPiKwPCJwO9IvumbwfL/e9mgAAAAQnRSTlMAoCAQEN/fICAQ72Dn39/Pv7+goJ+QkJCAf19AQEBAICAQ7+/v7+/v7+/f39/Pz8/Pv7+goJ+fkJCPgIB/YGBgMDDTUyp8AAACiUlEQVQ4y22SdUPjQBTEXyly2OFwhx2cu7tfPGkjbZM2dU/dqFLBP/htSgKlMP/ub2dm31sYkHXaMjeFYVNzlmkr3KCRFXRqCMctI8Pn1hXsquzfRq8ajGHDCs3euwYMu8z+HQRQdMhuT+GDSPj5hcsYhturHMMwXDocuiTwyAujy10sVWWinhbPt7JRJnzpU22tnmdgIS7TigliPB8XBT5avUBCR+KOTlhSjCcmFpSS6vV6S7LgSZtIismt6ZPAOE8ur6jHUoJmu126LGcPzSIM/wg1mT7M5ArFhkR3CYe2sD0JW4tR3CA4Xv6NQphavnjiY5MOLXgH+voeNlP4+ieAeY+oNHwd4jRALoOhd8bMIrz8GuB+re6VWKIZIKltk9g0RnYUk2cAIkKxnEg69oIUeblHo0ZGKPoAonFV6vjdTpJy7V4gfeAwwsdVGuBBYT9RQRY2yrllAhv9FownJzceA7yqn9DEKbKwOd+bhAUBaNCxeEl6A/BBLrOEu08QP81FoVVymZqoHNOfAX7V26z/wGWjbC5HYnETrBvzOG5PR7IxUfH6kusAow9PdIKkqKCWjKcxdMpFotmakFfQFByTyHPVS5+nkAEB2VfR7Zwg5uVSQ2L9S4C0U0roA0Uxqt4vygsFpXim7pd9LKHdAl1r7fPXusJ4mPHUxHqpUW5LPrrrPzAWNfqS9muoSDKVPsrm4opa9tFsp0L0tHEwNDFTaQaCtgSXQQnFfYmuEITf4Q6MowwTua13daCvJqvH6CP03G5tzzX+D2AQQQ8uoAe2Ex20Z6crSJoOpn4gl96ZnuB3u0j0si+TMKSJj829Hs32/wH17CsyuK7d9aWFJ83A07fLfwbu/wduT+c4KQinUgAAAABJRU5ErkJggg==">
+                <svg width="17" height="16" viewBox="0 0 17 16" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" class="home-intro__flair-three" aria-hidden="true">
+<rect x="16.502" width="16" height="16" rx="8" transform="rotate(90 16.502 0)" fill="url(#paint0_linear_1655_45311)"></rect>
+<rect x="16.502" width="16" height="16" rx="8" transform="rotate(90 16.502 0)" fill="url(#pattern-home-intro-flair-3)" fill-opacity="0.6"></rect>
+<defs>
+<pattern id="pattern-home-intro-flair-3" patternContentUnits="objectBoundingBox" width="12.5" height="12.5">
+<use xlink:href="#svg-noise" transform="scale(0.025)"></use>
+</pattern>
+<linearGradient id="paint0_linear_1655_45311" x1="7.54673" y1="-1.85075" x2="35.9646" y2="9.31343" gradientUnits="userSpaceOnUse">
+<stop offset="0.427083" stop-color="#FF8709"></stop>
+<stop offset="0.791667" stop-color="#F7BDF8"></stop>
+</linearGradient>
+</defs>
+</svg>
+              </div>
+              <span class="home-intro__highlight-word" aria-label="effortlessly"><span class="c">e</span><span class="c">f</span><span class="c">f</span><span class="c">o</span><span class="c">r</span><span class="c">t</span><span class="c">l</span><span class="c">e</span><span class="c">s</span><span class="c">s</span><span class="c">l</span><span class="c">y</span></span>
+            </span>
+            <span class="home-intro__highlight-word" aria-label="animate"><span class="c">a</span><span class="c">n</span><span class="c">i</span><span class="c">m</span><span class="c">a</span><span class="c">t</span><span class="c">e</span></span></span> anything JS can touch. Delivering <span class="home-intro__highlight">
+            <span class="home-intro__highlight-word" aria-label="silky-"><span class="c">s</span><span class="c">i</span><span class="c">l</span><span class="c">k</span><span class="c">y</span><span class="c">-</span></span><span class="home-intro__highlight-word" aria-label="smooth"><span class="c">s</span><span class="c">m</span><span class="c">o</span><span class="c">o</span><span class="c">t</span><span class="c">h</span></span>
+            <span class="home-intro__highlight-word" aria-label="performance"><span class="c">p</span><span class="c">e</span><span class="c">r</span><span class="c">f</span><span class="c">o</span><span class="c">r</span><span class="c">m</span><span class="c">a</span><span class="c">n</span><span class="c">c</span><span class="c">e</span></span></span> and unmatched support so you can focus on the <span class="home-intro__highlight">
+            <span class="home-intro__highlight-word" aria-label="fun"><span class="c">f</span><span class="c">u</span><span class="c">n</span></span>
+            <span class="home-intro__highlight-word" aria-label="stuff."><span class="c">s</span><span class="c">t</span><span class="c">u</span><span class="c">f</span><span class="c">f</span><span class="c">.</span></span></span></h2>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="home-animate" class="home-animate" data-block="home-animate">
+  <div id="home-animate-trigger" class="home-animate__wrapper">
+    <div class="home-animate__landing-wrapper">
+      <div class="container">
+        <div class="home-animate__container">
+          <div class="home-animate__intro-heading">
+            <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" fill="none" viewBox="0 0 31 31" class="diamond-mob" aria-hidden="true">
+  <path fill="url(#home-animate-aything-diamond-mob-a)" d="M14.793.707a1 1 0 0 1 1.414 0l14.086 14.086a1 1 0 0 1 0 1.414L16.207 30.293a1 1 0 0 1-1.414 0L.707 16.207a1 1 0 0 1 0-1.414L14.793.707Z"></path>
+  <path fill="url(#home-animate-aything-diamond-mob-b)" fill-opacity=".6" d="M14.793.707a1 1 0 0 1 1.414 0l14.086 14.086a1 1 0 0 1 0 1.414L16.207 30.293a1 1 0 0 1-1.414 0L.707 16.207a1 1 0 0 1 0-1.414L14.793.707Z"></path>
+  <defs>
+    <linearGradient id="home-animate-aything-diamond-mob-a" x1="-17.351" x2="37.709" y1="-3.586" y2="18.045" gradientUnits="userSpaceOnUse">
+      <stop offset=".427" stop-color="#FF8709"></stop>
+      <stop offset=".792" stop-color="#F7BDF8"></stop>
+    </linearGradient>
+    <pattern id="home-animate-aything-diamond-mob-b" width="6.452" height="6.452" patternContentUnits="objectBoundingBox">
+      <use xlink:href="#svg-noise" transform="scale(.0129)"></use>
+    </pattern>
+  </defs>
+</svg>
+            <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" fill="none" viewBox="0 0 31 31" class="timer-mob" aria-hidden="true">
+  <path fill="url(#home-animate-anything-timer-mob-a)" fill-rule="evenodd" d="M16.436 14.799a1 1 0 0 0 0 1.402L29.326 29.3c.622.632.174 1.701-.713 1.701H2.387c-.887 0-1.335-1.07-.713-1.701L14.564 16.2a1 1 0 0 0 0-1.402L1.674 1.7C1.052 1.07 1.5 0 2.387 0h26.226c.887 0 1.335 1.07.713 1.701L16.436 14.8Z" clip-rule="evenodd"></path>
+  <path fill="url(#home-animate-anything-timer-mob-b)" fill-opacity=".6" fill-rule="evenodd" d="M16.436 14.799a1 1 0 0 0 0 1.402L29.326 29.3c.622.632.174 1.701-.713 1.701H2.387c-.887 0-1.335-1.07-.713-1.701L14.564 16.2a1 1 0 0 0 0-1.402L1.674 1.7C1.052 1.07 1.5 0 2.387 0h26.226c.887 0 1.335 1.07.713 1.701L16.436 14.8Z" clip-rule="evenodd"></path>
+  <defs>
+    <linearGradient id="home-animate-anything-timer-mob-a" x1="-2.648" x2="27.964" y1="-.976" y2="41.184" gradientUnits="userSpaceOnUse">
+      <stop offset=".27" stop-color="#FEC5FB"></stop>
+      <stop offset=".838" stop-color="#00BAE2"></stop>
+    </linearGradient>
+    <pattern id="home-animate-anything-timer-mob-b" width="6.452" height="6.452" patternContentUnits="objectBoundingBox">
+      <use xlink:href="#svg-noise" transform="scale(.0129)"></use>
+    </pattern>
+  </defs>
+</svg>
+            <div class="home-animate__intro-heading--pink-outer">
+              <div class="home-animate__intro-heading--pink">
+                <h3 class="visually-hidden">Animate Anything</h3>
+                <h3 aria-hidden="true">Animate<span> Anything</span></h3>
+              </div>
+            </div>
+            <div class="home-animate__intro-heading-inner">
+              <div class="home-animate__intro-heading--orange">
+                <p class="visually-hidden">That's right, Anything</p>
+                <p aria-hidden="true">
+                  <span>That's right, </span>Anything</p>
+              </div>
+            </div>
+          </div>
+          <div class="home-animate__intro-flair">
+            <svg width="496" height="248" viewBox="0 0 496 248" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" class="half-circle" aria-hidden="true">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M496 248C496 111.033 384.967 5.987e-06 248 0C111.033 -5.987e-06 5.987e-06 111.033 0 248L496 248Z" fill="url(#paint0_radial_2080_56314)"></path>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M496 248C496 111.033 384.967 5.987e-06 248 0C111.033 -5.987e-06 5.987e-06 111.033 0 248L496 248Z" fill="url(#pattern-home-animate-half-circle-0)" fill-opacity="0.6"></path>
+<defs>
+<pattern id="pattern-home-animate-half-circle-0" patternContentUnits="objectBoundingBox" width="0.201613" height="0.403226">
+<use xlink:href="#svg-noise" transform="scale(0.000403226 0.000806452)"></use>
+</pattern>
+<radialGradient id="paint0_radial_2080_56314" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(137.354 461.661) rotate(-54.9042) scale(517.614 425.925)">
+<stop offset="0.380208" stop-color="#D1FFBC"></stop>
+<stop offset="0.734375" stop-color="#0AE448"></stop>
+<stop offset="1" stop-color="#0AA3E4"></stop>
+</radialGradient>
+</defs>
+</svg>
+            <svg width="248" height="248" viewBox="0 0 248 248" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" class="flower" aria-hidden="true">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M62 124C27.7583 124 0 151.758 0 186C0 220.242 27.7583 248 62 248C96.2417 248 124 220.242 124 186C124 220.242 151.758 248 186 248C220.242 248 248 220.242 248 186C248 151.758 220.242 124 186 124C220.242 124 248 96.2417 248 62C248 27.7583 220.242 0 186 0C151.758 0 124 27.7583 124 62C124 27.7583 96.2417 0 62 0C27.7583 0 0 27.7583 0 62C0 96.2417 27.7583 124 62 124Z" fill="url(#paint0_radial_2080_56318)"></path>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M62 124C27.7583 124 0 151.758 0 186C0 220.242 27.7583 248 62 248C96.2417 248 124 220.242 124 186C124 220.242 151.758 248 186 248C220.242 248 248 220.242 248 186C248 151.758 220.242 124 186 124C220.242 124 248 96.2417 248 62C248 27.7583 220.242 0 186 0C151.758 0 124 27.7583 124 62C124 27.7583 96.2417 0 62 0C27.7583 0 0 27.7583 0 62C0 96.2417 27.7583 124 62 124Z" fill="url(#paint1_radial_2080_56318)"></path>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M62 124C27.7583 124 0 151.758 0 186C0 220.242 27.7583 248 62 248C96.2417 248 124 220.242 124 186C124 220.242 151.758 248 186 248C220.242 248 248 220.242 248 186C248 151.758 220.242 124 186 124C220.242 124 248 96.2417 248 62C248 27.7583 220.242 0 186 0C151.758 0 124 27.7583 124 62C124 27.7583 96.2417 0 62 0C27.7583 0 0 27.7583 0 62C0 96.2417 27.7583 124 62 124Z" fill="url(#pattern-home-animate-flower-0)" fill-opacity="0.6"></path>
+<defs>
+<pattern id="pattern-home-animate-flower-0" patternContentUnits="objectBoundingBox" width="0.403226" height="0.403226">
+<use xlink:href="#svg-noise" transform="scale(0.000806452)"></use>
+</pattern>
+<radialGradient id="paint0_radial_2080_56318" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(76.3114 176.859) rotate(-90) scale(194.26 195.353)">
+<stop stop-color="#E193FF"></stop>
+<stop offset="0.6721" stop-color="#8E78DA"></stop>
+<stop offset="0.7378" stop-color="#937DDB"></stop>
+<stop offset="0.8164" stop-color="#A28BDD"></stop>
+<stop offset="0.9014" stop-color="#BAA3E2"></stop>
+<stop offset="0.9905" stop-color="#DBC3E7"></stop>
+<stop offset="1" stop-color="#DFC7E8"></stop>
+</radialGradient>
+<radialGradient id="paint1_radial_2080_56318" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(-27 234) rotate(-68.2758) scale(275.572 434.122)">
+<stop stop-color="#FFE2F2"></stop>
+<stop offset="0.609375" stop-color="#FFADDA"></stop>
+<stop offset="0.776042" stop-color="#FF7CC5"></stop>
+<stop offset="0.911458" stop-color="#FF71BF"></stop>
+<stop offset="1" stop-color="#F84FAC"></stop>
+</radialGradient>
+</defs>
+</svg>
+            <svg width="52" height="62" viewBox="0 0 52 62" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" class="timer" aria-hidden="true">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M29.2532 28.1943C27.7212 29.751 27.7212 32.249 29.2532 33.8057L50.3023 55.1943C52.7911 57.7232 50.9996 62 47.4513 62H26H4.54865C1.00044 62 -0.79113 57.7232 1.69768 55.1943L22.7468 33.8057C24.2788 32.249 24.2788 29.7511 22.7468 28.1943L1.69769 6.80572C-0.791119 4.27676 1.00044 5.24575e-07 4.54865 8.34769e-07L26 2.71011e-06L47.4514 4.58544e-06C50.9996 4.89564e-06 52.7911 4.27676 50.3023 6.80572L29.2532 28.1943Z" fill="url(#paint0_linear_2080_57096)"></path>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M29.2532 28.1943C27.7212 29.751 27.7212 32.249 29.2532 33.8057L50.3023 55.1943C52.7911 57.7232 50.9996 62 47.4513 62H26H4.54865C1.00044 62 -0.79113 57.7232 1.69768 55.1943L22.7468 33.8057C24.2788 32.249 24.2788 29.7511 22.7468 28.1943L1.69769 6.80572C-0.791119 4.27676 1.00044 5.24575e-07 4.54865 8.34769e-07L26 2.71011e-06L47.4514 4.58544e-06C50.9996 4.89564e-06 52.7911 4.27676 50.3023 6.80572L29.2532 28.1943Z" fill="url(#pattern-home-animate-timer-0)"></path>
+<defs>
+<pattern id="pattern-home-animate-timer-0" patternContentUnits="objectBoundingBox" width="8.06452" height="8.06452">
+<use xlink:href="#svg-noise" transform="scale(0.016129)"></use>
+</pattern>
+<linearGradient id="paint0_linear_2080_57096" x1="-7.77612" y1="17.8134" x2="63.2463" y2="31" gradientUnits="userSpaceOnUse">
+<stop offset="0.0242443" stop-color="#EDBEFF"></stop>
+<stop offset="0.84375" stop-color="#8E78DA"></stop>
+</linearGradient>
+</defs>
+</svg>
+            <img class="circle" src="assets/circle.png" alt="">
+            <svg width="60" height="60" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" class="diamond" aria-hidden="true">
+<path d="M27.1716 1.82843C28.7337 0.266333 31.2663 0.26633 32.8284 1.82843L58.1716 27.1716C59.7337 28.7337 59.7337 31.2663 58.1716 32.8284L32.8284 58.1716C31.2663 59.7337 28.7337 59.7337 27.1716 58.1716L1.82843 32.8284C0.266333 31.2663 0.26633 28.7337 1.82843 27.1716L27.1716 1.82843Z" fill="url(#paint0_linear_2080_57095)"></path>
+<path d="M27.1716 1.82843C28.7337 0.266333 31.2663 0.26633 32.8284 1.82843L58.1716 27.1716C59.7337 28.7337 59.7337 31.2663 58.1716 32.8284L32.8284 58.1716C31.2663 59.7337 28.7337 59.7337 27.1716 58.1716L1.82843 32.8284C0.266333 31.2663 0.26633 28.7337 1.82843 27.1716L27.1716 1.82843Z" fill="url(#pattern-home-animate-diamond-0)" fill-opacity="0.6"></path>
+<defs>
+<pattern id="pattern-home-animate-diamond-0" patternContentUnits="objectBoundingBox" width="3.22581" height="3.22581">
+<use xlink:href="#svg-noise" transform="scale(0.00645161)"></use>
+</pattern>
+<linearGradient id="paint0_linear_2080_57095" x1="-35.7015" y1="-8.17164" x2="74.4179" y2="35.0896" gradientUnits="userSpaceOnUse">
+<stop offset="0.427083" stop-color="#FF8709"></stop>
+<stop offset="0.791667" stop-color="#F7BDF8"></stop>
+</linearGradient>
+</defs>
+</svg>
+          </div>
+          <div class="home-animate__intro-text">
+            <p class="visually-hidden">Whether you're animating UI, SVG or creating immersive WebGL experiences, haider has your back.</p>
+            <p class="body-m" aria-hidden="true">Whether you're animating UI, SVG or <span class="home-animate__intro-text-flower"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" fill="none" viewBox="0 0 62 62" class="flower-mob" aria-hidden="true">
+  <path fill="url(#home-animate-anything-flower-mobile-a)" fill-rule="evenodd" d="M18.256 30.33c-1.001.211-2.038.322-3.1.322C6.786 30.651 0 23.79 0 15.325S6.785 0 15.155 0s15.156 6.862 15.156 15.326c0 .709-.048 1.406-.14 2.09h1.657c-.092-.684-.14-1.381-.14-2.09C31.689 6.862 38.475 0 46.845 0 55.214 0 62 6.862 62 15.326S55.214 30.65 46.844 30.65c-.94 0-1.862-.086-2.755-.252V31.6a15.083 15.083 0 0 1 2.755-.252C55.214 31.349 62 38.21 62 46.674 62 55.138 55.214 62 46.844 62c-8.37 0-15.155-6.862-15.155-15.326 0-1.074.11-2.123.317-3.135h-1.945c.164.904.25 1.835.25 2.787 0 8.464-6.785 15.326-15.155 15.326S0 54.79 0 46.326 6.785 31 15.155 31c1.063 0 2.1.11 3.1.321v-.99Z" clip-rule="evenodd"></path>
+  <path fill="url(#home-animate-anything-flower-mobile-b)" fill-opacity=".6" fill-rule="evenodd" d="M18.256 30.33c-1.001.211-2.038.322-3.1.322C6.786 30.651 0 23.79 0 15.325S6.785 0 15.155 0s15.156 6.862 15.156 15.326c0 .709-.048 1.406-.14 2.09h1.657c-.092-.684-.14-1.381-.14-2.09C31.689 6.862 38.475 0 46.845 0 55.214 0 62 6.862 62 15.326S55.214 30.65 46.844 30.65c-.94 0-1.862-.086-2.755-.252V31.6a15.083 15.083 0 0 1 2.755-.252C55.214 31.349 62 38.21 62 46.674 62 55.138 55.214 62 46.844 62c-8.37 0-15.155-6.862-15.155-15.326 0-1.074.11-2.123.317-3.135h-1.945c.164.904.25 1.835.25 2.787 0 8.464-6.785 15.326-15.155 15.326S0 54.79 0 46.326 6.785 31 15.155 31c1.063 0 2.1.11 3.1.321v-.99Z" clip-rule="evenodd"></path>
+  <defs>
+    <linearGradient id="home-animate-anything-flower-mobile-a" x1="50.449" x2=".172" y1="74.75" y2="20.03" gradientUnits="userSpaceOnUse">
+      <stop offset=".144" stop-color="#FFE9FE"></stop>
+      <stop offset="1" stop-color="#FF96F9"></stop>
+    </linearGradient>
+    <pattern id="home-animate-anything-flower-mobile-b" width="1.613" height="1.613" patternContentUnits="objectBoundingBox">
+      <use xlink:href="#svg-noise" transform="scale(.00323)"></use>
+    </pattern>
+  </defs>
+</svg>
+</span> creating immersive WebGL experiences, haider has your back.</p>
+          </div>
+          <div class="home-animate__mobile-text-wrapper">
+            <div class="home-animate__mobile-text-wrapper-svg">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 223 140" aria-hidden="true">
+  <path stroke="#FFFCE1" stroke-width="5" d="M215.725 0c0 142.962-208.252 144.087-208.252 0"></path>
+  <path stroke="#FFFCE1" stroke-dasharray="4 4" d="M8.024.704v137.333M215.15.704v137.333"></path>
+  <path fill="#0AE448" stroke="#FFFCE1" stroke-miterlimit="10" d="M14.475 134.278c1.881-2.817.944-6.514-2.092-8.259-3.037-1.745-7.024-.876-8.905 1.941-1.88 2.817-.944 6.514 2.093 8.259s7.023.875 8.904-1.941ZM219.522 134.278c1.881-2.817.944-6.514-2.093-8.259s-7.023-.876-8.904 1.941c-1.881 2.817-.944 6.514 2.092 8.259 3.037 1.745 7.024.876 8.905-1.941Z"></path>
+</svg>
+            </div>
+            <p class="heading-r">Nice and Easy Easings</p>
+            <p class="home-animate__mobile-easings-text">Add personality to your animations with a huge variety of super plug and play eases or build your own custom curves.</p>
+          </div>
+          <div class="home-animate__mobile-text-wrapper">
+            <div class="home-animate__mobile-text-wrapper-svg">
+              <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" fill="none" viewBox="0 0 99 99" class="diamond-vecto-mob" aria-hidden="true">
+  <path fill="url(#a)" d="M98.59 49.09 49.91.41a.579.579 0 0 0-.82 0L.41 49.09a.579.579 0 0 0 0 .82l48.68 48.68a.579.579 0 0 0 .82 0l48.68-48.68a.579.579 0 0 0 0-.82Z"></path>
+  <path fill="url(#b)" fill-opacity=".6" d="M98.59 49.09 49.91.41a.579.579 0 0 0-.82 0L.41 49.09a.579.579 0 0 0 0 .82l48.68 48.68a.579.579 0 0 0 .82 0l48.68-48.68a.579.579 0 0 0 0-.82Z"></path>
+  <defs>
+    <linearGradient id="a" x1="60.816" x2="38.263" y1="20.902" y2="87.976" gradientUnits="userSpaceOnUse">
+      <stop offset=".199" stop-color="#F7BDF8"></stop>
+      <stop offset="1" stop-color="#2F3CC0"></stop>
+    </linearGradient>
+    <pattern id="b" width="2.857" height="2.857" patternContentUnits="objectBoundingBox">
+      <use xlink:href="#c" transform="scale(.00571)"></use>
+    </pattern>
+  </defs>
+</svg>
+              <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" fill="none" viewBox="0 0 192 190" aria-hidden="true">
+  <path fill="url(#a)" fill-rule="evenodd" d="M95.54 5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5ZM31.112 31.433a2.5 2.5 0 1 0-3.224-3.822 2.5 2.5 0 0 0 3.224 3.822Zm127.756.004a2.501 2.501 0 0 1 3.227-3.824 2.502 2.502 0 0 1-3.227 3.824ZM2.5 93a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5Zm186.041 0a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5Zm-29.972 69.81a2.503 2.503 0 0 1 .297-3.525 2.502 2.502 0 0 1 3.227 3.825 2.502 2.502 0 0 1-3.524-.3Zm-127.092.001a2.501 2.501 0 1 0-3.824-3.226 2.501 2.501 0 0 0 3.824 3.226ZM98 187.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z" clip-rule="evenodd"></path>
+  <path fill="url(#b)" fill-opacity=".6" fill-rule="evenodd" d="M95.54 5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5ZM31.112 31.433a2.5 2.5 0 1 0-3.224-3.822 2.5 2.5 0 0 0 3.224 3.822Zm127.756.004a2.501 2.501 0 0 1 3.227-3.824 2.502 2.502 0 0 1-3.227 3.824ZM2.5 93a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5Zm186.041 0a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5Zm-29.972 69.81a2.503 2.503 0 0 1 .297-3.525 2.502 2.502 0 0 1 3.227 3.825 2.502 2.502 0 0 1-3.524-.3Zm-127.092.001a2.501 2.501 0 1 0-3.824-3.226 2.501 2.501 0 0 0 3.824 3.226ZM98 187.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z" clip-rule="evenodd"></path>
+  <path fill="url(#c)" fill-rule="evenodd" d="M95.5 70a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5ZM73.053 81.112a2.5 2.5 0 1 0-3.225-3.821 2.5 2.5 0 0 0 3.225 3.821Zm43.856 0a2.5 2.5 0 1 1 3.224-3.82 2.5 2.5 0 0 1-3.224 3.82ZM67.5 93a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5Zm56 0a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5Zm-6.888 20.133a2.5 2.5 0 1 1 3.82-3.225 2.5 2.5 0 0 1-3.82 3.225Zm-43.26 0a2.5 2.5 0 1 0-3.822-3.224 2.5 2.5 0 0 0 3.822 3.224ZM98 122.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z" clip-rule="evenodd"></path>
+  <path fill="url(#d)" fill-opacity=".6" fill-rule="evenodd" d="M95.5 70a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5ZM73.053 81.112a2.5 2.5 0 1 0-3.225-3.821 2.5 2.5 0 0 0 3.225 3.821Zm43.856 0a2.5 2.5 0 1 1 3.224-3.82 2.5 2.5 0 0 1-3.224 3.82ZM67.5 93a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5Zm56 0a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5Zm-6.888 20.133a2.5 2.5 0 1 1 3.82-3.225 2.5 2.5 0 0 1-3.82 3.225Zm-43.26 0a2.5 2.5 0 1 0-3.822-3.224 2.5 2.5 0 0 0 3.822 3.224ZM98 122.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z" clip-rule="evenodd"></path>
+  <defs>
+    <linearGradient id="a" x1="62.173" x2="147.334" y1="18.397" y2="190.78" gradientUnits="userSpaceOnUse">
+      <stop offset=".199" stop-color="#F7BDF8"></stop>
+      <stop offset="1" stop-color="#2F3CC0"></stop>
+    </linearGradient>
+    <linearGradient id="c" x1="84.852" x2="111.564" y1="70.81" y2="125.481" gradientUnits="userSpaceOnUse">
+      <stop offset=".199" stop-color="#F7BDF8"></stop>
+      <stop offset="1" stop-color="#2F3CC0"></stop>
+    </linearGradient>
+    <pattern id="b" width="1.047" height="1.053" patternContentUnits="objectBoundingBox">
+      <use xlink:href="#e" transform="scale(.0021)"></use>
+    </pattern>
+    <pattern id="d" width="3.279" height="3.333" patternContentUnits="objectBoundingBox">
+      <use xlink:href="#e" transform="scale(.00656 .00667)"></use>
+    </pattern>
+  </defs>
+</svg>
+            </div>
+            <p class="home-animate__mobile-easings-text">Arrange, Control and Choreograph animation sequences in a snap.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="home-animate__scroll-wrapper">
+      <div class="home-animate__text-track">
+        <p class="visually-hidden">Nice and easy easing. Add personality to your animations with a huge variety of super plug-and-play eases, or build your own custom curves. Choreograph animation sequences in a snap.</p>
+        <p class="home-animate__text-group home-animate__text-group--nice" aria-hidden="true">
+          <span class="home-animate__text home-animate__text--green-gradient home-animate__text--large">
+            <span>Nice and</span>
+          </span>
+          <span class="home-animate__text home-animate__text--purple-gradient">
+            <span>Easy</span>
+          </span>
+          <span class="home-animate__text home-animate__text--orange-gradient">
+            <span>Easing</span>
+          </span>
+        </p><p class="home-animate__text-group home-animate__text-group--add" aria-hidden="true">
+          <span>Add</span>
+          <span class="home-animate__personality-wrap">
+            <span class="home-animate__icon home-animate__icon--hand"><svg width="100" height="113" viewBox="0 0 100 113" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M19.9433 24.6971C18.5656 19.4276 21.8749 14.0544 27.1498 12.6749C32.4523 11.2886 37.9084 14.3974 39.2795 19.6413L41.9371 29.8059C42.033 29.7611 42.1283 29.7156 42.2235 29.6702C42.674 29.4553 43.1225 29.2412 43.6216 29.1108C46.6933 28.3076 49.838 29.0184 52.1992 30.7701C53.255 29.9515 54.4153 29.258 55.7828 28.9005C57.5457 28.4395 59.3245 28.4868 60.965 28.946L60.8961 28.3154L59.7573 17.871C59.1696 12.4828 63.1598 7.63379 68.6081 7.0397C74.0283 6.44888 79.0353 10.2901 79.6256 15.7048L81.9252 36.7914L85.2 55.1013C86.8111 61.2634 86.0863 67.527 83.5899 72.9564L86.7665 85.1062C87.2615 86.9992 86.6835 88.9314 85.7099 90.4727C84.7359 92.0132 83.363 93.3389 81.6527 94.5871C78.2331 97.0841 73.4823 99.2257 68.0116 100.656C62.5407 102.086 57.3834 102.536 53.1854 102.03C51.0863 101.777 49.1947 101.307 47.5938 100.438C45.9927 99.5693 44.5785 98.1551 44.0845 96.2657L40.9598 84.3144C38.5541 82.7837 36.172 80.8823 33.8906 78.5274C29.7012 74.204 25.3632 70.4809 21.4681 67.138L21.4661 67.1364C19.1711 65.1666 17.0302 63.329 15.1637 61.5782C12.6471 59.2167 10.6218 57.0515 9.35561 54.613C8.08925 52.1746 7.81026 49.0718 9.32847 46.5607C10.5336 44.5678 12.4723 43.2438 14.5131 42.7026C17.8041 41.8281 21.2248 42.7222 24.5897 43.9274C24.6697 43.9564 24.7394 43.9889 24.8094 44.0216C24.8448 44.0381 24.8804 44.0547 24.9173 44.0709C24.95 44.0852 24.9836 44.0991 25.0195 44.1123L19.9433 24.6971ZM61.6334 35.0798L61.8074 36.6756C61.9655 38.124 63.2676 39.1703 64.7162 39.0123C66.1646 38.8544 67.2108 37.552 67.0527 36.1036L66.6143 32.0821C66.6016 31.9649 66.5812 31.8503 66.554 31.7388L64.9797 17.3018C64.7049 14.782 66.4628 12.5576 69.1771 12.2613C71.8634 11.9684 74.1269 13.7368 74.4036 16.274L75.973 30.6674L75.9264 30.6567L76.8839 39.0198L77.1696 40.6868C77.2475 41.0826 77.3342 41.5649 77.4089 41.9808C77.4094 41.9836 77.4099 41.9864 77.4104 41.9893C77.4903 42.4336 77.5563 42.801 77.5832 42.9039L80.1176 56.4302C83.1578 68.0579 75.9494 80.0444 63.8724 83.202C55.7474 85.3264 46.5216 84.0345 37.6431 74.8735C33.1431 70.2295 28.5616 66.2874 24.6158 62.8923L24.6104 62.8879L24.6001 62.8791C22.4292 61.0112 20.4512 59.3089 18.7855 57.7464C16.4384 55.5443 14.7141 53.592 13.978 52.1747C13.2417 50.7567 13.2583 50.2694 13.8571 49.2787C14.4013 48.3799 14.9586 48.0192 15.8819 47.7741C17.0876 47.4532 19.8453 47.839 22.7914 48.8942C25.7384 49.9492 28.8933 51.5074 31.3143 52.7738C32.6021 53.4445 34.19 52.9442 34.8606 51.6563C35.5313 50.3684 35.0308 48.7797 33.7428 48.1091C33.3802 47.9195 32.9204 47.7217 32.4494 47.5193C32.0173 47.3336 31.5761 47.1437 31.1918 46.9525L25.0255 23.3682C24.3799 20.899 25.8646 18.4401 28.479 17.7566C31.1207 17.066 33.5558 18.5181 34.197 20.9704L38.9513 39.1546C39.1195 39.8378 39.5548 40.4236 40.1584 40.7837C40.7628 41.1437 41.4863 41.2451 42.1659 41.0674C42.8466 40.8895 43.4269 40.4471 43.7779 39.8374C44.1288 39.2277 44.2208 38.504 44.0339 37.8257L43.3177 35.0863C43.8086 34.7184 44.3015 34.3623 44.9503 34.1927C47.0118 33.6537 48.9788 34.4744 50.0358 35.9601C50.5308 36.6658 51.3408 37.0836 52.2028 37.0779C53.0651 37.0731 53.8688 36.6452 54.3557 35.9327C54.9849 35.0222 55.9175 34.2945 57.1114 33.9823C58.8476 33.5284 60.5135 34.0123 61.6334 35.0798ZM65.2008 88.2843C59.6256 89.7419 53.4027 89.7052 47.2051 87.4323L49.167 94.9374C49.2104 95.1031 49.3542 95.3818 50.1113 95.7927C50.8693 96.2042 52.172 96.6202 53.8154 96.8183C57.1033 97.2141 61.748 96.8651 66.6827 95.5749C71.6174 94.2847 75.8699 92.3084 78.5519 90.3507C79.8922 89.3716 80.8181 88.3749 81.2793 87.6436C81.7416 86.9129 81.7276 86.5984 81.6849 86.4354L79.7436 79.0102C76.1224 83.3902 71.1407 86.7312 65.2008 88.2843Z" fill="#161614"></path>
+<path d="M61.8074 36.6756L61.6334 35.0798C60.5135 34.0123 58.8476 33.5284 57.1114 33.9823C55.9175 34.2945 54.9849 35.0222 54.3557 35.9327C53.8688 36.6452 53.0651 37.0731 52.2028 37.0779C51.3408 37.0836 50.5308 36.6658 50.0358 35.9601C48.9788 34.4744 47.0118 33.6537 44.9503 34.1927C44.3015 34.3623 43.8086 34.7184 43.3177 35.0863L44.0339 37.8257C44.2208 38.504 44.1288 39.2277 43.7779 39.8374C43.4269 40.4471 42.8466 40.8895 42.1659 41.0674C41.4863 41.2451 40.7628 41.1437 40.1584 40.7837C39.5548 40.4236 39.1195 39.8378 38.9513 39.1546L34.197 20.9704C33.5558 18.5181 31.1207 17.066 28.479 17.7566C25.8646 18.4401 24.3799 20.899 25.0255 23.3682L31.1918 46.9525C31.5761 47.1437 32.0173 47.3336 32.4494 47.5193C32.9204 47.7217 33.3802 47.9195 33.7428 48.1091C35.0308 48.7797 35.5313 50.3684 34.8606 51.6563C34.19 52.9442 32.6021 53.4445 31.3143 52.7738C28.8933 51.5074 25.7384 49.9492 22.7914 48.8942C19.8453 47.839 17.0876 47.4532 15.8819 47.7741C14.9586 48.0192 14.4013 48.3799 13.8571 49.2787C13.2583 50.2694 13.2417 50.7567 13.978 52.1747C14.7141 53.592 16.4384 55.5443 18.7855 57.7464C20.4512 59.3089 22.4292 61.0112 24.6001 62.8791L24.6104 62.8879L24.6158 62.8923C28.5616 66.2874 33.1431 70.2295 37.6431 74.8735C46.5216 84.0345 55.7474 85.3264 63.8724 83.202C75.9494 80.0444 83.1578 68.0579 80.1176 56.4302L77.5832 42.9039C77.5563 42.801 77.4903 42.4336 77.4104 41.9893L77.4089 41.9808C77.3342 41.5649 77.2475 41.0826 77.1696 40.6868L76.8839 39.0198L75.9264 30.6567L75.973 30.6674L74.4036 16.274C74.1269 13.7368 71.8634 11.9684 69.1771 12.2613C66.4628 12.5576 64.7049 14.782 64.9797 17.3018L66.554 31.7388C66.5812 31.8503 66.6016 31.9649 66.6143 32.0821L67.0527 36.1036C67.2108 37.552 66.1646 38.8544 64.7162 39.0123C63.2676 39.1703 61.9655 38.124 61.8074 36.6756Z" fill="#161614"></path>
+<path d="M47.2051 87.4323C53.4027 89.7052 59.6256 89.7419 65.2008 88.2843C71.1407 86.7312 76.1224 83.3902 79.7436 79.0102L81.6849 86.4354C81.7276 86.5984 81.7416 86.9129 81.2793 87.6436C80.8181 88.3749 79.8922 89.3716 78.5519 90.3507C75.8699 92.3084 71.6174 94.2847 66.6827 95.5749C61.748 96.8651 57.1033 97.2141 53.8154 96.8183C52.172 96.6202 50.8693 96.2042 50.1113 95.7927C49.3542 95.3818 49.2104 95.1031 49.167 94.9374L47.2051 87.4323Z" fill="#161614"></path>
+<path d="M77.4088 41.9808C77.3342 41.5649 77.2475 41.0826 77.1696 40.6868L76.8839 39.0198L75.9264 30.6567L75.973 30.6674L74.4036 16.274C74.1269 13.7368 71.8634 11.9684 69.1771 12.2613C66.4628 12.5576 64.7049 14.782 64.9797 17.3018L66.554 31.7388C66.5812 31.8503 66.6016 31.9649 66.6143 32.0821L67.0527 36.1036C67.2108 37.552 66.1646 38.8544 64.7162 39.0123C63.2676 39.1703 61.9655 38.124 61.8074 36.6756L61.6334 35.0798C60.5135 34.0123 58.8476 33.5284 57.1114 33.9823C55.9175 34.2945 54.9849 35.0222 54.3557 35.9327C53.8688 36.6452 53.0651 37.0731 52.2028 37.0779C51.3408 37.0836 50.5308 36.6658 50.0358 35.9601C48.9788 34.4744 47.0118 33.6537 44.9503 34.1927C44.3015 34.3623 43.8086 34.7184 43.3177 35.0863L44.0339 37.8257C44.2208 38.504 44.1289 39.2277 43.7779 39.8374C43.4269 40.4471 42.8466 40.8895 42.1659 41.0674C41.4863 41.2451 40.7628 41.1437 40.1584 40.7837C39.5548 40.4236 39.1195 39.8378 38.9513 39.1546L34.197 20.9704C33.5558 18.5181 31.1207 17.066 28.479 17.7566C25.8646 18.4401 24.3799 20.899 25.0255 23.3682L31.1918 46.9525C31.5761 47.1437 32.0173 47.3336 32.4494 47.5193C32.9204 47.7217 33.3802 47.9195 33.7428 48.1091C35.0308 48.7797 35.5313 50.3684 34.8606 51.6563C34.19 52.9442 32.6021 53.4445 31.3143 52.7738C28.8933 51.5074 25.7384 49.9492 22.7914 48.8942C19.8453 47.839 17.0876 47.4532 15.8819 47.7741C14.9586 48.0192 14.4013 48.3799 13.8571 49.2787C13.2583 50.2694 13.2417 50.7567 13.978 52.1747C14.7141 53.592 16.4384 55.5443 18.7855 57.7464C20.4512 59.3089 22.4292 61.0112 24.6001 62.8791L24.6104 62.8879L24.6158 62.8923C28.5616 66.2874 33.1431 70.2295 37.6431 74.8735C46.5216 84.0345 55.7474 85.3264 63.8724 83.202C75.9494 80.0444 83.1577 68.0579 80.1176 56.4302L77.5832 42.9039C77.5563 42.801 77.4903 42.4336 77.4104 41.9893M77.4088 41.9808L77.4104 41.9893M77.4088 41.9808C77.4094 41.9836 77.4099 41.9865 77.4104 41.9893M27.1498 12.6749C21.8749 14.0544 18.5656 19.4276 19.9433 24.6971L25.0195 44.1123C24.9836 44.0991 24.95 44.0852 24.9173 44.0709C24.8804 44.0547 24.8448 44.0381 24.8094 44.0216C24.7394 43.9889 24.6697 43.9564 24.5897 43.9274C21.2248 42.7222 17.8041 41.8281 14.5131 42.7026C12.4723 43.2438 10.5336 44.5678 9.32847 46.5607C7.81026 49.0718 8.08925 52.1746 9.35561 54.613C10.6218 57.0515 12.6471 59.2167 15.1637 61.5782C17.0302 63.329 19.1711 65.1666 21.4661 67.1364L21.4681 67.138C25.3632 70.4809 29.7012 74.204 33.8906 78.5274C36.172 80.8823 38.5541 82.7837 40.9598 84.3144L44.0845 96.2657C44.5785 98.1551 45.9927 99.5693 47.5938 100.438C49.1947 101.307 51.0863 101.777 53.1854 102.03C57.3834 102.536 62.5407 102.086 68.0116 100.656C73.4823 99.2257 78.2331 97.0841 81.6527 94.5871C83.363 93.3389 84.7359 92.0132 85.7099 90.4727C86.6835 88.9314 87.2615 86.9992 86.7665 85.1062L83.5899 72.9565C86.0863 67.527 86.8111 61.2634 85.2 55.1013L81.9252 36.7914L79.6256 15.7048C79.0353 10.2901 74.0283 6.44888 68.6081 7.0397C63.1598 7.63379 59.1696 12.4828 59.7573 17.871L60.8961 28.3154L60.965 28.946C59.3245 28.4868 57.5457 28.4395 55.7828 28.9005C54.4153 29.258 53.255 29.9515 52.1992 30.7701C49.838 29.0184 46.6933 28.3076 43.6216 29.1108C43.1225 29.2412 42.674 29.4553 42.2235 29.6702C42.1283 29.7156 42.033 29.7611 41.9371 29.8059L39.2795 19.6413C37.9084 14.3974 32.4523 11.2886 27.1498 12.6749ZM47.2051 87.4323C53.4027 89.7052 59.6256 89.7419 65.2008 88.2843C71.1407 86.7312 76.1224 83.3902 79.7436 79.0102L81.6849 86.4354C81.7276 86.5984 81.7416 86.9129 81.2793 87.6436C80.8181 88.3749 79.8922 89.3716 78.5519 90.3508C75.8699 92.3084 71.6174 94.2847 66.6827 95.5749C61.7481 96.8651 57.1033 97.2141 53.8154 96.8183C52.172 96.6202 50.8693 96.2042 50.1113 95.7927C49.3542 95.3818 49.2104 95.1031 49.167 94.9374L47.2051 87.4323Z" stroke="#FFFCE1" stroke-width="3"></path>
+</svg>
+</span>
+            <span class="home-animate__personality" aria-label="personality"> <span class="c">p</span><span class="c">e</span><span class="c">r</span><span class="c">s</span><span class="c">o</span><span class="c">n</span><span class="c">a</span><span class="c">l</span><span class="c">i</span><span class="c">t</span><span class="c">y</span> </span>
+            <span class="home-animate__icon home-animate__icon--circle"><svg width="155" height="124" viewBox="0 0 155 124" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true">
+<path d="M114.577 16.7765C114.176 17.0039 114.012 17.4907 114.19 17.9137C123.826 41.3135 115.82 68.0885 94.5769 80.0841C73.3337 92.0796 46.239 85.1288 31.1434 64.8042C30.8702 64.4357 30.3648 64.322 29.9641 64.5494L0.464816 81.2031C0.00488856 81.4624 -0.140804 82.0629 0.150635 82.4996C25.729 120.911 74.9457 134.708 113.256 113.087C151.567 91.4655 165.096 42.2187 145.351 0.518573C145.123 0.0409342 144.536 -0.141026 144.076 0.118264L114.577 16.7719V16.7765Z" fill="url(#paint0_linear_2080_57114)"></path>
+<path d="M114.577 16.7765C114.176 17.0039 114.012 17.4907 114.19 17.9137C123.826 41.3135 115.82 68.0885 94.5769 80.0841C73.3337 92.0796 46.239 85.1288 31.1434 64.8042C30.8702 64.4357 30.3648 64.322 29.9641 64.5494L0.464816 81.2031C0.00488856 81.4624 -0.140804 82.0629 0.150635 82.4996C25.729 120.911 74.9457 134.708 113.256 113.087C151.567 91.4655 165.096 42.2187 145.351 0.518573C145.123 0.0409342 144.536 -0.141026 144.076 0.118264L114.577 16.7719V16.7765Z" fill="url(#pattern-home-animate-cutout-half-circle-0)" fill-opacity="0.6"></path>
+<defs>
+<pattern id="pattern-home-animate-cutout-half-circle-0" patternContentUnits="objectBoundingBox" width="1.29555" height="1.62184">
+<use xlink:href="#svg-noise" transform="scale(0.00259111 0.00324368)"></use>
+</pattern>
+<linearGradient id="paint0_linear_2080_57114" x1="-18.9141" y1="-15.6329" x2="8.70042" y2="120.212" gradientUnits="userSpaceOnUse">
+<stop offset="0.335249" stop-color="#CD237F"></stop>
+<stop offset="1" stop-color="#F7BDF8"></stop>
+</linearGradient>
+</defs>
+</svg>
+</span>
+          </span>
+          <span>to</span>
+          <span>&nbsp;your</span>
+          <span>&nbsp;animations</span>
+          <span>&nbsp;with</span>
+          <span>&nbsp;a&nbsp;</span>
+          <span class="home-animate__huge">
+            <span>huge</span></span>
+          <span>&nbsp;variety</span>
+          <span>&nbsp;of</span>
+        </p><p class="home-animate__text-group home-animate__text-group--super" aria-hidden="true">
+          <span class="home-animate__icon home-animate__icon--asterisk"><svg width="124" height="124" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" fill="none" viewBox="0 0 124 124" aria-hidden="true">
+  <path fill="#fff" fill-rule="evenodd" d="m43.184 54.206-35.557.137a7.656 7.656 0 0 0 0 15.313l35.557.138-25.045 25.24a7.657 7.657 0 0 0 10.828 10.827l25.24-25.045.136 35.557a7.657 7.657 0 0 0 15.313 0l.138-35.557 25.24 25.045a7.656 7.656 0 0 0 10.827-10.828l-25.045-25.24 35.557-.137a7.657 7.657 0 0 0 0-15.313l-35.557-.137 25.045-25.24a7.657 7.657 0 0 0-10.828-10.828l-25.24 25.046-.137-35.557a7.657 7.657 0 0 0-15.313 0l-.137 35.557-25.24-25.045a7.657 7.657 0 0 0-10.828 10.828l25.046 25.24Z" clip-rule="evenodd"></path>
+  <path fill="url(#paint0_radial_2080_57111)" fill-rule="evenodd" d="m43.184 54.206-35.557.137a7.656 7.656 0 0 0 0 15.313l35.557.138-25.045 25.24a7.657 7.657 0 0 0 10.828 10.827l25.24-25.045.136 35.557a7.657 7.657 0 0 0 15.313 0l.138-35.557 25.24 25.045a7.656 7.656 0 0 0 10.827-10.828l-25.045-25.24 35.557-.137a7.657 7.657 0 0 0 0-15.313l-35.557-.137 25.045-25.24a7.657 7.657 0 0 0-10.828-10.828l-25.24 25.046-.137-35.557a7.657 7.657 0 0 0-15.313 0l-.137 35.557-25.24-25.045a7.657 7.657 0 0 0-10.828 10.828l25.046 25.24Z" clip-rule="evenodd"></path>
+  <path fill="url(#pattern-home-animate-asterisk-0)" fill-rule="evenodd" d="m43.184 54.206-35.557.137a7.656 7.656 0 0 0 0 15.313l35.557.138-25.045 25.24a7.657 7.657 0 0 0 10.828 10.827l25.24-25.045.136 35.557a7.657 7.657 0 0 0 15.313 0l.138-35.557 25.24 25.045a7.656 7.656 0 0 0 10.827-10.828l-25.045-25.24 35.557-.137a7.657 7.657 0 0 0 0-15.313l-35.557-.137 25.045-25.24a7.657 7.657 0 0 0-10.828-10.828l-25.24 25.046-.137-35.557a7.657 7.657 0 0 0-15.313 0l-.137 35.557-25.24-25.045a7.657 7.657 0 0 0-10.828 10.828l25.046 25.24Z" clip-rule="evenodd"></path>
+  <defs>
+    <radialGradient id="paint0_radial_2080_57111" cx="0" cy="0" r="1" gradientTransform="rotate(-90 63.541 25.385) scale(97.6761)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFEBE7"></stop>
+      <stop offset=".672" stop-color="#FF9C7C"></stop>
+      <stop offset=".816" stop-color="#FF9983"></stop>
+      <stop offset=".901" stop-color="#FF774B"></stop>
+      <stop offset="1" stop-color="#E76F00"></stop>
+    </radialGradient>
+    <pattern id="pattern-home-animate-asterisk-0" width=".806" height=".806" patternContentUnits="objectBoundingBox">
+      <use xlink:href="#svg-noise" transform="scale(.00161)"></use>
+    </pattern>
+  </defs>
+</svg></span>
+          <span class="home-animate__text home-animate__text--green home-animate__text--large">
+            <span>Super</span>
+          </span>
+          <span class="home-animate__plug-and-play-wrap">
+            <span class="home-animate__text home-animate__text--pink home-animate__text--large">
+              <span>
+                <span>Plug</span><span>-and-</span><span>play</span>
+              </span>
+            </span>
+          </span>
+          <span class="home-animate__icon home-animate__icon--curve">
+            <svg width="191" height="149" viewBox="0 0 191 149" fill="none" xmlns="http://www.w3.org/2000/svg" id="home-animate__icon--curve" aria-hidden="true">
+<path id="home-animate__icon--curve-path" d="M188 33.0001C188 160 2.99953 161 2.99955 33.0001" stroke="#FFFCE1" stroke-width="5" data-original="M3 146C116.996 146 74.3933 3.00001 188 3"></path>
+</svg>
+            <svg width="150" height="18" viewBox="0 0 150 18" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="curved-line-toggle-one" class="curve-toggle curve-toggle--one" aria-hidden="true">
+<line id="curved-line-toggle-one-dashed-line" x1="136.68" y1="8.18018" x2="14.6797" y2="8.18017" stroke="#FFFCE1" stroke-dasharray="4 4"></line>
+<path id="curved-line-toggle-one-circle" d="M5.89417 13.7658C8.59652 15.4585 12.1379 14.6255 13.8042 11.9052C15.4704 9.18497 14.6305 5.60759 11.9282 3.91493C9.22584 2.22227 5.68439 3.05531 4.01814 5.77556C2.3519 8.49582 3.19183 12.0732 5.89417 13.7658Z" fill="#0AE448" stroke="#FFFCE1" stroke-miterlimit="10"></path>
+<rect id="curved-line-toggle-one-box" x="133.5" y="0.5" width="16" height="16" fill="url(#curved-line-toggle-one-gradient)"></rect>
+<rect id="curved-line-toggle-one-box" x="133.5" y="0.5" width="16" height="16" fill="url(#curved-line-toggle-one-noise)" fill-opacity="0.6"></rect>
+<rect id="curved-line-toggle-one-box" x="133.5" y="0.5" width="16" height="16" stroke="#FFFCE1"></rect>
+<defs>
+<pattern id="curved-line-toggle-one-noise" patternContentUnits="objectBoundingBox" width="11.7647" height="11.7647">
+<use xlink:href="#svg-noise" transform="scale(0.0235294)"></use>
+</pattern>
+<linearGradient id="curved-line-toggle-one-gradient" x1="133.794" y1="4.26589" x2="146.855" y2="10.1922" gradientUnits="userSpaceOnUse">
+  <stop offset="0.152177" stop-color="#0AE448"></stop>
+  <stop offset="0.854509" stop-color="#ABFF84"></stop>
+</linearGradient>
+</defs>
+</svg>
+            <svg width="150" height="18" viewBox="0 0 150 18" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="curved-line-toggle-two" class="curve-toggle curve-toggle--two" aria-hidden="true">
+<line x1="13.4766" y1="9.49707" x2="135.477" y2="9.49709" stroke="#FFFCE1" stroke-dasharray="4 4"></line>
+<rect x="16.6563" y="17.1772" width="16" height="16" transform="rotate(-180 16.6563 17.1772)" fill="url(#curved-line-toggle-two-gradient)"></rect>
+<rect x="16.6563" y="17.1772" width="16" height="16" transform="rotate(-180 16.6563 17.1772)" fill="url(#curved-line-toggle-two-noise)" fill-opacity="0.6"></rect>
+<rect x="16.6563" y="17.1772" width="16" height="16" transform="rotate(-180 16.6563 17.1772)" stroke="#FFFCE1"></rect>
+<path d="M144.262 3.91141C141.56 2.21875 138.018 3.05176 136.352 5.77202C134.686 8.49227 135.526 12.0697 138.228 13.7623C140.93 15.455 144.472 14.6219 146.138 11.9017C147.804 9.18143 146.964 5.60407 144.262 3.91141Z" fill="#0AE448" stroke="#FFFCE1" stroke-miterlimit="10"></path>
+<defs>
+<pattern id="curved-line-toggle-two-noise" patternContentUnits="objectBoundingBox" width="11.7647" height="11.7647">
+<use xlink:href="#svg-noise" transform="scale(0.0235294)"></use>
+</pattern>
+<linearGradient id="curved-line-toggle-two-gradient" x1="0.793615" y1="5.30886" x2="13.855" y2="11.2352" gradientUnits="userSpaceOnUse">
+  <stop offset="0.152177" stop-color="#0AE448"></stop>
+  <stop offset="0.854509" stop-color="#ABFF84"></stop>
+</linearGradient>
+</defs>
+</svg>
+          </span>
+        </p>
+        <p class="home-animate__text-group home-animate__text-group--eases" aria-hidden="true">
+          <span>eases</span>
+          <span>,</span>
+          <span>&nbsp;or</span>
+          <span>&nbsp;build</span>
+          <span>&nbsp;your</span>
+          <span>&nbsp;own</span>
+          <span class="home-animate__custom" aria-label="custom"> <span class="c">c</span><span class="c">u</span><span class="c">s</span><span class="c">t</span><span class="c">o</span><span class="c">m</span></span>
+          <span class="home-animate__curve-wrap">&nbsp;<span class="home-animate__curves" aria-label="curves"><span class="c">c</span><span class="c">u</span><span class="c">r</span><span class="c">v</span><span class="c">e</span><span class="c">s</span></span>&nbsp;</span>
+          <span class="home-animate__text-group home-animate__text-group--choreograph">
+            <span class="home-animate__text home-animate__text--pink home-animate__text--large">
+              <span>Choreograph</span>
+            </span>
+            <span class="home-animate__icon home-animate__icon--key">
+              <svg width="100" height="100" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true">
+<path d="M0.062829 99.1428L23.1727 53.2861C18.8869 47.6097 16.3823 40.531 16.4831 32.8691C16.7173 14.9206 31.4451 0.259516 49.5044 0.00323521C67.5638 -0.253046 83.5187 14.7497 83.5187 33.3139C83.5187 40.8079 81.029 47.7216 76.8261 53.2891L99.936 99.1457C100.135 99.5375 99.8471 100 99.4055 100H0.593387C0.151759 100 -0.132791 99.5375 0.062829 99.1457V99.1428Z" fill="url(#paint0_linear_2157_50914)"></path>
+<path d="M0.062829 99.1428L23.1727 53.2861C18.8869 47.6097 16.3823 40.531 16.4831 32.8691C16.7173 14.9206 31.4451 0.259516 49.5044 0.00323521C67.5638 -0.253046 83.5187 14.7497 83.5187 33.3139C83.5187 40.8079 81.029 47.7216 76.8261 53.2891L99.936 99.1457C100.135 99.5375 99.8471 100 99.4055 100H0.593387C0.151759 100 -0.132791 99.5375 0.062829 99.1457V99.1428Z" fill="url(#pattern-home-animate-key-0)" fill-opacity="0.34"></path>
+<defs>
+<pattern id="pattern-home-animate-key-0" patternContentUnits="objectBoundingBox" width="1" height="1">
+<use xlink:href="#svg-noise" transform="scale(0.000750751)"></use>
+</pattern>
+<linearGradient id="paint0_linear_2157_50914" x1="32.5444" y1="9.6827" x2="77.5148" y2="100.215" gradientUnits="userSpaceOnUse">
+<stop offset="0.198661" stop-color="#F7BDF8"></stop>
+<stop offset="1" stop-color="#2F3CC0"></stop>
+</linearGradient>
+</defs>
+</svg>
+            </span>
+            <span class="home-animate__text home-animate__text--green home-animate__text--large">
+              <span>animation</span>
+            </span>
+            <span class="home-animate__text home-animate__text--orange home-animate__text--large">
+              <span>sequences</span>
+            </span>
+          </span>
+          <span class="home-animate__text-group home-animate__text-group--snap">
+            <span>&nbsp;in</span>
+            <span>a</span>
+            <span class="home-animate__diamond">
+              <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" fill="none" viewBox="0 0 99 99" aria-hidden="true">
+  <path fill="url(#paint0_linear_2163_48870)" d="M98.59 49.09 49.91.41a.579.579 0 0 0-.82 0L.41 49.09a.579.579 0 0 0 0 .82l48.68 48.68a.579.579 0 0 0 .82 0l48.68-48.68a.579.579 0 0 0 0-.82Z"></path>
+  <path fill="url(#pattern0)" fill-opacity=".6" d="M98.59 49.09 49.91.41a.579.579 0 0 0-.82 0L.41 49.09a.579.579 0 0 0 0 .82l48.68 48.68a.579.579 0 0 0 .82 0l48.68-48.68a.579.579 0 0 0 0-.82Z"></path>
+  <defs>
+    <linearGradient id="paint0_linear_2163_48870" x1="60.816" x2="38.263" y1="20.902" y2="87.976" gradientUnits="userSpaceOnUse">
+      <stop offset=".199" stop-color="#F7BDF8"></stop>
+      <stop offset="1" stop-color="#2F3CC0"></stop>
+    </linearGradient>
+    <pattern id="pattern0" width="2.857" height="2.857" patternContentUnits="objectBoundingBox">
+      <use xlink:href="#image0_2163_48870" transform="scale(.00571)"></use>
+    </pattern>
+  </defs>
+</svg>
+            </span>
+            <span class="home-animate__snap">
+              <span>snap</span>
+              <span>snap</span>
+            </span>
+          </span>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="home-tools" data-block="home-tools">
+    <div class="container">
+        <div class="home-tools__section-heading">
+            <h3 class="subtitle subtitle--regular subtitle--left " data-block="subtitle">
+    <div class="subtitle__brace"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 27 78" aria-hidden="true">
+  <path fill="#FFFCE1" d="M26.52 77.21h-5.75c-6.83 0-12.38-5.56-12.38-12.38V48.38C8.39 43.76 4.63 40 .01 40v-4c4.62 0 8.38-3.76 8.38-8.38V12.4C8.38 5.56 13.94 0 20.77 0h5.75v4h-5.75c-4.62 0-8.38 3.76-8.38 8.38V27.6c0 4.34-2.25 8.17-5.64 10.38 3.39 2.21 5.64 6.04 5.64 10.38v16.45c0 4.62 3.76 8.38 8.38 8.38h5.75v4.02Z"></path>
+</svg>
+</div>
+    <p class="subtitle__label">haider Tools</p>
+    <div class="subtitle__brace"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 27 78" aria-hidden="true">
+  <path fill="#FFFCE1" d="M26.52 77.21h-5.75c-6.83 0-12.38-5.56-12.38-12.38V48.38C8.39 43.76 4.63 40 .01 40v-4c4.62 0 8.38-3.76 8.38-8.38V12.4C8.38 5.56 13.94 0 20.77 0h5.75v4h-5.75c-4.62 0-8.38 3.76-8.38 8.38V27.6c0 4.34-2.25 8.17-5.64 10.38 3.39 2.21 5.64 6.04 5.64 10.38v16.45c0 4.62 3.76 8.38 8.38 8.38h5.75v4.02Z"></path>
+</svg>
+</div>
+  </h3>
+        </div>
+        <div class="home-tools__rows">
+            <div id="home-tools-scroll" class="home-tools__row-wrapper">
+                <div class="grid">
+                    <div class="col col-tablet-4 col-desktop-3">
+                        <div class="home-tools__svg-wrapper">
+                            <svg width="380" height="332" viewBox="0 0 380 332" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true">
+    <g id="home-tools-scroll-curve">
+        <path fill-rule="evenodd" clip-rule="evenodd" d="M190 171.267C200.346 171.267 208.733 179.654 208.733 190V246.197C208.733 293.491 247.072 331.83 294.366 331.83C341.66 331.83 380 293.491 380 246.197V190C380 85.0658 294.934 0 190 0C85.0663 0 0.000549316 85.0658 0.000549316 190V246.197C0.000549316 293.491 38.34 331.83 85.6342 331.83C132.928 331.83 171.268 293.491 171.268 246.197V190C171.268 179.654 179.655 171.267 190 171.267Z" fill="url(#paint0_linear_1790_33970)"></path>
+        <path fill-rule="evenodd" clip-rule="evenodd" d="M190 171.267C200.346 171.267 208.733 179.654 208.733 190V246.197C208.733 293.491 247.072 331.83 294.366 331.83C341.66 331.83 380 293.491 380 246.197V190C380 85.0658 294.934 0 190 0C85.0663 0 0.000549316 85.0658 0.000549316 190V246.197C0.000549316 293.491 38.34 331.83 85.6342 331.83C132.928 331.83 171.268 293.491 171.268 246.197V190C171.268 179.654 179.655 171.267 190 171.267Z" fill="url(#pattern-home-tools-scroll-0)" fill-opacity="0.6"></path>
+    </g>
+    <path id="home-tools-scroll-path" d="M 85 246.1967 V 190.83 C 85 132.66 131.66 85.5 189.83 85.5 C 248 85.5 294.5 132.66 294.5 190.83 V 246.1967"></path>
+    <path id="home-tools-scroll-mask" d="M 84.5 246.1967 V 190.83 C 84.5 132.66 131.66 85.5 189.83 85.5 C 248 85.5 295.16 132.66 295.16 190.83 V 333" stroke="var(--color-just-black)" stroke-width="175" stroke-miterlimit="10"></path>
+    <g id="home-tools-scroll-ball" transform="matrix(1,0,0,1,209.23198,-0.36625)">
+        <rect width="172" height="172" rx="85.6337" transform="matrix(-1 0 0 1 171.268 160.563)" fill="url(#paint1_linear_1790_33970)"></rect>
+        <rect width="172" height="172" rx="85.6337" transform="matrix(-1 0 0 1 171.268 160.563)" fill="url(#pattern-home-tools-scroll-1)" fill-opacity="0.6"></rect>
+    </g>
+    <defs>
+        <pattern id="pattern-home-tools-scroll-0" patternContentUnits="objectBoundingBox" width="0.526317" height="0.602717">
+        <use xlink:href="#svg-noise" transform="scale(0.00105263 0.00120543)"></use>
+        </pattern>
+        <pattern id="pattern-home-tools-scroll-1" patternContentUnits="objectBoundingBox" width="1.16776" height="1.16776">
+        <use xlink:href="#svg-noise" transform="scale(0.00233553)"></use>
+        </pattern>
+        <linearGradient id="paint0_linear_1790_33970" x1="412.458" y1="-10.4465" x2="100.768" y2="481.138" gradientUnits="userSpaceOnUse">
+        <stop offset="0.26957" stop-color="#FEC5FB"></stop>
+        <stop offset="0.838196" stop-color="#00BAE2"></stop>
+        </linearGradient>
+        <linearGradient id="paint1_linear_1790_33970" x1="-14.6291" y1="-5.39174" x2="154.494" y2="227.531" gradientUnits="userSpaceOnUse">
+        <stop offset="0.26957" stop-color="#FEC5FB"></stop>
+        <stop offset="0.838196" stop-color="#00BAE2"></stop>
+        </linearGradient>
+    </defs>
+</svg>
+                        </div>
+                    </div>
+                    <div class="col col-tablet-7 col-tablet-start-6 col-desktop-8 col-desktop-start-5">
+                        <div class="home-tools__column-heading">
+                            <a href="#" class="pseudo-link"><h4 class="heading-r" style="color: var(--color-pink)">Scroll</h4></a>
+                        </div>
+                        <div class="home-tools__column-text">
+                            <p class="body-l">Turn scrolling into silky-smooth storytelling.</p>
+                        </div>
+                        <div class="home-tools__button">
+    <a href="#" class="button button--stroke " style="--button-stroke: var(--color-surface-white);--button-hoverColor: var(--color-just-black);" data-block="button">
+      <span class="button__flair"></span>
+        <span class="button__label">Explore Scroll</span>
+      </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="home-tools-svg" class="home-tools__row-wrapper">
+                <div class="grid">
+                    <div class="col col-tablet-4 col-desktop-3">
+                        <div class="home-tools__svg-wrapper">
+                            <svg width="372" height="370" viewBox="0 0 372 370" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true">
+    <g filter="url(#goo)">
+        <g fill="url(#paint0_radial_1655_45341)">
+            <path class="home-tools-svg-circle-small" d="M190 275C190 327.467 147.467 370 95 370C42.5329 370 0 327.467 0 275C0 222.533 42.5329 180 95 180C147.467 180 190 222.533 190 275Z" transform="matrix(1,0,0,1,0,0)"></path>
+            <path class="home-tools-svg-circle-small" d="M190 275C190 327.467 147.467 370 95 370C42.5329 370 0 327.467 0 275C0 222.533 42.5329 180 95 180C147.467 180 190 222.533 190 275Z" fill="url(#pattern-home-tools-svg-0)"></path>
+            <path class="home-tools-svg-circle" d="M85 7.99999C85 3.58172 88.5817 0 93 0H363.884C368.302 0 371.884 3.58172 371.884 8V277C371.884 281.418 368.302 285 363.884 285H93C88.5817 285 85 281.418 85 277V7.99999Z" data-original="M190 275C190 327.467 147.467 370 95 370C42.5329 370 0 327.467 0 275C0 222.533 42.5329 180 95 180C147.467 180 190 222.533 190 275Z"></path>
+            <path class="home-tools-svg-circle" d="M85 7.99999C85 3.58172 88.5817 0 93 0H363.884C368.302 0 371.884 3.58172 371.884 8V277C371.884 281.418 368.302 285 363.884 285H93C88.5817 285 85 281.418 85 277V7.99999Z" fill="url(#pattern-home-tools-svg-0)" data-original="M190 275C190 327.467 147.467 370 95 370C42.5329 370 0 327.467 0 275C0 222.533 42.5329 180 95 180C147.467 180 190 222.533 190 275Z"></path>
+        </g>
+    </g>
+    <path id="home-tools-svg-square-large" d="M85 7.99999C85 3.58172 88.5817 0 93 0H363.884C368.302 0 371.884 3.58172 371.884 8V277C371.884 281.418 368.302 285 363.884 285H93C88.5817 285 85 281.418 85 277V7.99999Z"></path>
+    <defs>
+        <pattern id="pattern-home-tools-svg-0" patternContentUnits="objectBoundingBox" width="0.261429" height="0.263158">
+            <use xlink:href="#svg-noise" transform="scale(0.000522859 0.000526316)"></use>
+        </pattern>
+        <radialGradient id="paint0_radial_1655_45341" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(-4.01487e-06 268.924) rotate(-48.1016) scale(361.295 241.508)">
+            <stop stop-color="#FFD9B0"></stop>
+            <stop offset="0.807292" stop-color="#FD9F3B"></stop>
+            <stop offset="1" stop-color="#FF8709"></stop>
+        </radialGradient>
+        <filter id="goo">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="6" result="blur"></feGaussianBlur>
+            <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -9" result="goo"></feColorMatrix>
+            <feComposite in="SourceGraphic" in2="goo" operator="atop"></feComposite>
+        </filter>
+    </defs>
+</svg>
+                        </div>
+                    </div>
+                    <div class="col col-tablet-7 col-tablet-start-6 col-desktop-8 col-desktop-start-5">
+                        <div class="home-tools__column-heading">
+                            <a href="#" class="pseudo-link"><h4 class="heading-r" style="color: var(--color-orangey)">SVG</h4></a>
+                        </div>
+                        <div class="home-tools__column-text">
+                            <p class="body-l">Move, morph and much more with our SVG plugins</p>
+                        </div>
+                        <div class="home-tools__button">
+    <a href="#" class="button button--stroke " style="--button-stroke: var(--color-surface-white);--button-hoverColor: var(--color-just-black);" data-block="button">
+      <span class="button__flair"></span>
+        <span class="button__label">Explore SVG</span>
+      </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="home-tools-text" class="home-tools__row-wrapper">
+                <div class="grid">
+                    <div class="col col-tablet-4 col-desktop-3">
+                        <div class="home-tools__text-flair">
+                            <div id="home-tools-text-square-wrapper">
+                                <svg id="home-tools-text-square" viewBox="0 0 191 190" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true">
+    <rect x="0.751099" y="190.001" width="190" height="190" rx="8" transform="rotate(-90 0.751099 190.001)" fill="url(#home-tools-text-square-radial)"></rect>
+    <rect x="0.751099" y="190.001" width="190" height="190" rx="8" transform="rotate(-90 0.751099 190.001)" fill="url(#home-tools-text-square-pattern)" fill-opacity="0.6"></rect>
+    <defs>
+        <pattern id="home-tools-text-square-pattern" patternContentUnits="objectBoundingBox" width="0.526316" height="0.526316">
+        <use xlink:href="#svg-noise" transform="scale(0.00105263)"></use>
+        </pattern>
+        <radialGradient id="home-tools-text-square-radial" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(230.59 344.759) rotate(-142.224) scale(310.168 148.907)">
+            <stop offset="0.270833" stop-color="#DFDCFF"></stop>
+            <stop offset="1" stop-color="#A69EFF"></stop>
+        </radialGradient>
+    </defs>
+</svg>
+                            </div>
+                            <svg id="home-tools-text-te" viewBox="0 0 134 91" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M45.3424 88.5169L45.3424 14.1349L74.6177 14.1349V0.565247L0.864014 0.565247L0.864014 14.1349L30.265 14.1349L30.265 88.5169H45.3424Z" fill="#FFFCE1"></path>
+    <path d="M102.875 90.4015C118.581 90.4015 129.763 81.732 133.156 67.4085H118.706C116.445 74.0677 110.665 77.837 103.001 77.837C91.6927 77.837 84.4053 69.9214 83.4001 58.2364L133.407 58.2364V54.7183C133.03 33.1073 120.465 19.9146 101.619 19.9146C83.0232 19.9146 68.574 33.4843 68.574 55.4722C68.574 75.8267 82.5206 90.4015 102.875 90.4015ZM84.0283 47.8078C86.29 38.2588 92.8235 32.4791 101.619 32.4791C110.288 32.4791 116.194 38.2588 118.078 47.8078L84.0283 47.8078Z" fill="#FFFCE1"></path>
+</svg>
+                            <svg id="home-tools-text-xt" viewBox="0 0 113 90" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M16.7684 89.899L32.474 66.9059L48.054 89.899H64.7648L40.7666 56.603L64.3879 23.307L47.8027 23.307L32.474 45.5462L17.0197 23.307L0.434492 23.307L24.0558 56.603L0.0575562 89.899H16.7684Z" fill="#FFFCE1"></path>
+    <path d="M111.358 89.899L111.358 77.3344H103.819C98.2905 77.3344 95.4006 74.1933 95.4006 68.5393V35.8715L112.614 35.8715L112.614 23.307L95.4006 23.307V0.565247L80.5745 0.565247V23.307L68.8895 23.307L68.8895 35.8715L80.5745 35.8715V69.5444C80.5745 82.7372 88.3645 89.899 102.814 89.899H111.358Z" fill="#FFFCE1"></path>
+</svg>
+                            <div id="home-tools-text-circle-wrapper">
+                                <svg viewBox="0 0 191 190" fill="none" id="home-tools-text-circle" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true">
+    <rect x="0.751099" y="190.001" width="190" height="190" rx="95" transform="rotate(-90 0.751099 190.001)" fill="url(#home-tools-text-circle-radial)"></rect>
+    <rect x="0.751099" y="190.001" width="190" height="190" rx="95" transform="rotate(-90 0.751099 190.001)" fill="url(#home-tools-text-circle-pattern)" fill-opacity="0.6"></rect>
+    <defs>
+        <pattern id="home-tools-text-circle-pattern" patternContentUnits="objectBoundingBox" width="0.526316" height="0.526316">
+        <use xlink:href="#svg-noise" transform="scale(0.00105263)"></use>
+        </pattern>
+        <radialGradient id="home-tools-text-circle-radial" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(230.59 344.759) rotate(-142.224) scale(310.168 148.907)">
+        <stop offset="0.270833" stop-color="#DFDCFF"></stop>
+        <stop offset="1" stop-color="#A69EFF"></stop>
+        </radialGradient>
+    </defs>
+</svg>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col col-tablet-7 col-tablet-start-6 col-desktop-8 col-desktop-start-5">
+                        <div class="home-tools__column-heading">
+                            <a href="#" class="pseudo-link"><h4 class="heading-r" style="color: var(--color-lilac)">Text</h4></a>
+                        </div>
+                        <div class="home-tools__column-text">
+                            <p class="body-l">Leave them lost for words with seamless text effects.</p>
+                        </div>
+                        <div class="home-tools__button">
+    <a href="#" class="button button--stroke " style="--button-stroke: var(--color-surface-white);--button-hoverColor: var(--color-just-black);" data-block="button">
+      <span class="button__flair"></span>
+        <span class="button__label">Explore Text</span>
+      </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="home-tools-ui" class="home-tools__row-wrapper">
+                <div class="grid">
+                    <div class="col col-tablet-4 col-desktop-3">
+                        <div class="home-tools__ui-flair">
+                            <svg class="home-tools-ui-square" viewBox="0 0 126 126" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true">
+    <path x="0" y="0" width="126" height="126" fill-rule="evenodd" clip-rule="evenodd" d="M126 0H252H378V126V252V378H252H126H0V252V126V0H126Z" fill="url(#paint0_radial_2272_69113)"></path>
+    <path x="0" y="0" width="126" height="126" fill-rule="evenodd" clip-rule="evenodd" d="M126 0H252H378V126V252V378H252H126H0V252V126V0H126Z" fill="url(#pattern0)" fill-opacity="0.6"></path>
+    <defs>
+        <pattern id="pattern0" patternContentUnits="objectBoundingBox" width="0.26455" height="0.26455">
+            <use xlink:href="#svg-noise" transform="scale(0.000529101)"></use>
+        </pattern>
+        <radialGradient id="paint0_radial_2272_69113" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(120.621 271.082) rotate(-90) scale(297.755 298.542)">
+            <stop stop-color="#F0FCFF"></stop>
+            <stop offset="0.6721" stop-color="#9BEDFF"></stop>
+            <stop offset="0.760417" stop-color="#98ECFF"></stop>
+            <stop offset="0.848958" stop-color="#5BE1FF"></stop>
+            <stop offset="0.947917" stop-color="#00BAE2"></stop>
+        </radialGradient>
+    </defs>
+</svg>
+                            <svg class="home-tools-ui-square" viewBox="0 0 126 126" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true">
+    <path x="0" y="0" width="126" height="126" fill-rule="evenodd" clip-rule="evenodd" d="M126 0H252H378V126V252V378H252H126H0V252V126V0H126Z" fill="url(#paint0_radial_2272_69114)"></path>
+    <path x="0" y="0" width="126" height="126" fill-rule="evenodd" clip-rule="evenodd" d="M126 0H252H378V126V252V378H252H126H0V252V126V0H126Z" fill="url(#pattern0)" fill-opacity="0.6"></path>
+    <defs>
+        <pattern id="pattern0" patternContentUnits="objectBoundingBox" width="0.26455" height="0.26455">
+            <use xlink:href="#svg-noise" transform="scale(0.000529101)"></use>
+        </pattern>
+        <radialGradient id="paint0_radial_2272_69114" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(-5.379 271.082) rotate(-90) scale(297.755 298.542)">
+            <stop stop-color="#F0FCFF"></stop>
+            <stop offset="0.6721" stop-color="#9BEDFF"></stop>
+            <stop offset="0.760417" stop-color="#98ECFF"></stop>
+            <stop offset="0.848958" stop-color="#5BE1FF"></stop>
+            <stop offset="0.947917" stop-color="#00BAE2"></stop>
+        </radialGradient>
+    </defs>
+</svg>
+                            <svg class="home-tools-ui-square" viewBox="0 0 126 126" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true">
+    <path x="0" y="0" width="126" height="126" fill-rule="evenodd" clip-rule="evenodd" d="M126 0H252H378V126V252V378H252H126H0V252V126V0H126Z" fill="url(#paint0_radial_2272_69115)"></path>
+    <path x="0" y="0" width="126" height="126" fill-rule="evenodd" clip-rule="evenodd" d="M126 0H252H378V126V252V378H252H126H0V252V126V0H126Z" fill="url(#pattern0)" fill-opacity="0.6"></path>
+    <defs>
+        <pattern id="pattern0" patternContentUnits="objectBoundingBox" width="0.26455" height="0.26455">
+            <use xlink:href="#svg-noise" transform="scale(0.000529101)"></use>
+        </pattern>
+        <radialGradient id="paint0_radial_2272_69115" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(-131.379 271.082) rotate(-90) scale(297.755 298.542)">
+            <stop stop-color="#F0FCFF"></stop>
+            <stop offset="0.6721" stop-color="#9BEDFF"></stop>
+            <stop offset="0.760417" stop-color="#98ECFF"></stop>
+            <stop offset="0.848958" stop-color="#5BE1FF"></stop>
+            <stop offset="0.947917" stop-color="#00BAE2"></stop>
+        </radialGradient>
+    </defs>
+</svg>
+                            <svg class="home-tools-ui-square" viewBox="0 0 126 126" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true">
+    <path x="0" y="0" width="126" height="126" fill-rule="evenodd" clip-rule="evenodd" d="M126 0H252H378V126V252V378H252H126H0V252V126V0H126Z" fill="url(#paint0_radial_2272_69116)"></path>
+    <path x="0" y="0" width="126" height="126" fill-rule="evenodd" clip-rule="evenodd" d="M126 0H252H378V126V252V378H252H126H0V252V126V0H126Z" fill="url(#pattern0)" fill-opacity="0.6"></path>
+    <defs>
+        <pattern id="pattern0" patternContentUnits="objectBoundingBox" width="0.26455" height="0.26455">
+            <use xlink:href="#svg-noise" transform="scale(0.000529101)"></use>
+        </pattern>
+        <radialGradient id="paint0_radial_2272_69116" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(120.621 145.082) rotate(-90) scale(297.755 298.542)">
+            <stop stop-color="#F0FCFF"></stop>
+            <stop offset="0.6721" stop-color="#9BEDFF"></stop>
+            <stop offset="0.760417" stop-color="#98ECFF"></stop>
+            <stop offset="0.848958" stop-color="#5BE1FF"></stop>
+            <stop offset="0.947917" stop-color="#00BAE2"></stop>
+        </radialGradient>
+    </defs>
+</svg>
+                            <svg class="home-tools-ui-square" viewBox="0 0 126 126" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true">
+    <path x="0" y="0" width="126" height="126" fill-rule="evenodd" clip-rule="evenodd" d="M126 0H252H378V126V252V378H252H126H0V252V126V0H126Z" fill="url(#paint0_radial_2272_69117)"></path>
+    <path x="0" y="0" width="126" height="126" fill-rule="evenodd" clip-rule="evenodd" d="M126 0H252H378V126V252V378H252H126H0V252V126V0H126Z" fill="url(#pattern0)" fill-opacity="0.6"></path>
+    <defs>
+        <pattern id="pattern0" patternContentUnits="objectBoundingBox" width="0.26455" height="0.26455">
+            <use xlink:href="#svg-noise" transform="scale(0.000529101)"></use>
+        </pattern>
+        <radialGradient id="paint0_radial_2272_69117" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(-5.379 145.082) rotate(-90) scale(297.755 298.542)">
+            <stop stop-color="#F0FCFF"></stop>
+            <stop offset="0.6721" stop-color="#9BEDFF"></stop>
+            <stop offset="0.760417" stop-color="#98ECFF"></stop>
+            <stop offset="0.848958" stop-color="#5BE1FF"></stop>
+            <stop offset="0.947917" stop-color="#00BAE2"></stop>
+        </radialGradient>
+    </defs>
+</svg>
+                            <svg class="home-tools-ui-square" viewBox="0 0 126 126" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true">
+    <path x="0" y="0" width="126" height="126" fill-rule="evenodd" clip-rule="evenodd" d="M126 0H252H378V126V252V378H252H126H0V252V126V0H126Z" fill="url(#paint0_radial_2272_69118)"></path>
+    <path x="0" y="0" width="126" height="126" fill-rule="evenodd" clip-rule="evenodd" d="M126 0H252H378V126V252V378H252H126H0V252V126V0H126Z" fill="url(#pattern0)" fill-opacity="0.6"></path>
+    <defs>
+        <pattern id="pattern0" patternContentUnits="objectBoundingBox" width="0.26455" height="0.26455">
+            <use xlink:href="#svg-noise" transform="scale(0.000529101)"></use>
+        </pattern>
+        <radialGradient id="paint0_radial_2272_69118" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(-131.379 145.082) rotate(-90) scale(297.755 298.542)">
+            <stop stop-color="#F0FCFF"></stop>
+            <stop offset="0.6721" stop-color="#9BEDFF"></stop>
+            <stop offset="0.760417" stop-color="#98ECFF"></stop>
+            <stop offset="0.848958" stop-color="#5BE1FF"></stop>
+            <stop offset="0.947917" stop-color="#00BAE2"></stop>
+        </radialGradient>
+    </defs>
+</svg>
+                            <svg class="home-tools-ui-square" viewBox="0 0 126 126" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true">
+    <path x="0" y="0" width="126" height="126" fill-rule="evenodd" clip-rule="evenodd" d="M126 0H252H378V126V252V378H252H126H0V252V126V0H126Z" fill="url(#paint0_radial_2272_69119)"></path>
+    <path x="0" y="0" width="126" height="126" fill-rule="evenodd" clip-rule="evenodd" d="M126 0H252H378V126V252V378H252H126H0V252V126V0H126Z" fill="url(#pattern0)" fill-opacity="0.6"></path>
+    <defs>
+        <pattern id="pattern0" patternContentUnits="objectBoundingBox" width="0.26455" height="0.26455">
+            <use xlink:href="#svg-noise" transform="scale(0.000529101)"></use>
+        </pattern>
+        <radialGradient id="paint0_radial_2272_69119" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(120.621 19.082) rotate(-90) scale(297.755 298.542)">
+            <stop stop-color="#F0FCFF"></stop>
+            <stop offset="0.6721" stop-color="#9BEDFF"></stop>
+            <stop offset="0.760417" stop-color="#98ECFF"></stop>
+            <stop offset="0.848958" stop-color="#5BE1FF"></stop>
+            <stop offset="0.947917" stop-color="#00BAE2"></stop>
+        </radialGradient>
+    </defs>
+</svg>
+                            <svg class="home-tools-ui-square" viewBox="0 0 126 126" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true">
+    <path x="0" y="0" width="126" height="126" fill-rule="evenodd" clip-rule="evenodd" d="M126 0H252H378V126V252V378H252H126H0V252V126V0H126Z" fill="url(#paint0_radial_2272_69120)"></path>
+    <path x="0" y="0" width="126" height="126" fill-rule="evenodd" clip-rule="evenodd" d="M126 0H252H378V126V252V378H252H126H0V252V126V0H126Z" fill="url(#pattern0)" fill-opacity="0.6"></path>
+    <defs>
+        <pattern id="pattern0" patternContentUnits="objectBoundingBox" width="0.26455" height="0.26455">
+            <use xlink:href="#svg-noise" transform="scale(0.000529101)"></use>
+        </pattern>
+        <radialGradient id="paint0_radial_2272_69120" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(-5.379 19.082) rotate(-90) scale(297.755 298.542)">
+            <stop stop-color="#F0FCFF"></stop>
+            <stop offset="0.6721" stop-color="#9BEDFF"></stop>
+            <stop offset="0.760417" stop-color="#98ECFF"></stop>
+            <stop offset="0.848958" stop-color="#5BE1FF"></stop>
+            <stop offset="0.947917" stop-color="#00BAE2"></stop>
+        </radialGradient>
+    </defs>
+</svg>
+                            <svg class="home-tools-ui-square" viewBox="0 0 126 126" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true">
+    <path x="0" y="0" width="126" height="126" fill-rule="evenodd" clip-rule="evenodd" d="M126 0H252H378V126V252V378H252H126H0V252V126V0H126Z" fill="url(#paint0_radial_2272_69121)"></path>
+    <path x="0" y="0" width="126" height="126" fill-rule="evenodd" clip-rule="evenodd" d="M126 0H252H378V126V252V378H252H126H0V252V126V0H126Z" fill="url(#pattern0)" fill-opacity="0.6"></path>
+    <defs>
+        <pattern id="pattern0" patternContentUnits="objectBoundingBox" width="0.26455" height="0.26455">
+            <use xlink:href="#svg-noise" transform="scale(0.000529101)"></use>
+        </pattern>
+        <radialGradient id="paint0_radial_2272_69121" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(-131.379 19.082) rotate(-90) scale(297.755 298.542)">
+            <stop stop-color="#F0FCFF"></stop>
+            <stop offset="0.6721" stop-color="#9BEDFF"></stop>
+            <stop offset="0.760417" stop-color="#98ECFF"></stop>
+            <stop offset="0.848958" stop-color="#5BE1FF"></stop>
+            <stop offset="0.947917" stop-color="#00BAE2"></stop>
+        </radialGradient>
+    </defs>
+</svg>
+                        </div>
+                    </div>
+                    <div class="col col-tablet-7 col-tablet-start-6 col-desktop-8 col-desktop-start-5">
+                        <div class="home-tools__column-heading">
+                             <a href="#" class="pseudo-link"><h4 class="heading-r" style="color: var(--color-blue)">UI Interactions</h4></a>
+                        </div>
+                        <div class="home-tools__column-text">
+                            <p class="body-l">Create polished, engaging and accessible interactions.</p>
+                        </div>
+                        <div class="home-tools__button">
+    <a href="#" class="button button--stroke " style="--button-stroke: var(--color-surface-white);--button-hoverColor: var(--color-just-black);" data-block="button">
+      <span class="button__flair"></span>
+        <span class="button__label">Explore UI</span>
+      </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="brands">
+  <div class="container">
+    <div class="brands__section-heading">
+      <h3 class="subtitle subtitle--regular subtitle--left " data-block="subtitle">
+    <div class="subtitle__brace"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 27 78" aria-hidden="true">
+  <path fill="#FFFCE1" d="M26.52 77.21h-5.75c-6.83 0-12.38-5.56-12.38-12.38V48.38C8.39 43.76 4.63 40 .01 40v-4c4.62 0 8.38-3.76 8.38-8.38V12.4C8.38 5.56 13.94 0 20.77 0h5.75v4h-5.75c-4.62 0-8.38 3.76-8.38 8.38V27.6c0 4.34-2.25 8.17-5.64 10.38 3.39 2.21 5.64 6.04 5.64 10.38v16.45c0 4.62 3.76 8.38 8.38 8.38h5.75v4.02Z"></path>
+</svg>
+</div>
+    <p class="subtitle__label">Brands I admire</p>
+    <div class="subtitle__brace"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 27 78" aria-hidden="true">
+  <path fill="#FFFCE1" d="M26.52 77.21h-5.75c-6.83 0-12.38-5.56-12.38-12.38V48.38C8.39 43.76 4.63 40 .01 40v-4c4.62 0 8.38-3.76 8.38-8.38V12.4C8.38 5.56 13.94 0 20.77 0h5.75v4h-5.75c-4.62 0-8.38 3.76-8.38 8.38V27.6c0 4.34-2.25 8.17-5.64 10.38 3.39 2.21 5.64 6.04 5.64 10.38v16.45c0 4.62 3.76 8.38 8.38 8.38h5.75v4.02Z"></path>
+</svg>
+</div>
+  </h3>
+    </div>
+    <div class="brands__inner"><div class="brands__item"><span class="brand-word bw0">Northwind</span><span class="brand-word bw1">Halcyon</span><span class="brand-word bw2">Ember</span></div><div class="brands__item"><span class="brand-word bw0">Lumen</span><span class="brand-word bw1">Parallax</span><span class="brand-word bw2">Brightline</span></div><div class="brands__item"><span class="brand-word bw0">Acme&nbsp;Co</span><span class="brand-word bw1">Mooring</span><span class="brand-word bw2">Tidal</span></div><div class="brands__item"><span class="brand-word bw0">Orbital</span><span class="brand-word bw1">Quanta</span><span class="brand-word bw2">Cobalt</span></div><div class="brands__item"><span class="brand-word bw0">Kitefly</span><span class="brand-word bw1">Fieldnote</span><span class="brand-word bw2">Marrow</span></div><div class="brands__item"><span class="brand-word bw0">Vela</span><span class="brand-word bw1">Solace</span><span class="brand-word bw2">Nimbus</span></div></div>
+  </div>
+</section>
+<section class="showcase" data-block="showcase">
+  <div class="container">
+    <h3 class="heading-m">Showcase</h3>
+  </div>
+  <div class="showcase__wrap">
+    <div class="showcase__items">
+      <div class="showcase__item showcase__item--active">
+        <div class="video video--cover">
+          <div class="showcase__ph" style="--ph:radial-gradient(60% 80% at 30% 30%,rgba(10,228,72,.55),transparent 70%),#151716"><span>haider Reel 2026</span></div>
+        </div>
+      </div>
+        <div class="showcase__item">
+          <div class="video video--cover">
+            <div class="showcase__ph" style="--ph:radial-gradient(60% 80% at 70% 30%,rgba(0,186,226,.5),transparent 70%),#151716"><span>Autopilot</span></div>
+          </div>
+        </div>
+        <div class="showcase__item">
+          <div class="video video--cover">
+            <div class="showcase__ph" style="--ph:radial-gradient(60% 80% at 30% 70%,rgba(255,135,9,.5),transparent 70%),#151716"><span>Paper Plane</span></div>
+          </div>
+        </div>
+        <div class="showcase__item">
+          <div class="video video--cover">
+            <div class="showcase__ph" style="--ph:radial-gradient(60% 80% at 60% 40%,rgba(157,149,255,.5),transparent 70%),#151716"><span>Quiet Rooms</span></div>
+          </div>
+        </div>
+        <div class="showcase__item">
+          <div class="video video--cover">
+            <div class="showcase__ph" style="--ph:radial-gradient(60% 80% at 40% 60%,rgba(254,197,251,.45),transparent 70%),#151716"><span>Small Wonders</span></div>
+          </div>
+        </div>
+        <div class="showcase__item">
+          <div class="video video--cover">
+            <div class="showcase__ph" style="--ph:radial-gradient(60% 80% at 50% 50%,rgba(171,255,132,.4),transparent 70%),#151716"><span>Night Garden</span></div>
+          </div>
+        </div>
+    </div>
+    <div class="showcase__details">
+      <div class="showcase__titles"><p class="body-r active"><a href="#">haider Reel 2026</a></p><p class="body-r"><a href="#">Autopilot<span class="showcase__by"> / Studio Nine</span></a></p><p class="body-r"><a href="#">Paper Plane<span class="showcase__by"> / Field Office</span></a></p><p class="body-r"><a href="#">Quiet Rooms<span class="showcase__by"> / North Studio</span></a></p><p class="body-r"><a href="#">Small Wonders</a></p><p class="body-r"><a href="#">Night Garden<span class="showcase__by"> / L. Vale</span></a></p></div>
+      <div class="showcase__tools"><p class="body-s active"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 27 78" aria-hidden="true">
+  <path fill="#FFFCE1" d="M26.52 77.21h-5.75c-6.83 0-12.38-5.56-12.38-12.38V48.38C8.39 43.76 4.63 40 .01 40v-4c4.62 0 8.38-3.76 8.38-8.38V12.4C8.38 5.56 13.94 0 20.77 0h5.75v4h-5.75c-4.62 0-8.38 3.76-8.38 8.38V27.6c0 4.34-2.25 8.17-5.64 10.38 3.39 2.21 5.64 6.04 5.64 10.38v16.45c0 4.62 3.76 8.38 8.38 8.38h5.75v4.02Z"></path>
+</svg><span>Watch previous reels</span><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 27 78" aria-hidden="true">
+  <path fill="#FFFCE1" d="M26.52 77.21h-5.75c-6.83 0-12.38-5.56-12.38-12.38V48.38C8.39 43.76 4.63 40 .01 40v-4c4.62 0 8.38-3.76 8.38-8.38V12.4C8.38 5.56 13.94 0 20.77 0h5.75v4h-5.75c-4.62 0-8.38 3.76-8.38 8.38V27.6c0 4.34-2.25 8.17-5.64 10.38 3.39 2.21 5.64 6.04 5.64 10.38v16.45c0 4.62 3.76 8.38 8.38 8.38h5.75v4.02Z"></path>
+</svg></p><p class="body-s"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 27 78" aria-hidden="true">
+  <path fill="#FFFCE1" d="M26.52 77.21h-5.75c-6.83 0-12.38-5.56-12.38-12.38V48.38C8.39 43.76 4.63 40 .01 40v-4c4.62 0 8.38-3.76 8.38-8.38V12.4C8.38 5.56 13.94 0 20.77 0h5.75v4h-5.75c-4.62 0-8.38 3.76-8.38 8.38V27.6c0 4.34-2.25 8.17-5.64 10.38 3.39 2.21 5.64 6.04 5.64 10.38v16.45c0 4.62 3.76 8.38 8.38 8.38h5.75v4.02Z"></path>
+</svg><span>Scroll, drag, split text, inertia, custom easing</span><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 27 78" aria-hidden="true">
+  <path fill="#FFFCE1" d="M26.52 77.21h-5.75c-6.83 0-12.38-5.56-12.38-12.38V48.38C8.39 43.76 4.63 40 .01 40v-4c4.62 0 8.38-3.76 8.38-8.38V12.4C8.38 5.56 13.94 0 20.77 0h5.75v4h-5.75c-4.62 0-8.38 3.76-8.38 8.38V27.6c0 4.34-2.25 8.17-5.64 10.38 3.39 2.21 5.64 6.04 5.64 10.38v16.45c0 4.62 3.76 8.38 8.38 8.38h5.75v4.02Z"></path>
+</svg></p><p class="body-s"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 27 78" aria-hidden="true">
+  <path fill="#FFFCE1" d="M26.52 77.21h-5.75c-6.83 0-12.38-5.56-12.38-12.38V48.38C8.39 43.76 4.63 40 .01 40v-4c4.62 0 8.38-3.76 8.38-8.38V12.4C8.38 5.56 13.94 0 20.77 0h5.75v4h-5.75c-4.62 0-8.38 3.76-8.38 8.38V27.6c0 4.34-2.25 8.17-5.64 10.38 3.39 2.21 5.64 6.04 5.64 10.38v16.45c0 4.62 3.76 8.38 8.38 8.38h5.75v4.02Z"></path>
+</svg><span>Scroll, drag, split text, custom easing</span><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 27 78" aria-hidden="true">
+  <path fill="#FFFCE1" d="M26.52 77.21h-5.75c-6.83 0-12.38-5.56-12.38-12.38V48.38C8.39 43.76 4.63 40 .01 40v-4c4.62 0 8.38-3.76 8.38-8.38V12.4C8.38 5.56 13.94 0 20.77 0h5.75v4h-5.75c-4.62 0-8.38 3.76-8.38 8.38V27.6c0 4.34-2.25 8.17-5.64 10.38 3.39 2.21 5.64 6.04 5.64 10.38v16.45c0 4.62 3.76 8.38 8.38 8.38h5.75v4.02Z"></path>
+</svg></p><p class="body-s"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 27 78" aria-hidden="true">
+  <path fill="#FFFCE1" d="M26.52 77.21h-5.75c-6.83 0-12.38-5.56-12.38-12.38V48.38C8.39 43.76 4.63 40 .01 40v-4c4.62 0 8.38-3.76 8.38-8.38V12.4C8.38 5.56 13.94 0 20.77 0h5.75v4h-5.75c-4.62 0-8.38 3.76-8.38 8.38V27.6c0 4.34-2.25 8.17-5.64 10.38 3.39 2.21 5.64 6.04 5.64 10.38v16.45c0 4.62 3.76 8.38 8.38 8.38h5.75v4.02Z"></path>
+</svg><span>Scroll-driven storytelling</span><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 27 78" aria-hidden="true">
+  <path fill="#FFFCE1" d="M26.52 77.21h-5.75c-6.83 0-12.38-5.56-12.38-12.38V48.38C8.39 43.76 4.63 40 .01 40v-4c4.62 0 8.38-3.76 8.38-8.38V12.4C8.38 5.56 13.94 0 20.77 0h5.75v4h-5.75c-4.62 0-8.38 3.76-8.38 8.38V27.6c0 4.34-2.25 8.17-5.64 10.38 3.39 2.21 5.64 6.04 5.64 10.38v16.45c0 4.62 3.76 8.38 8.38 8.38h5.75v4.02Z"></path>
+</svg></p><p class="body-s"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 27 78" aria-hidden="true">
+  <path fill="#FFFCE1" d="M26.52 77.21h-5.75c-6.83 0-12.38-5.56-12.38-12.38V48.38C8.39 43.76 4.63 40 .01 40v-4c4.62 0 8.38-3.76 8.38-8.38V12.4C8.38 5.56 13.94 0 20.77 0h5.75v4h-5.75c-4.62 0-8.38 3.76-8.38 8.38V27.6c0 4.34-2.25 8.17-5.64 10.38 3.39 2.21 5.64 6.04 5.64 10.38v16.45c0 4.62 3.76 8.38 8.38 8.38h5.75v4.02Z"></path>
+</svg><span>Scroll and split text</span><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 27 78" aria-hidden="true">
+  <path fill="#FFFCE1" d="M26.52 77.21h-5.75c-6.83 0-12.38-5.56-12.38-12.38V48.38C8.39 43.76 4.63 40 .01 40v-4c4.62 0 8.38-3.76 8.38-8.38V12.4C8.38 5.56 13.94 0 20.77 0h5.75v4h-5.75c-4.62 0-8.38 3.76-8.38 8.38V27.6c0 4.34-2.25 8.17-5.64 10.38 3.39 2.21 5.64 6.04 5.64 10.38v16.45c0 4.62 3.76 8.38 8.38 8.38h5.75v4.02Z"></path>
+</svg></p><p class="body-s"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 27 78" aria-hidden="true">
+  <path fill="#FFFCE1" d="M26.52 77.21h-5.75c-6.83 0-12.38-5.56-12.38-12.38V48.38C8.39 43.76 4.63 40 .01 40v-4c4.62 0 8.38-3.76 8.38-8.38V12.4C8.38 5.56 13.94 0 20.77 0h5.75v4h-5.75c-4.62 0-8.38 3.76-8.38 8.38V27.6c0 4.34-2.25 8.17-5.64 10.38 3.39 2.21 5.64 6.04 5.64 10.38v16.45c0 4.62 3.76 8.38 8.38 8.38h5.75v4.02Z"></path>
+</svg><span>Custom easing</span><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 27 78" aria-hidden="true">
+  <path fill="#FFFCE1" d="M26.52 77.21h-5.75c-6.83 0-12.38-5.56-12.38-12.38V48.38C8.39 43.76 4.63 40 .01 40v-4c4.62 0 8.38-3.76 8.38-8.38V12.4C8.38 5.56 13.94 0 20.77 0h5.75v4h-5.75c-4.62 0-8.38 3.76-8.38 8.38V27.6c0 4.34-2.25 8.17-5.64 10.38 3.39 2.21 5.64 6.04 5.64 10.38v16.45c0 4.62 3.76 8.38 8.38 8.38h5.75v4.02Z"></path>
+</svg></p></div>
+    <a href="#" class="button button--stroke " style="--button-stroke: var(--color-surface-white);--button-hoverColor: var(--color-just-black);" data-block="button">
+      <span class="button__flair"></span>
+        <span class="button__label">Explore all work</span>
+      </a>
+      <div class="showcase__controls">
+      <button class="button button--stroke prev" style="--button-stroke: var(--color-surface-white);--button-hoverColor: var(--color-just-black);" aria-label="Previous" data-block="button">
+      <span class="button__flair"></span>
+        <span class="button__icon button__icon--circle-arrow-left"></span>
+    </button>
+      <button class="button button--stroke next" style="--button-stroke: var(--color-surface-white);--button-hoverColor: var(--color-just-black);" aria-label="Next" data-block="button">
+      <span class="button__flair"></span>
+        <span class="button__icon button__icon--circle-arrow-right"></span>
+    </button>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="footer">
+  <div class="footer-products">
+    <div class="container">
+      <nav class="grid" aria-label="Products Navigation">
+        <div class="col-6 col-tablet-4 col-desktop-2 footer__nav-container footer__nav-container--core">
+          <h2 class="footer__label"><a href="#">haider</a></h2>
+          <div class="footer__nav"><ul class="footer__menu"><li class="footer__menu-item"><a href="#" class="footer__menu-link">Core</a></li><li class="footer__menu-item"><a href="#" class="footer__menu-link">Docs</a></li><li class="footer__menu-item"><a href="#" class="footer__menu-link">All Tools</a></li></ul></div>
+        </div>
+        <div class="col-6 col-tablet-4 col-desktop-2 footer__nav-container footer__nav-container--scroll">
+          <h2 class="footer__label"><a href="#">Scroll</a></h2>
+          <div class="footer__nav"><ul class="footer__menu"><li class="footer__menu-item"><a href="#" class="footer__menu-link">Scroll Scenes</a></li><li class="footer__menu-item"><a href="#" class="footer__menu-link">Smooth Scroll</a></li><li class="footer__menu-item"><a href="#" class="footer__menu-link">Scroll To</a></li></ul></div>
+        </div>
+        <div class="col-6 col-tablet-4 col-desktop-2 footer__nav-container footer__nav-container--svg">
+          <h2 class="footer__label"><a href="#">SVG</a></h2>
+          <div class="footer__nav"><ul class="footer__menu"><li class="footer__menu-item"><a href="#" class="footer__menu-link">Draw Lines</a></li><li class="footer__menu-item"><a href="#" class="footer__menu-link">Shape Morph</a></li><li class="footer__menu-item"><a href="#" class="footer__menu-link">Motion Paths</a></li><li class="footer__menu-item"><a href="#" class="footer__menu-link">Path Helper</a></li></ul></div>
+        </div>
+        <div class="col-6 col-tablet-4 col-desktop-2 footer__nav-container footer__nav-container--ui">
+          <h2 class="footer__label"><a href="#">UI</a></h2>
+          <div class="footer__nav"><ul class="footer__menu"><li class="footer__menu-item"><a href="#" class="footer__menu-link">Flip Layouts</a></li><li class="footer__menu-item"><a href="#" class="footer__menu-link">Dragging</a></li><li class="footer__menu-item"><a href="#" class="footer__menu-link">Inertia</a></li><li class="footer__menu-item"><a href="#" class="footer__menu-link">Observer</a></li></ul></div>
+        </div>
+        <div class="col-6 col-tablet-4 col-desktop-2 footer__nav-container footer__nav-container--text">
+          <h2 class="footer__label"><a href="#">Text</a></h2>
+          <div class="footer__nav"><ul class="footer__menu"><li class="footer__menu-item"><a href="#" class="footer__menu-link">Split Text</a></li><li class="footer__menu-item"><a href="#" class="footer__menu-link">Scramble Text</a></li><li class="footer__menu-item"><a href="#" class="footer__menu-link">Text Replace</a></li></ul></div>
+        </div>
+        <div class="col-6 col-tablet-4 col-desktop-2 footer__nav-container footer__nav-container--other">
+          <h2 class="footer__label"><a href="#">Other</a></h2>
+          <div class="footer__nav"><ul class="footer__menu"><li class="footer__menu-item"><a href="#" class="footer__menu-link">Physics 2D</a></li><li class="footer__menu-item"><a href="#" class="footer__menu-link">Physics Props</a></li><li class="footer__menu-item"><a href="#" class="footer__menu-link">Dev Tools</a></li></ul></div>
+        </div>
+      </nav>
+    </div>
+  </div>
+  <div class="footer-global">
+    <div class="container">
+      <div class="grid">
+        <div class="col-12 col-tablet-5">
+          <form class="footer-global__form" onsubmit="return false">
+            <fieldset>
+              <legend class="body-m">Keep in the loop with the haider newsletter.</legend>
+              <div class="field footer-global__email">
+                <label class="visually-hidden" for="nl-email">Email Address</label>
+                <input id="nl-email" type="email" placeholder="Email Address">
+                <button class="footer-global__button" type="submit" aria-label="Subscribe"><svg viewBox="0 0 38 16" fill="none" aria-hidden="true"><path d="M0 8h36M29 1l7 7-7 7" stroke="currentColor" stroke-width="1.5"/></svg></button>
+              </div>
+            </fieldset><br><p class="js-email-feedback"></p>
+          </form>
+        </div>
+        <div class="col-12 col-tablet-6 col-desktop-5 col-tablet-start-7 col-desktop-start-8">
+          <div class="grid">
+            <div class="col-12 col-mobileLarge-6 col-tablet-6 footer__nav-container">
+              <h2 class="footer__label">haider</h2>
+              <div class="footer__nav"><ul class="footer__menu"><li class="footer__menu-item"><a href="#" class="footer__menu-link">Blog</a></li><li class="footer__menu-item"><a href="#" class="footer__menu-link">Showcase</a></li><li class="footer__menu-item"><a href="#" class="footer__menu-link">Learn haider</a></li><li class="footer__menu-item"><a href="#" class="footer__menu-link">About</a></li><li class="footer__menu-item"><a href="#" class="footer__menu-link">Contact Us</a></li></ul></div>
+            </div>
+            <div class="col-12 col-mobileLarge-6 col-tablet-6 footer__nav-container">
+              <h2 class="footer__label">Connect</h2>
+              <div class="footer__nav"><ul class="footer__menu"><li class="footer__menu-item"><a href="#" class="footer__menu-link">Forums</a></li><li class="footer__menu-item"><a href="#" class="footer__menu-link">Chat</a></li><li class="footer__menu-item"><a href="#" class="footer__menu-link">Codepen</a></li><li class="footer__menu-item"><a href="#" class="footer__menu-link">LinkedIn</a></li><li class="footer__menu-item"><a href="#" class="footer__menu-link">Bluesky</a></li><li class="footer__menu-item"><a href="#" class="footer__menu-link">GitHub</a></li><li class="footer__menu-item"><a href="#" class="footer__menu-link">X</a></li></ul></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-copy">
+    <div class="container">
+      <div class="footer-copy__layout">
+        <p class="footer-copy__text body-s">©2026 Usman Haider. Non-commercial clone made to test a skill, not affiliated with GSAP/GreenSock or Webflow.</p>
+        <span class="footer-copy__mark" aria-hidden="true">uh</span>
+        <nav class="footer-copy__nav body-s"><ul class="footer-copy__menu"><li class="footer-copy__menu-item"><a class="footer-copy__menu-link" href="#">Privacy Policy</a>, </li><li class="footer-copy__menu-item"><a class="footer-copy__menu-link" href="#">Terms of use</a></li></ul></nav>
+      </div>
+    </div>
+  </div>
+</footer>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

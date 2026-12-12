@@ -1,0 +1,42 @@
+html.static .subtitle,html.static .home-hero__button,.home-animate__wrapper,.home-hero__heading .home-hero__heading-text>span{visibility:visible}
+html:not(.js) .subtitle,html:not(.js) .home-hero__button{visibility:visible}
+html.js .subtitle{visibility:hidden}
+.home-hero__heading .home-hero__heading-text>span>span{display:block;position:relative}
+.home-hero__heading-text .clip{overflow:hidden;display:block;position:relative}
+.home-hero__heading-text .ch{display:block;position:relative;will-change:transform}
+.home-hero__heading-text .ch b{display:block;font-weight:inherit}
+.home-hero__heading-text .ch .g2{position:absolute;left:0;bottom:100%}
+.home-hero__heading-text .ch .g2.lt{font-weight:400}
+.home-hero__heading-text .Li .ch .g2{left:50%;transform:translateX(-50%)}
+.home-hero__heading-text .Lg .ch{transform-origin:50% 80%}
+.home-hero__heading-text .La2{overflow:hidden}
+.home-hero__flair--windmill svg{transform-origin:50% 50%}
+.home-hero__flair--worm img{transform-origin:50% 0}
+.home-intro__highlight-word>.c,[aria-label]>.c{display:inline-block;position:relative}
+.home-intro__highlight-word{display:inline-block;white-space:nowrap}
+.header{transition:transform .45s cubic-bezier(.645,.045,.355,1)}
+.header.is-scrolled{transform:translateY(-50px)}
+.header__logo{display:flex;align-items:center;text-decoration:none;color:var(--color-surface-white);width:auto}
+.wordmark{font-size:1.75rem;font-weight:600;letter-spacing:-.05em;line-height:1;transform:skew(-12deg);display:inline-block}
+.header__menu-link{background:none;border:0;font-family:inherit}
+.brands__item{height:2.5rem;position:relative;overflow:hidden}
+.brand-word{grid-area:1/1;font-size:2.3rem;font-weight:600;letter-spacing:-.03em;line-height:1;white-space:nowrap;color:var(--color-surface-white);align-self:center;justify-self:start}
+.brands__item:nth-child(2) .brand-word{letter-spacing:.1em;text-transform:uppercase;font-size:1.6rem}
+.brands__item:nth-child(3) .brand-word{font-style:italic;font-family:Georgia,serif;font-weight:400;font-size:2.5rem}
+.brands__item:nth-child(4) .brand-word{letter-spacing:-.06em;font-size:2.6rem}
+.brands__item:nth-child(5) .brand-word{font-weight:400;font-size:2.2rem}
+.brands__item:nth-child(6) .brand-word{text-transform:uppercase;letter-spacing:.04em;font-size:1.4rem;border:2px solid currentColor;border-radius:2rem;padding:.25rem .7rem}
+@media only screen and (max-width:77.4375rem){.brand-word{font-size:1.1rem!important;letter-spacing:-.02em!important;padding:0!important;border:0!important}}
+html.js .brand-word.bw1,html.js .brand-word.bw2{visibility:hidden}
+.showcase__ph{position:absolute;inset:0;background:var(--ph);display:flex;align-items:center;justify-content:center;color:var(--color-surface-white);font-weight:600;font-size:max(2rem,min(3vw,4rem));letter-spacing:-.02em}
+.showcase__by{color:var(--color-surface50)}
+.showcase__tools p span{padding:0 .5rem}
+.showcase__wrap{touch-action:pan-y}
+.footer-copy__mark{display:inline-block;font-weight:600;font-size:1.5rem;letter-spacing:-.06em;transform:skew(-12deg)}
+.cta-btn__word{display:inline-flex;align-items:center;position:relative;z-index:3}
+.cta-btn__flair{opacity:0}
+html.static .cta-btn__flair{opacity:0}
+.cta-btn__button .button__icon span{overflow:hidden}
+.cta-btn__button .button__icon svg:last-child{transform:translateY(-140%)}
+.home-animate__wrapper>*,.home-animate__text-track>*,.home-animate__text-group>*,.home-animate__scroll-wrapper{flex-shrink:0}
+@media only screen and (min-width:48rem){.footer-copy__layout .footer-copy__text{flex:68%}.footer-copy__layout .footer-copy__nav{flex:32%}}

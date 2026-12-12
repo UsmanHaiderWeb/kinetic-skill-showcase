@@ -8,6 +8,7 @@ Each folder is a website rebuilt by an AI agent using the kinetic skill, to show
 
 | Clone | Original | What the skill was given and did |
 |---|---|---|
+| [GSAP](gsap/) | https://gsap.com/ | Given only a URL; a side agent rebuilt it in about 46 minutes: letter-roll intro, scrambled text, pinned horizontal section, scroll-driven illustrations, hover bursts. Section positions match at two screen sizes; showcase videos are placeholders. |
 | [Lidar drone site (three.js)](drone/) | https://drone.riotters.com/ | Given only a URL. 3D scroll site rebuilt around the model's own animation and cameras: smooth camera cuts, lidar terrain with pins (camera solved from pin positions), cursor-following drone, landing that grows into view. |
 | [Cuberto](cuberto/) | https://cuberto.com/ | Given only a URL; a side agent rebuilt it in about 45 minutes: scroll-filled services list, custom cursor, bending divider lines, hover effects. Layout within 0-13 px. |
 | [Johnny & Jugnu (restaurant concept)](johnny-jugnu/) | https://johhny-jugnu.vercel.app/ | Given only a URL. The skill downloaded what the page loads (images, fonts, CSS), captured a screenshot every 20 px of scroll, mapped which ranges pin or animate, and rebuilt the layout and motion: sticky stacking cards, scroll parallax, sideways text, marquees and the load intro. Page height within 0.2% of the original. |
@@ -16,4 +17,4 @@ Each folder is a website rebuilt by an AI agent using the kinetic skill, to show
 | [Raycast](raycast/) | https://www.raycast.com/ | Given one full-page screenshot. Rebuilt under the made-up name "Kinetic", including the soft red hero art. |
 | [Portfolio preloader](preloader/) | screen recording | Given a screen recording of a portfolio preloader. The motion was rebuilt frame by frame as a live HTML page. |
 
-The [characters](characters/) folder is different: original characters (Pip and Kai) designed and animated from scratch by the agent, with no reference.
+The [characters](characters/) folder is different: original characters (Pip and Kai) designed and animated from scratch by the agent, with no reference. Kai has four versions: an anime short (v2), a walk with dusk lighting (v3) and a small playable park (v4).
