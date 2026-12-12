@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kai — anime character test (V2)</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#cfe9ff}
+body{font:14px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;color:#1f2547;user-select:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+#bg{z-index:0}
+#c{z-index:1;cursor:grab;touch-action:none}
+#c.drag{cursor:grabbing}
+#fx{z-index:2;pointer-events:none}
+.top{position:fixed;z-index:5;left:24px;top:18px;right:24px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}
+.top h1{font-size:20px;font-weight:800}
+.top p{opacity:.65;margin-top:4px;font-size:13px}
+.right{display:flex;gap:8px;align-items:center;pointer-events:auto}
+.tabs a{font-weight:700;font-size:13px;text-decoration:none;color:#1f2547;background:#ffffffcc;border-radius:999px;padding:6px 12px}
+.tabs a.on{background:#1f2547;color:#fff}
+.now{font-weight:700;font-size:13px;background:#ff4d6d;color:#fff;border-radius:999px;padding:6px 14px}
+.bar{position:fixed;z-index:5;left:50%;bottom:20px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;width:min(920px,calc(100% - 32px))}
+.btns{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.btns button{font:inherit;font-weight:650;border:0;border-radius:999px;padding:9px 16px;background:#ffffffe6;color:#1f2547;box-shadow:0 6px 18px rgba(30,60,120,.15);cursor:pointer;transition:transform .15s}
+.btns button:hover{transform:translateY(-2px)}
+.btns button.on{background:#1f2547;color:#fff}
+.btns button.story{background:#ff4d6d;color:#fff}
+.btns button.story.on{background:#1f2547}
+.btns kbd{font:inherit;opacity:.45;margin-left:6px;font-size:12px}
+.tl{display:flex;align-items:center;gap:10px;width:100%;background:#ffffffd9;border-radius:999px;padding:6px 14px;box-shadow:0 6px 18px rgba(30,60,120,.15)}
+.tl button{font:inherit;font-weight:800;border:0;background:#1f2547;color:#fff;border-radius:999px;width:34px;height:28px;cursor:pointer}
+.tl input{flex:1;accent-color:#ff4d6d}
+.tl span{font-variant-numeric:tabular-nums;font-weight:700;font-size:13px;min-width:92px;text-align:right}
+.tl.off{visibility:hidden}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+<canvas id="c"></canvas>
+<canvas id="fx"></canvas>
+<div class="top">
+  <div><h1>Kai</h1><p>Watch the short, or pick a move. Cursor = he looks. Click him. Drag to turn.</p></div>
+  <div class="right"><div class="tabs"><a href="../">V1 Pip</a> <a class="on" href="./">V2 Kai</a></div><div class="now" id="now">story</div></div>
+</div>
+<div class="bar">
+  <div class="tl" id="tl"><button id="pp">❚❚</button><input id="scrub" type="range" min="0" max="1000" value="0"><span id="time">0.0 / 0.0 s</span></div>
+  <div class="btns" id="btns"></div>
+</div>
+<script type="module" src="main.js"></script>
+</body>
+</html>

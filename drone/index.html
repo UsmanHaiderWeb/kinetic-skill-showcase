@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>haider — Lidar Drone Scanning</title>
+<link rel="preload" href="fonts/switzer.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/addons/"}}</script>
+</head>
+<body class="is-loading">
+
+<div class="loader" id="loader"><span id="loaderNum">0</span></div>
+
+<canvas class="drone-canvas" id="droneCanvas"></canvas>
+
+<video class="peek" id="peek" muted playsinline loop></video>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top">
+    <svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><g fill="#24363f"><circle cx="7" cy="7" r="5.2"/><circle cx="21" cy="7" r="5.2"/><circle cx="7" cy="21" r="5.2"/><circle cx="21" cy="21" r="5.2"/><rect x="11" y="11" width="6" height="6" rx="1.5"/></g><g fill="#fdfdfd"><circle cx="7" cy="7" r="1.6"/><circle cx="21" cy="7" r="1.6"/><circle cx="7" cy="21" r="1.6"/><circle cx="21" cy="21" r="1.6"/></g></svg>
+    <span>haider</span>
+  </a>
+  <i class="nav-dot"></i>
+  <p class="nav-sub">Lidar Drone Scanning</p>
+  <p class="nav-credit">Tech Demo by <a href="#footer" class="shuffle">Usman Haider</a></p>
+  <p class="nav-clock">GMT <span id="clkH">11</span><span class="colon">:</span><span id="clkM">00</span> <span id="clkA">am</span></p>
+  <button class="nav-menu" type="button"><span class="shuffle">menu</span></button>
+</header>
+
+<main id="top">
+
+<section class="hero" id="hero">
+  <div class="hero-card" id="heroCard"></div>
+  <svg class="hero-word" id="heroWord" viewBox="0 0 2515 723" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+    <defs>
+      <linearGradient id="hwFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#fdfdfd" stop-opacity="0"/></linearGradient>
+      <linearGradient id="hwStroke" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fdfdfd" stop-opacity="0"/></linearGradient>
+    </defs>
+    <text x="1257" y="640" text-anchor="middle" font-family="Switzer" font-weight="200" font-size="820" letter-spacing="-30" fill="url(#hwFill)" stroke="url(#hwStroke)" stroke-width="3">haider</text>
+  </svg>
+  <div class="hero-foot">
+    <p class="hero-copy" id="heroCopy"><span class="l1">Autonomous LIDAR inspection systems.</span><span class="l2">Precision that secures critical infrastructure.</span></p>
+    <button class="scroll-down" id="scrollDown" type="button"><span class="shuffle">Scroll Down</span><i class="sd-dots"><b></b><b></b></i></button>
+  </div>
+</section>
+
+<section class="statement" id="statement">
+  <div class="statement-grid">
+    <div class="statement-col">
+      <p class="fill-text stmt" id="stmt" data-keys="cracks,|deformations|structural risks"><span class="sr">Detecting cracks, deformations and structural risks before they become failures.</span></p>
+    </div>
+    <div class="statement-col right"></div>
+  </div>
+</section>
+
+<section class="gear" id="gear">
+  <div class="gear-head">
+    <h2 class="big fill-big" id="gearTitle">Gear</h2>
+    <div class="pill">3</div>
+  </div>
+  <div class="gear-body">
+    <p class="mono-label"><i></i>PAYLOAD</p>
+    <div class="gear-copy">
+      <p class="fill-text para" id="gearP1">Engineered around the DJI Zenmuse L2 LiDAR payload.</p>
+      <p class="fill-text para" id="gearP2">Our system delivers frame-based point cloud acquisition with up to 240,000 pts/s and five simultaneous returns per pulse.</p>
+    </div>
+  </div>
+</section>
+
+<section class="stats" id="stats">
+  <div class="stats-pin">
+    <svg class="dial" id="dial" viewBox="-360 -360 720 720" aria-hidden="true">
+      <circle r="346" fill="none" stroke="rgba(36,54,63,.24)" stroke-width="1"/>
+      <g id="dialTicks"></g>
+    </svg>
+    <p class="dial-title" id="dialTitle">[ TECH ]</p>
+    <div class="dial-hub" id="dialHub"><svg viewBox="-20 -20 40 40" id="hubIcon"></svg></div>
+    <div class="stats-row" id="statsRow">
+      <div class="stat is-on"><p class="stat-v">5 returns</p><p class="stat-l">[ MAX RETURNS ]</p></div>
+      <div class="stat"><p class="stat-v">±2 cm</p><p class="stat-l">[ DETECTION ACCURACY ]</p></div>
+      <div class="stat"><p class="stat-v">450 m</p><p class="stat-l">[ MAX RANGE ]</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="solutions" id="solutions">
+  <div class="sec-head">
+    <h2 class="big fill-big" id="solTitle">Solutions</h2>
+    <div class="pill">4</div>
+  </div>
+  <div class="tabs" id="tabs"></div>
+  <div class="sol-body">
+    <div class="sol-left">
+      <div class="sol-paras" id="solParas"></div>
+      <div class="sol-table" id="solTable"></div>
+    </div>
+    <div class="sol-right">
+      <div class="sol-video reveal-x" id="solVideoWrap"><video id="solVideo" muted playsinline loop autoplay preload="auto"></video></div>
+      <div class="sol-tags" id="solTags"></div>
+    </div>
+  </div>
+</section>
+
+<section class="caps" id="caps">
+  <div class="caps-pin" id="capsPin">
+    <div class="sec-head caps-head">
+      <h2 class="big fill-big" id="capsTitle">Capabilities</h2>
+      <div class="pill">5</div>
+    </div>
+    <div class="caps-body">
+      <div class="caps-left">
+        <p class="mono-mark">[ tech ]</p>
+        <div class="caps-list" id="capsList"></div>
+        <p class="mono-mark">[ tech ]</p>
+      </div>
+      <div class="caps-view"><canvas id="capsCanvas"></canvas></div>
+      <div class="caps-right">
+        <p class="mono-mark r">[ stats ]</p>
+        <div class="caps-info"><p class="caps-val" id="capsVal">360°</p><p class="caps-desc" id="capsDesc"></p></div>
+        <p class="mono-mark r">[ stats ]</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="software" id="software">
+  <div class="sec-head soft-head">
+    <h2 class="big fill-big" id="softTitle">Software</h2>
+    <div class="pill">6</div>
+  </div>
+  <div class="soft-body">
+    <p class="mono-label"><i></i>PLATFORM</p>
+    <p class="fill-text para soft-p" id="softP">Our processing pipeline integrates directly with DJI Terra for automated point cloud generation, quality reporting, and georeferenced output — from raw flight data to deliverable in under 20 minutes.</p>
+  </div>
+  <div class="soft-view" id="softView">
+    <canvas id="softCanvas"></canvas>
+    <div class="pins" id="pins"></div>
+  </div>
+</section>
+
+<section class="landing" id="landing">
+  <div class="landing-fade"></div>
+  <div class="landing-row"><p>[ haider ]</p><p>[ D:02 M:CIF ]</p></div>
+  <div class="landing-row"><p>[ haider ]</p><p>[ D:02 M:CIF ]</p></div>
+</section>
+
+</main>
+
+<footer class="footer" id="footer">
+  <div class="foot-grid">
+    <div class="foot-left">
+      <p class="foot-lead">This website is a tech demo. Want something similar?</p>
+      <p class="foot-sign">Usman Haider</p>
+    </div>
+    <div class="foot-right">
+      <p class="foot-lead">Use imagination to accelerate your brand, product or technology.</p>
+      <a class="foot-btn" href="#top"><span class="shuffle">Contact Us</span></a>
+      <div class="foot-lists">
+        <div><p class="foot-h">Tech Stack</p><p>Three.js</p><p>WebGL</p><p>GLSL</p><p>Vanilla JS</p><p>CSS</p><p>Playwright</p></div>
+        <div><p class="foot-h">Services</p><p>3D Web</p><p>Motion Design</p><p>Branding</p><p>Marketing Design</p><p>Product Design</p><p>Creative Development</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot-fine">
+    <p>"DJI", "Zenmuse", "DJI Terra" and "Mavic 2 Pro" are trademarks of SZ DJI Technology Co., Ltd. This is a non-commercial clone made to test a skill and is not affiliated with or endorsed by DJI or the original site.</p>
+    <p>© Usman Haider 2026</p>
+  </div>
+</footer>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>
