@@ -8,6 +8,7 @@ Each folder is a website rebuilt by an AI agent using the kinetic skill, to show
 
 | Clone | Original | What the skill was given and did |
 |---|---|---|
+| [igloo.inc (3D studio site)](igloo/) | https://www.igloo.inc/ | Given only a URL; a side agent rebuilt it in about 1 h 22 min under the made-up name "haider": one WebGL canvas driven by the mouse wheel, original shaders ported, igloo blocks that assemble on scroll, ice-cubes scene, portal scene, loop back to the start, cursor-following camera. |
 | [qu.ai (3D crypto site)](qu/) | https://qu.ai/ | Given only a URL. Rebuilt under the made-up name "haider": three.js city with rising towers, fog and lighting ported from the original's shader code, scroll-driven camera past floating exhibits, rocket outro, HTML sections with entrance animations. Images are the agent's own renders. |
 | [GSAP](gsap/) | https://gsap.com/ | Given only a URL; a side agent rebuilt it in about 46 minutes: letter-roll intro, scrambled text, pinned horizontal section, scroll-driven illustrations, hover bursts. Section positions match at two screen sizes; showcase videos are placeholders. |
 | [Lidar drone site (three.js)](drone/) | https://drone.riotters.com/ | Given only a URL. 3D scroll site rebuilt around the model's own animation and cameras: smooth camera cuts, lidar terrain with pins (camera solved from pin positions), cursor-following drone, landing that grows into view. |
