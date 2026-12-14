@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kai's ride — V6</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#3b3a78}
+body{font:14px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;color:#fff7ec;user-select:none;-webkit-user-select:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+#bg{z-index:0}
+#c{z-index:1;cursor:grab;touch-action:none}
+#c.drag{cursor:grabbing}
+.top{position:fixed;z-index:5;left:24px;top:18px;right:24px;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;pointer-events:none}
+.top h1{font-size:20px;font-weight:800;text-shadow:0 2px 12px rgba(30,20,60,.5)}
+.top p{opacity:.85;margin-top:4px;font-size:13px;max-width:520px;text-shadow:0 1px 8px rgba(30,20,60,.6)}
+.right{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.tabs{display:flex;gap:8px;pointer-events:auto}
+.tabs a{font-weight:700;font-size:13px;text-decoration:none;color:#2a2550;background:#fff7eccc;border-radius:999px;padding:6px 12px}
+.tabs a.on{background:#2a2550;color:#fff7ec}
+#tasks{list-style:none;background:#2a2550b3;border-radius:14px;padding:10px 14px;font-size:13px;font-weight:650;min-width:190px}
+#tasks li{padding:3px 0 3px 24px;position:relative;opacity:.9}
+#tasks li::before{content:"";position:absolute;left:0;top:4px;width:14px;height:14px;border-radius:50%;border:2px solid #fff7ec99}
+#tasks li.done{opacity:.55;text-decoration:line-through}
+#tasks li.done::before{background:#ffb35c;border-color:#ffb35c}
+#toast{position:fixed;z-index:6;left:50%;top:22%;transform:translate(-50%,8px) scale(.96);font-size:26px;font-weight:900;letter-spacing:.3px;text-shadow:0 3px 16px rgba(30,20,60,.6);opacity:0;transition:opacity .25s,transform .25s;pointer-events:none}
+#toast.on{opacity:1;transform:translate(-50%,0) scale(1)}
+.bar{position:fixed;z-index:5;left:50%;bottom:20px;transform:translateX(-50%);display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;width:min(980px,calc(100% - 32px))}
+.bar button{font:inherit;font-weight:700;border:0;border-radius:999px;padding:9px 16px;background:#fff7ece6;color:#2a2550;cursor:pointer;box-shadow:0 6px 18px rgba(20,10,50,.25)}
+.bar label{display:flex;align-items:center;gap:8px;background:#2a2550cc;border-radius:999px;padding:7px 14px;font-weight:650;font-size:13px}
+.bar input{width:150px;accent-color:#ff7a59}
+.bar .val{min-width:54px;opacity:.85}
+.keys{background:#2a2550cc;border-radius:999px;padding:8px 14px;font-size:12.5px;font-weight:600;opacity:.95}
+.keys b{background:#fff7ec;color:#2a2550;border-radius:5px;padding:1px 6px;margin:0 2px;font-size:11.5px}
+#joy,#jumpBtn,#actBtn,#kartBtn,#boostBtn{display:none}
+#card{position:fixed;z-index:6;left:50%;bottom:140px;transform:translate(-50%,12px);width:min(380px,calc(100% - 40px));background:#fff7ecf2;color:#2a2550;border-radius:18px;padding:14px 18px 16px;box-shadow:0 14px 40px rgba(20,10,50,.35);opacity:0;transition:opacity .25s,transform .25s;pointer-events:none}
+#card.on{opacity:1;transform:translate(-50%,0)}
+#card h3{font-size:16px;font-weight:850;margin-bottom:5px}
+#card p{font-size:13.5px;line-height:1.45;opacity:.85}
+#boost{position:fixed;z-index:6;left:50%;bottom:74px;transform:translateX(-50%);width:200px;height:9px;border-radius:9px;background:#2a2550aa;overflow:hidden;opacity:0;transition:opacity .2s}
+#boost.on{opacity:1}
+#boostFill{width:100%;height:100%;background:linear-gradient(90deg,#ff7a59,#ffd35c);transform-origin:left;transform:scaleX(1)}
+body.driving #card{bottom:150px}
+#prompt{position:fixed;z-index:6;left:0;top:0;display:flex;align-items:center;gap:7px;background:#2a2550d9;border-radius:999px;padding:6px 13px 6px 7px;font-weight:750;font-size:13px;white-space:nowrap;opacity:0;transition:opacity .18s;pointer-events:none;box-shadow:0 6px 18px rgba(20,10,50,.3)}
+#prompt.on{opacity:1}
+#prompt b{background:#fff7ec;color:#2a2550;border-radius:6px;padding:1px 7px;font-size:12px}
+@media (pointer:coarse){
+  .keys{display:none}
+  #joy{display:block;position:fixed;z-index:7;left:26px;bottom:90px;width:130px;height:130px;border-radius:50%;background:#2a255066;border:2px solid #fff7ec55;touch-action:none}
+  #knob{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:#fff7ecdd;pointer-events:none}
+  #jumpBtn{display:block;position:fixed;z-index:7;right:28px;bottom:104px;width:84px;height:84px;border-radius:50%;border:0;background:#ff7a59;color:#fff;font:800 15px system-ui;touch-action:none;box-shadow:0 8px 20px rgba(20,10,50,.35)}
+  #actBtn.on{display:block;position:fixed;z-index:7;right:124px;bottom:150px;min-width:70px;height:56px;border-radius:999px;border:0;background:#fff7ece6;color:#2a2550;font:800 14px system-ui;padding:0 14px;touch-action:none;box-shadow:0 8px 20px rgba(20,10,50,.3)}
+  #kartBtn.on{display:block;position:fixed;z-index:7;right:124px;bottom:84px;min-width:64px;height:50px;border-radius:999px;border:0;background:#ffd35c;color:#2a2550;font:800 14px system-ui;padding:0 14px;touch-action:none;box-shadow:0 8px 20px rgba(20,10,50,.3)}
+  body.driving #boostBtn{display:block;position:fixed;z-index:7;right:28px;bottom:200px;width:70px;height:70px;border-radius:50%;border:0;background:#ffd35c;color:#2a2550;font:800 14px system-ui;touch-action:none;box-shadow:0 8px 20px rgba(20,10,50,.35)}
+  body.driving #jumpBtn{font-size:13px}
+  #prompt b{display:none}
+}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+<canvas id="c"></canvas>
+<div class="top">
+  <div><h1>Kai's ride</h1><p id="hint">A bigger park with a road loop, a beach, a ford and a ramp. Kai's kart waits by the road — press F to hop in. Ten sparks: two need a jump and one needs the ramp. Signs tell you what's where.</p></div>
+  <div class="right">
+    <div class="tabs"><a href="../">V1 Pip</a><a href="../v2/">V2 Kai</a><a href="../v3/">V3 walk</a><a href="../v4/">V4 explore</a><a href="../v5/">V5 evening</a><a class="on" href="./">V6 ride</a></div>
+    <ul id="tasks"><li data-k="lantern">Find the lantern</li><li data-k="lookout">Climb to the lookout</li><li data-k="stream">Cross the stream</li><li data-k="ball">Kick or throw the ball</li><li data-k="beach">Find the beach</li><li data-k="kart">Drive the kart around</li><li data-k="ramp">Jump the ramp</li><li data-k="crates">Knock over the crates</li><li data-k="sparks">Collect the sparks 0 / 10</li></ul>
+  </div>
+</div>
+<div id="toast"></div>
+<div id="joy"><div id="knob"></div></div>
+<button id="jumpBtn">jump</button>
+<button id="actBtn">act</button>
+<button id="kartBtn">kart</button>
+<button id="boostBtn">boost</button>
+<div id="prompt"><b id="promptK">E</b><span id="promptTx"></span></div>
+<div id="card"><h3 id="cardT"></h3><p id="cardB"></p></div>
+<div id="boost"><div id="boostFill"></div></div>
+<div class="bar">
+  <span class="keys" id="keys"><b>W A S D</b> move · <b>Shift</b> walk · <b>Space</b> jump · <b>E</b> action · <b>F</b> kart · drag to look</span>
+  <label>time <input id="timeS" type="range" min="0" max="100" value="0"><span class="val" id="timeV">dusk</span></label>
+  <button id="snd">sound: on</button>
+  <button id="gfx">graphics: high</button>
+  <button id="restart">restart</button>
+</div>
+<script type="module" src="main.js"></script>
+</body>
+</html>
