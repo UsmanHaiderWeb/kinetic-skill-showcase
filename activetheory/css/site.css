@@ -1,0 +1,29 @@
+@font-face { font-family: "nbarchitekt"; src: url(../assets/fonts/NBArchitektStd-Regular.woff2) format("woff2"); font-weight: 400; }
+@font-face { font-family: "nbarchitekt"; src: url(../assets/fonts/NBArchitektStd-Bold.woff2) format("woff2"); font-weight: 700; }
+:root { --baropacity: 0; }
+html, body, #Stage { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #000; }
+canvas.gl { position: fixed; left: 0; top: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+.FXScroll { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 2; overflow-x: hidden; overflow-y: scroll; }
+.scrollElement { width: 100%; position: relative; }
+.FXScroll::-webkit-scrollbar { width: 8px; }
+.FXScroll::-webkit-scrollbar-track { background: transparent; }
+.FXScroll::-webkit-scrollbar-thumb { background: rgba(255,255,255,calc(var(--baropacity) * 0.25)); border-radius: 4px; }
+.nav { position: fixed; left: calc(100vw - 330px); top: -95px; width: 340px; height: 320px; z-index: 5; pointer-events: none; --ty: 152px; opacity: 0; }
+.nav canvas { position: absolute; left: 0; top: 0; width: 340px; height: 320px; }
+.nav .item { position: absolute; top: var(--ty); font: 400 12px/1 nbarchitekt, monospace; color: #fff; text-decoration: none; text-transform: uppercase; pointer-events: auto; transition: opacity .3s; }
+.nav .item:hover { opacity: .7; }
+.nav .work { left: 80px; }
+.nav .contact { left: 202px; }
+.loader { position: fixed; inset: 0; z-index: 10000; pointer-events: none; }
+.loader .behind { position: absolute; left: 50%; top: 50%; width: 220px; height: 220px; margin: -110px 0 0 -110px; font: 400 13px/1 nbarchitekt, monospace; letter-spacing: .1em; color: #81ecfe; text-align: left; white-space: pre; overflow: hidden; opacity: .4; -webkit-mask-image: radial-gradient(black 49%, transparent 50%); mask-image: radial-gradient(black 49%, transparent 50%); }
+.loader .pct { position: absolute; left: 50%; top: 50%; width: 220px; height: 14px; margin: -7px 0 0 -110px; font: 400 16px/1 nbarchitekt, monospace; letter-spacing: .1em; color: #e0fff6; text-align: center; }
+.study { position: fixed; left: 24px; bottom: 16px; z-index: 6; font: 400 10px/1 nbarchitekt, monospace; letter-spacing: .08em; color: rgba(190,225,240,.0); text-transform: uppercase; pointer-events: none; transition: color 1s; }
+html.atend .study { color: rgba(190,225,240,.55); }
+.chat { position: fixed; left: 0; bottom: 0; z-index: 3; width: min(450px, 100%); height: calc(100% - 100px); box-sizing: border-box; padding: 3rem; display: flex; flex-direction: column; justify-content: flex-end; mix-blend-mode: color-dodge; pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .2s ease-in, visibility 0s linear .2s; }
+.chat.show { opacity: 1; visibility: visible; transition: opacity 1s ease-out, visibility 0s; }
+.chat .messages { display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; margin-bottom: 1rem; height: 100%; -webkit-mask-image: linear-gradient(to top, white 0%, white 75%, transparent 90%); mask-image: linear-gradient(to top, white 0%, white 75%, transparent 90%); }
+.chat p, .chat a { font-family: nbarchitekt, monospace; font-size: 14px; font-weight: 400; line-height: 1.5; margin: 6px 0 6px 10px; white-space: pre-wrap; }
+.chat a { color: #c6c6c6; font-weight: 700; width: fit-content; pointer-events: auto; cursor: pointer; transition: all .4s cubic-bezier(.17,.4,.02,.99); }
+.chat a:hover { color: #fff; font-weight: 400; }
+.chat textarea { background: rgba(0,0,0,.2); color: rgba(255,255,255,.7); font: 400 14px nbarchitekt, monospace; outline: none; border: 2px solid rgba(255,255,255,.3); border-radius: 50px; padding: 14px 25px 4px; width: 200px; white-space: nowrap; min-height: 40px; resize: none; pointer-events: auto; overflow: hidden; box-sizing: content-box; height: 22px; }
+.chat textarea::placeholder { color: rgba(255,255,255,.4); }
