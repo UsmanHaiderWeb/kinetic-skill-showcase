@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Usman Haider reel</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; height: 100vh; display: grid; grid-template-columns: 1fr 240px; grid-template-rows: 1fr auto; background: #0b0b0e; color: #dcdce4; font: 13px/1.4 Inter, system-ui, sans-serif; }
+  #stage { grid-column: 1; grid-row: 1; display: flex; align-items: center; justify-content: center; padding: 16px; min-height: 0; min-width: 0; overflow: hidden; }
+  #view { flex: none; background: #000; box-shadow: 0 20px 60px rgba(0,0,0,.6); border-radius: 6px; }
+  #side { grid-column: 2; grid-row: 1 / span 2; border-left: 1px solid #1f1f26; overflow-y: auto; }
+  #side h3 { margin: 14px 14px 6px; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: #8a8a96; }
+  #shots { list-style: none; margin: 0; padding: 0 6px 20px; font: 12px/1.3 ui-monospace, Consolas, monospace; }
+  #shots li { padding: 5px 8px; border-radius: 6px; cursor: pointer; color: #a8a8b4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #shots li:hover { background: #17171d; }
+  #shots li.on { background: #2a1016; color: #ff8a98; }
+  #shots li.out { opacity: .3; }
+  #bar { grid-column: 1; grid-row: 2; padding: 10px 16px 14px; border-top: 1px solid #1f1f26; display: grid; gap: 8px; }
+  #row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  button, select { background: #1a1a21; color: #e8e8f0; border: 1px solid #2b2b35; border-radius: 8px; padding: 7px 12px; font: inherit; cursor: pointer; }
+  button:hover, select:hover { border-color: #ff4a62; }
+  #play { min-width: 96px; background: #f2363f; border-color: #f2363f; color: #fff; font-weight: 600; }
+  #time { font: 12px ui-monospace, Consolas, monospace; color: #9a9aa6; margin-left: auto; }
+  #track { position: relative; }
+  #scrub { width: 100%; accent-color: #f2363f; margin: 0; }
+  #marks { position: absolute; inset: -4px 0 auto 0; height: 6px; pointer-events: none; }
+  #marks i { position: absolute; top: 0; width: 1px; height: 6px; background: #4a4a58; }
+  .hint { color: #6e6e7a; font-size: 12px; }
+  #loading { position: fixed; inset: 0; display: grid; place-items: center; background: #0b0b0e; font-size: 15px; z-index: 9; }
+</style>
+</head>
+<body>
+<div id="loading">Loading fonts…</div>
+<div id="stage"><canvas id="view"></canvas></div>
+<aside id="side"><h3>Shots</h3><ul id="shots"></ul></aside>
+<div id="bar">
+  <div id="track"><div id="marks"></div><input id="scrub" type="range" min="0" max="8" step="0.0333" value="0"></div>
+  <div id="row">
+    <button id="play">&#9654; Play</button>
+    <select id="mode"><option value="screen">Screen view</option><option value="phone">Phone view</option></select>
+    <select id="quality"><option value="draft">Draft (smooth)</option><option value="good">Sharp</option><option value="final">Final look (motion blur)</option></select>
+    <span class="hint">Space play · ←/→ frame · Shift+←/→ 1 s · [ ] previous / next shot</span>
+    <span id="time"></span>
+  </div>
+</div>
+<audio id="audio" src="audio.m4a" preload="auto"></audio>
+<script src="fonts.js"></script>
+<script src="engine.js"></script>
+<script src="kit.js"></script>
+<script src="shots.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

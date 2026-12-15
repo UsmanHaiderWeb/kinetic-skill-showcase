@@ -4,10 +4,12 @@
 
 Live gallery: https://usmanhaiderweb.github.io/kinetic-skill-showcase/
 
-Each folder is a website rebuilt by an AI agent using the kinetic skill, to show what the skill can do.
+Each folder is a website or video reel rebuilt by an AI agent using the kinetic skill, to show what the skill can do.
 
 | Clone | Original | What the skill was given and did |
 |---|---|---|
+| [Active Theory (creative studio site)](activetheory/) | https://activetheory.net/ | Given only a URL; a side agent rebuilt it in about 1 h 26 min under the made-up name "haider": the site's own WebGL engine read as text and its shaders ported to three.js, home scene, scroll-driven spiral of work cards, tree room, lab, footer, wipe transitions, particles that move away from the cursor. Video textures and card art are generated stand-ins. |
+| [Kinetic type reel (72 s)](reels/kinetic-type/) | screen recording | Given a screen recording of a kinetic-typography promo reel. Rebuilt frame by frame as live canvas animation, with the product name swapped for Claude. Plays silent: the original voice-over is not published here. |
 | [igloo.inc (3D studio site)](igloo/) | https://www.igloo.inc/ | Given only a URL; a side agent rebuilt it in about 1 h 22 min under the made-up name "haider": one WebGL canvas driven by the mouse wheel, original shaders ported, igloo blocks that assemble on scroll, ice-cubes scene, portal scene, loop back to the start, cursor-following camera. |
 | [qu.ai (3D crypto site)](qu/) | https://qu.ai/ | Given only a URL. Rebuilt under the made-up name "haider": three.js city with rising towers, fog and lighting ported from the original's shader code, scroll-driven camera past floating exhibits, rocket outro, HTML sections with entrance animations. Images are the agent's own renders. |
 | [GSAP](gsap/) | https://gsap.com/ | Given only a URL; a side agent rebuilt it in about 46 minutes: letter-roll intro, scrambled text, pinned horizontal section, scroll-driven illustrations, hover bursts. Section positions match at two screen sizes; showcase videos are placeholders. |
@@ -20,3 +22,5 @@ Each folder is a website rebuilt by an AI agent using the kinetic skill, to show
 | [Portfolio preloader](preloader/) | screen recording | Given a screen recording of a portfolio preloader. The motion was rebuilt frame by frame as a live HTML page. |
 
 The [characters](characters/) folder is different: an original character (Kai) designed and animated from scratch by the agent, with no reference. Kai has four versions: an anime short (v2), a walk with dusk lighting (v3), an evening scene (v5) and a small open world with a kart (v6).
+
+The [vertical reel](reels/websites/) is original too: a 26-second 9:16 promo for Usman Haider, built by a side agent purely from the skill with no reference, with a drift-phonk soundtrack composed in code.
