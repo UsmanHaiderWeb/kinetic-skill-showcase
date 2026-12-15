@@ -12,9 +12,7 @@ Given a 2:26 security-awareness explainer about pasting confidential data into A
 - four numbered rules
 - a callback to the opening keycaps
 
-The timing follows the original voice-over sped up 1.25×.
-
-It plays silent here: the original voice-over is not ours to publish.
+The soundtrack is the original voice-over and music, sped up 1.25×; the animation is timed to it.
 
 Space plays and pauses, the arrow keys step frames, and `[` `]` jump between shots.
 
