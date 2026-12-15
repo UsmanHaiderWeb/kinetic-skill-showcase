@@ -21,6 +21,6 @@ Each folder is a website or video reel rebuilt by an AI agent using the kinetic 
 | [Raycast](raycast/) | https://www.raycast.com/ | Given one full-page screenshot. Rebuilt under the made-up name "Kinetic", including the soft red hero art. |
 | [Portfolio preloader](preloader/) | screen recording | Given a screen recording of a portfolio preloader. The motion was rebuilt frame by frame as a live HTML page. |
 
-The [characters](characters/) folder is different: an original character (Kai) designed and animated from scratch by the agent, with no reference. Kai has four versions: an anime short (v2), a walk with dusk lighting (v3), an evening scene (v5) and a small open world with a kart (v6).
+The [characters](characters/) folder is different: an original character (Kai) designed and animated from scratch by the agent, with no reference. Kai has two versions: an evening scene (v5) and a small open world with a kart (v6).
 
 The [vertical reel](reels/websites/) is original too: a 26-second 9:16 promo for Usman Haider, built by a side agent purely from the skill with no reference, with a drift-phonk soundtrack composed in code.
