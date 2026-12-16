@@ -39,6 +39,9 @@
   const A = clamp(+(q.get('from') || 0), 0, END), B = clamp(+(q.get('to') || END), A + .1, END);
   let t = A, playing = false, mode = q.get('view') === 'phone' ? 'phone' : 'screen', N = 1, fpsAvg = 30, last = performance.now();
   let clk = { t0: 0, base: 0 };
+  const audio = document.getElementById('audio');
+  const audOk = () => audio.readyState >= 2 && !audio.error && !audio.paused;
+  if (/^https?:/.test(location.protocol)) fetch(audio.getAttribute('src')).then(r => r.ok ? r.blob() : null).then(b => { if (b) { const was = !audio.paused; audio.src = URL.createObjectURL(b); audio.currentTime = t; if (was) audio.play().catch(() => {}); } }).catch(() => {});
   selView.value = mode;
 
   function applyQuality() {
@@ -78,19 +81,19 @@
     time.textContent = `[${A}–${B}s loop]  ${t.toFixed(2)}s  ·  frame ${Math.round(t * FPS)}  ·  ${SHOTS[i].name}  ·  ${Math.round(fpsAvg)} fps`;
     [...list.children].forEach((li, k) => li.classList.toggle('on', k === i));
   }
-  function seek(v) { t = clamp(v, A, B - 1e-3); clk = { t0: performance.now(), base: t }; draw(); }
+  function seek(v) { t = clamp(v, A, B - 1e-3); audio.currentTime = t; clk = { t0: performance.now(), base: t }; draw(); }
   function loop() {
     if (!playing) return;
     const now = performance.now(); fpsAvg = fpsAvg * .9 + (1000 / Math.max(1, now - last)) * .1; last = now;
-    t = clk.base + (now - clk.t0) / 1000;
-    if (t >= B - .02) { t = A; clk = { t0: now, base: A }; }
+    t = audOk() ? audio.currentTime : clk.base + (now - clk.t0) / 1000;
+    if (t >= B - .02) { t = A; audio.currentTime = A; clk = { t0: now, base: A }; }
     draw();
     requestAnimationFrame(loop);
   }
   function toggle() {
     playing = !playing;
-    if (playing) { if (t >= B - .05) seek(A); last = performance.now(); clk = { t0: last, base: t }; requestAnimationFrame(loop); btnPlay.textContent = '❚❚ Pause'; }
-    else { btnPlay.textContent = '▶ Play'; }
+    if (playing) { if (t >= B - .05) seek(A); audio.currentTime = t; audio.play().catch(() => {}); last = performance.now(); clk = { t0: last, base: t }; requestAnimationFrame(loop); btnPlay.textContent = '❚❚ Pause'; }
+    else { audio.pause(); btnPlay.textContent = '▶ Play'; }
   }
   btnPlay.onclick = toggle;
   scrub.oninput = () => seek(+scrub.value);

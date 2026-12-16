@@ -4,7 +4,7 @@
 
 Given a screen recording of a 72-second kinetic-typography promo reel, an AI agent using the kinetic skill rebuilt it frame by frame as live canvas animation: word slams, glitch cuts, 3D letters, a film strip and a laptop scene. The product name was swapped for Claude.
 
-It plays silent here: the original reel's voice-over is not ours to publish.
+It plays with the original reel's soundtrack, and the animation is synced to it.
 
 Space plays and pauses, the arrow keys step frames, `[` `]` jump between shots, and the view menu switches between screen and phone.
 
