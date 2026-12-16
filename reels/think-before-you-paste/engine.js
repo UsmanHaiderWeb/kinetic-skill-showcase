@@ -414,7 +414,8 @@ const post = {
 const SHOTS = [];
 function S(t, name, fn, opt = {}) { SHOTS.push(Object.assign({ t, name, fn }, opt)); }
 
-const R = { res: 1 };
+const R = { res: 1, live: false };
+let LUMV = .3, LUMF = -99;
 let HALOK = 0;
 const GR = { bloom: .22, con: 1.05, sat: 1.06, vig: 1 };
 let SCN, SCX, ACC, ACX, OUT, OUX, T1, T1X, T2, T2X, T3, T3X, BL, BLX, HB, HBX, LUM, LUMX, VIG, NOISE = [];
@@ -531,14 +532,19 @@ function renderScreen(t, N = 1, shutter = .55) {
 function grade(src, t) {
   const w = OUT.width, h = OUT.height, o = OUX;
   o.setTransform(1, 0, 0, 1, 0, 0); o.globalAlpha = 1; o.globalCompositeOperation = 'copy';
-  o.filter = `contrast(${GR.con}) saturate(${GR.sat})`; o.drawImage(src, 0, 0); o.filter = 'none';
-  LUMX.drawImage(src, 0, 0, 8, 5);
-  const ld = LUMX.getImageData(0, 0, 8, 5).data; let lum = 0;
-  for (let i = 0; i < ld.length; i += 4) lum += ld[i] * .3 + ld[i + 1] * .59 + ld[i + 2] * .11;
-  lum /= (ld.length / 4) * 255;
+  if (R.live) o.drawImage(src, 0, 0); else { o.filter = `contrast(${GR.con}) saturate(${GR.sat})`; o.drawImage(src, 0, 0); o.filter = 'none'; }
+  HBX.globalCompositeOperation = 'copy'; HBX.filter = 'none'; HBX.drawImage(src, 0, 0, BL.width, BL.height);
+  const fr = Math.floor(t * FPS);
+  if (!R.live || Math.abs(fr - LUMF) >= 8) {
+    LUMF = fr; LUMX.drawImage(HB, 0, 0, BL.width, BL.height, 0, 0, 8, 5);
+    const ld = LUMX.getImageData(0, 0, 8, 5).data; let l = 0;
+    for (let i = 0; i < ld.length; i += 4) l += ld[i] * .3 + ld[i + 1] * .59 + ld[i + 2] * .11;
+    LUMV = l / ((ld.length / 4) * 255);
+  }
+  const lum = LUMV;
   const halo = clamp((.42 - lum) * 2.6) * HALOK;
   BLX.globalCompositeOperation = 'copy'; BLX.filter = 'brightness(0.78) contrast(1.9) saturate(1.35) blur(6px)';
-  BLX.drawImage(src, 0, 0, BL.width, BL.height); BLX.filter = 'none';
+  BLX.drawImage(HB, 0, 0, BL.width, BL.height, 0, 0, BL.width, BL.height); BLX.filter = 'none';
   if (halo > 0) { BLX.globalCompositeOperation = 'multiply'; BLX.globalAlpha = halo; BLX.fillStyle = '#ff5068'; BLX.fillRect(0, 0, BL.width, BL.height); BLX.globalAlpha = 1; }
   o.globalCompositeOperation = 'screen'; o.globalAlpha = GR.bloom * clamp(1.3 - lum * 1.25, .22, 1); o.drawImage(BL, 0, 0, w, h);
   if (halo > 0) {

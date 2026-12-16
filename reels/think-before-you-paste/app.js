@@ -49,7 +49,8 @@
   selView.value = mode;
   const audOk = () => audio.readyState >= 2 && !audio.error;
   { const u = await blobURL(audio.getAttribute('src')); if (u !== audio.getAttribute('src')) { audio.src = u; await new Promise(r => { audio.addEventListener('loadeddata', r, { once: true }); audio.addEventListener('error', r, { once: true }); setTimeout(r, 8000); }); } }
-  let clk = { t0: 0, base: 0 };
+  let clk = { t0: 0, base: 0 }, lastFr = -1;
+  R.live = true;
 
   function applyQuality() {
     const v = selQ.value;
@@ -109,7 +110,8 @@
     const now = performance.now(); fpsAvg = fpsAvg * .9 + (1000 / Math.max(1, now - last)) * .1; last = now;
     t = audOk() ? audio.currentTime : clk.base + (now - clk.t0) / 1000;
     if (t >= B - .02) { t = A; audio.currentTime = A; clk = { t0: now, base: A }; }
-    draw();
+    const fr = Math.round(t * FPS);
+    if (fr !== lastFr) { lastFr = fr; draw(); }
     requestAnimationFrame(loop);
   }
   function toggle() {
