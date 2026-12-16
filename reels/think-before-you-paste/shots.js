@@ -17,7 +17,8 @@ function riseL(str, o, t, t0, stag = .03, dur = .5) {
       const q = E.expo((t - t0 - stag * i) / dur);
       if (q <= 0 || c === ' ') return;
       const yf = tt => (1 - E.expo((tt - t0 - stag * i) / dur)) * (ch + pad * 2) * (o.dir ?? 1);
-      glS(c, Object.assign({}, o, { al: 'c', x: L[i][0], y: o.y + yf(t), tr: 0 }), 0, dpf(yf, t), 8);
+      const sp = E.spr(pr(t, t0 + stag * i, t0 + stag * i + dur * 1.25)), rj = (i % 2 ? 1 : -1) * (7 + (i * 37 % 5));
+      glS(c, Object.assign({}, o, { al: 'c', x: L[i][0], y: o.y + yf(t), tr: 0, rot: (1 - sp) * rj, sx: 1 + (1 - sp) * .14, sy: 1 + (1 - sp) * .22 }), 0, dpf(yf, t), 8);
     });
   });
   return w;
@@ -29,8 +30,8 @@ function wseq(WT, t, x, y, o) {
     if (w[0] === '\n') { xx = x; yy += o.lh; continue; }
     const ff = w[3] || f, ww = txW(w[0], ff, s, o.tr || 0);
     if (o.wrap && xx + ww > x + o.wrap) { xx = x; yy += o.lh; }
-    const q = E.expo((t - w[1]) / (o.du || .45));
-    if (q > 0) clipR(xx - 20, yy - ch / 2 - pad, ww + 40, ch + pad * 2, () => gl(w[0], { f: ff, s, x: xx, y: yy + (1 - q) * (ch + pad * 2), al: 'l', c: w[2] || o.c, tr: o.tr || 0, a: o.a ?? 1 }));
+    const q = E.expo((t - w[1]) / (o.du || .45)), wq = E.spr(pr(t, w[1], w[1] + (o.du || .45) * 1.3));
+    if (q > 0) clipR(xx - 40, yy - ch / 2 - pad, ww + 80, ch + pad * 2, () => gl(w[0], { f: ff, s, x: xx, y: yy + (1 - q) * (ch + pad * 2), al: 'l', c: w[2] || o.c, tr: o.tr || 0, a: o.a ?? 1, rot: (1 - wq) * 5, sx: 1 + (1 - wq) * .08 }));
     xx += ww + sp;
   }
   return [xx, yy];
@@ -48,6 +49,10 @@ function inkBg(t, o = {}) {
   g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,6,8,.6)'); X.fillStyle = g; X.fillRect(-200, -200, SW + 400, SH + 400); X.restore();
 }
 const CHAP = [[0, '00', 'INTRO'], [4.0, '01', 'THE SLIP'], [ev(28.867), '02', 'WHERE IT GOES'], [ev(47.8), '03', 'WHAT COUNTS'], [ev(66.3), '04', 'THE LAW'], [ev(82.1), '05', 'THE COST'], [ev(95.7), '06', 'THE RULES'], [ev(133), '07', 'REMEMBER']];
+function umark(x, y, r, a = 1) {
+  if (r <= 0) return;
+  X.save(); X.globalAlpha *= a; circ(x, y, r, PL.g); gl('U', { f: 'fx9', s: r * 1.25, x, y: y + r * .02, c: PL.ink }); X.restore();
+}
 function hud(t, o = {}) {
   scr(() => {
     const a = (o.a ?? 1) * (1 - pr(t, 113.3, 113.6));
@@ -55,8 +60,8 @@ function hud(t, o = {}) {
     X.save(); X.globalAlpha *= a;
     const col = o.dark ? 'rgba(4,20,22,.75)' : 'rgba(242,239,230,.55)';
     const ch = CHAP.reduce((c, r) => t >= r[0] ? r : c, CHAP[0]);
-    parrot(46, 36, 10, { a: o.dark ? .9 : 1 });
-    gl('nimdio', { f: 'fx8', s: 15, x: 62, y: 36, al: 'l', c: o.dark ? PL.ink : PL.cream });
+    umark(46, 36, 10, o.dark ? .9 : 1);
+    gl('Usman Haider', { f: 'fx8', s: 15, x: 62, y: 36, al: 'l', c: o.dark ? PL.ink : PL.cream });
     gl(`${ch[1]} — ${ch[2]}`, { f: 'mono', s: 11, x: SW - 36, y: 36, al: 'r', c: col, tr: 2 });
     const f = Math.floor(t * FPS);
     gl(`TC ${String(Math.floor(t / 60)).padStart(2, '0')}:${String(Math.floor(t % 60)).padStart(2, '0')}:${String(f % FPS).padStart(2, '0')}`, { f: 'mono', s: 10, x: 36, y: SH - 30, al: 'l', c: col, tr: 1.5 });
@@ -195,7 +200,7 @@ const SENS = [['PRICING', ev(16.5)], ['PARTNER NAMES', ev(17.95)], ['STAFF CVs',
 const REDW = [['BUT', ev(23.4)], ['THAT', ev(23.6)], ['PRICING', ev(23.8)], ['\n'], ['COULD', ev(24.4)], ['DECIDE', ev(24.7)], ['\n'], ['THE', ev(25.0)], ['TENDER.', ev(25.12)]];
 S(11.733, 'the paste', (u) => {
   const t = 11.733 + u;
-  const red = E.io(pr(t, ev(23.4) - .25, ev(23.4) + .05));
+  const red = E.i3(pr(t, ev(23.4) - .3, ev(23.4) + .02));
   inkBg(t, { scroll: -t * 30 });
   const B = { x: 140, y: 318, w: 1000, h: 84 };
   const up = E.io(pr(t, 12.5, 12.95));
@@ -255,7 +260,7 @@ S(11.733, 'the paste', (u) => {
   }
   X.restore();
   if (red > 0) {
-    X.save(); X.beginPath(); X.rect(-200, lerp(SH + 200, -200, red), SW + 400, SH + 600); X.clip();
+    X.save(); X.beginPath(); X.arc(1094, 628, red * 1550 + 1, 0, 7); X.clip();
     bg(PL.red);
     X.save(); X.globalAlpha = .08; X.strokeStyle = PL.ink; X.beginPath(); for (let x = 0; x <= SW; x += 80) { X.moveTo(x, -400); X.lineTo(x, SH + 400); } for (let y = 0; y <= SH; y += 80) { X.moveTo(-200, y); X.lineTo(SW + 200, y); } X.stroke(); X.restore();
     wseq(REDW, t, 92, 200, { f: 'fx9', s: 128, c: PL.ink, lh: 150, tr: -3, du: .35, pad: 26 });
@@ -274,12 +279,16 @@ S(ev(25.6), 'the doubt', (u) => {
   const N = 6, inq = u, out = E.i3(pr(t, ev(28.867) - .35, ev(28.867)));
   const full = layer('doubt', SW, SH, () => duo('c3', 0, 0, SW, SH, { hi: '#ffd2c8', lo: '#3a0a08', z: 1.05 + .05 * pr(t, ev(25.6), ev(28.867)), scan: true, fy: .4 }));
   const k = full.width / SW;
+  X.save();
+  if (out > 0) { X.beginPath(); X.arc(640, 360, lerp(760, 5, out), 0, 7); X.clip(); }
   for (let i = 0; i < N; i++) {
-    const h = SH / N, y = i * h, q = E.expo((inq - i * .04) / .5);
-    const dx = (i % 2 ? 1 : -1) * (1 - q) * SW + (i % 2 ? -1 : 1) * out * SW * (1 + i * .1);
-    X.drawImage(full, 0, y * k, SW * k, Math.min(h + 1, SH - y) * k, dx, y, SW, Math.min(h + 1, SH - y));
-    if (q < 1 || out > 0) rect(dx + (i % 2 ? -3 : SW), y, 3, h, PL.ink, .6);
+    const h = SH / N, y = i * h, q = E.spr(pr(inq, i * .05, i * .05 + .55)), hh = Math.min(h + 1, SH - y) * clamp(q, 0, 1.15);
+    if (hh <= .5) continue;
+    X.drawImage(full, 0, y * k, SW * k, Math.min(h + 1, SH - y) * k, 0, y + h / 2 - hh / 2, SW, hh);
+    if (q < .98) { rect(0, y + h / 2 - hh / 2, SW, 2, '#ffd2c8', .7 * (1 - q)); rect(0, y + h / 2 + hh / 2 - 2, SW, 2, '#3a0a08', .8); }
   }
+  if (out > 0) circ(640, 360, lerp(760, 5, out), null, '#ffd2c8', 3, out);
+  X.restore();
   X.save(); X.globalAlpha *= E.qo(pr(t, ev(25.6) + .3, ev(25.6) + .7)) * (1 - out);
   rr(92, 560, 452, 54, 6, PL.red);
   gl('⚠  CONFIDENTIAL DATA SHARED', { f: 'mono', s: 18, x: 112, y: 587, al: 'l', c: PL.ink, tr: 2 });
@@ -319,15 +328,15 @@ S(ev(28.867), 'into the machine', (u) => {
   glow(cx, cy, 120 + 30 * Math.sin(t * 6), 120 + 30 * Math.sin(t * 6), '#7dffa0', .5 * clamp(u));
   circ(cx, cy, 6 + 4 * Math.sin(t * 8), '#eafff0');
   gl('YOUR DATA → THIRD-PARTY SERVERS', { f: 'mono', s: 14, x: cx, y: 620, c: '#59e08a', tr: 4, a: E.qo(pr(t, T0 + .6, T0 + 1.2)) * (1 - zin) });
-  if (zin > 0) { post.zoomblur(.25 * zin, cx, cy); rect(-10, -10, SW + 20, SH + 20, '#c9ffd8', E.i3(pr(t, T1 - .15, T1)) * .9); }
+  if (zin > 0) { post.zoomblur(.25 * zin, cx, cy); const g2 = E.i3(pr(t, T1 - .3, T1)); if (g2 > 0) circ(cx, cy, g2 * 820, PL.g); }
   hud(t);
 }, { push: 0, punch: false, nocut: true });
 
 S(ev(33.3), 'whatever', (u) => {
   const t = ev(33.3) + u;
   inkBg(t, { gc: '#0e6a40' });
-  const fl = 1 - pr(t, ev(33.3), ev(33.3) + .3);
-  const T = ev(33.3);
+  const fl = 0;
+  const T = ev(33.3), cz = E.io(pr(t, T, T + .55));
   const ex = E.i3(pr(t, ev(38.5) - .3, ev(38.5)));
   X.save(); X.translate(-ex * 300, 0); X.globalAlpha = 1 - ex;
   riseL('AI TOOLS PROCESS', { f: 'fx9', s: 64, x: 92, y: 170, al: 'l', c: PL.cream, tr: -1.5 }, t, T, .02, .45);
@@ -340,8 +349,8 @@ S(ev(33.3), 'whatever', (u) => {
   rr(92, 560, 6, 34, 3, PL.g);
   wseq(WT, t, 116, 578, { f: 'mono', s: 22, c: '#bcd6d2', du: .3, pad: 10 });
   X.restore();
+  if (cz < 1) { X.save(); X.beginPath(); X.rect(-300, -300, SW + 600, SH + 600); X.arc(640, 330, cz * 900 + .1, 0, 7); X.fillStyle = PL.g; X.fill('evenodd'); X.restore(); }
   if (ex > 0) post.hblur(220 * Math.sin(ex * Math.PI * .7));
-  if (fl > 0) rect(-10, -10, SW + 20, SH + 20, '#c9ffd8', fl * .9);
   hud(t);
 }, { push: 0, punch: false, nocut: true, cam: (u) => ({ z: lerp(1.08, 1, E.expo(u / .6)) + .02 * pr(u, .6, 4.1) }) });
 
@@ -350,7 +359,7 @@ S(ev(38.5), 'may be…', (u) => {
   const t = ev(38.5) + u;
   inkBg(t, { scroll: t * 40 });
   const ex = E.i3(pr(t, ev(47.8) - .35, ev(47.8)));
-  X.save(); X.translate(-ex * 1400, 0);
+  X.save(); X.translate(0, 380); X.scale(1 + ex * .15, Math.max(.001, 1 - ex)); X.translate(0, -380);
   gl('YOUR INPUT MAY BE…', { f: 'mono', s: 14, x: 92, y: 120, al: 'l', c: PL.g, tr: 4, a: E.qo(pr(t, ev(38.5), ev(38.5) + .5)) });
   OUTC.forEach(([n, lab, ic, t0], i) => {
     const q = E.expo((t - t0) / .6);
@@ -381,17 +390,18 @@ S(ev(38.5), 'may be…', (u) => {
     const k = E.io(pr(t, ev(38.5), ev(38.5) + .45));
     for (let i = 0; i < 3; i++) circ(lerp(806 + i * 14, 100 + i * 14, k), lerp(578, 300, k), lerp(4, 3, k) * (1 - pr(t, ev(38.5) + .35, ev(38.5) + .5)), PL.g);
   }
-  if (ex > 0) post.hblur(300 * Math.sin(ex * Math.PI * .6));
+  if (ex > 0) rr(92, 378, 1096 * ex, 4, 2, PL.g);
   hud(t);
 }, { push: 0, punch: false, nocut: true, cam: (u) => ({ z: 1 + .025 * pr(u, 0, 7.4) }) });
 
-const SL = [['Customer & staff personal data', 'users', ev(49.8)], ['Ghana Card & account numbers', 'idcard', ev(52.9)], ['Passwords & access codes', 'key', ev(55.8)], ['Pricing & contracts', 'cash', ev(58.2)], ['Financial results', 'chart', ev(60.5)], ['Legal matters', 'scale', ev(62.3)], ['Unreleased plans', 'rocket', ev(64.2)]];
+const SL = [['Customer & staff personal data', 'users', ev(49.8)], ['ID & account numbers', 'idcard', ev(52.9)], ['Passwords & access codes', 'key', ev(55.8)], ['Pricing & contracts', 'cash', ev(58.2)], ['Financial results', 'chart', ev(60.5)], ['Legal matters', 'scale', ev(62.3)], ['Unreleased plans', 'rocket', ev(64.2)]];
 S(ev(47.8), 'what counts', (u) => {
   const t = ev(47.8) + u;
   inkBg(t, { gx: 300 });
   const T = ev(47.8), hd = E.io(pr(t, ev(49.8) - .6, ev(49.8) - .1));
   const ex = E.io(pr(t, ev(66.3) - .4, ev(66.3)));
-  const enter = E.expo((t - T) / .5);
+  const enter = E.expo((t - T) / .5), lk = E.io(pr(t, T, T + .5));
+  if (lk < 1) rr(640 - 548 * (1 - lk), 378, 1096 * (1 - lk), 4, 2, PL.g);
   const hs = lerp(96, 30, hd), hx = lerp(640, 92, hd), hy = lerp(330, 92, hd);
   X.save(); X.globalAlpha *= 1 - ex;
   if (hd < 1) {
@@ -432,28 +442,28 @@ function seal(t, x, y, r, q) {
   if (q <= 0) return;
   X.save(); X.translate(x, y); X.scale(lerp(2.2, 1, q), lerp(2.2, 1, q)); X.rotate(-.18 + (1 - q) * .5); X.globalAlpha *= clamp(q * 2);
   circ(0, 0, r, null, PL.g, 4); circ(0, 0, r - 14, null, PL.g, 1.5);
-  const txt = ' DATA PROTECTION ACT · 2012 · GHANA ·';
+  const txt = ' DATA PROTECTION · PRIVACY · LAW ·';
   X.save(); X.rotate(t * .25);
   X.font = FS.mono(15); X.fillStyle = PL.g; X.textAlign = 'center'; X.textBaseline = 'middle';
   [...txt].forEach((c, i) => { X.save(); X.rotate(i / txt.length * 6.2832); X.fillText(c, 0, -r + 28); X.restore(); });
   X.restore();
-  gl('ACT', { f: 'mono', s: 16, x: 0, y: -34, c: PL.g, tr: 4 });
-  gl('843', { f: 'fx9', s: 74, x: 0, y: 14, c: PL.g, tr: -2 });
+  gl('BY', { f: 'mono', s: 16, x: 0, y: -34, c: PL.g, tr: 4 });
+  gl('LAW', { f: 'fx9', s: 62, x: 0, y: 14, c: PL.g, tr: -2 });
   X.restore();
 }
 S(ev(66.3), 'the law', (u) => {
   const t = ev(66.3) + u;
   inkBg(t, { gc: '#0e5a4a', gx: 1000, gy: 300 });
   const ex = E.i3(pr(t, ev(82.1) - .35, ev(82.1)));
-  X.save(); X.translate(0, -ex * 760);
+  X.save(); X.globalAlpha *= 1 - ex;
   const ul = E.io(pr(t, ev(66.3), ev(66.3) + .4));
   rr(lerp(92, 92, ul), 380 - 2, lerp(700, 0, ul), 4, 2, PL.g, null, 2, 1 - ul);
   wseq([['PERSONAL', ev(66.3)], ['DATA', ev(66.95)], ['IS', ev(67.35)]], t, 92, 200, { f: 'fx9', s: 96, c: PL.cream, tr: -2.5, du: .4 });
   wseq([['PROTECTED', ev(67.55), PL.g], ['\n'], ['BY', ev(67.95), PL.g], ['LAW.', ev(68.15), PL.g]], t, 92, 310, { f: 'fx9', s: 96, c: PL.g, tr: -2.5, du: .4, lh: 110 });
-  wseq([['Ghana’s', ev(68.75)], ['Data', ev(69.35)], ['Protection', ev(70.15)], ['Act,', ev(70.9)], ['2012', ev(71.75)], ['(Act', ev(73.45), PL.cream], ['843)', ev(74.15), PL.cream]], t, 96, 500, { f: 'mono', s: 25, c: '#9fc4bf', du: .3, pad: 10 });
+  wseq([['Data', ev(68.75)], ['protection', ev(69.35)], ['laws', ev(70.15)], ['apply', ev(70.9)], ['to', ev(71.75)], ['every', ev(73.45), PL.cream], ['leak.', ev(74.15), PL.cream]], t, 96, 500, { f: 'mono', s: 25, c: '#9fc4bf', du: .3, pad: 10 });
   const sq = E.spr(pr(t, ev(73.45), ev(73.45) + .55));
   if (sq > 0 && sq < 1.2 && t < ev(73.45) + .3) { for (let i = 0; i < 16; i++) { const R2 = rng(i + 9), an = R2() * 6.28, d = 150 + R2() * 90 * E.qo(pr(t, ev(73.45) + .1, ev(73.45) + .3)); circ(1110 + Math.cos(an) * d, 330 + Math.sin(an) * d, 2 + R2() * 4, PL.g, null, 2, 1 - pr(t, ev(73.45) + .1, ev(73.45) + .4)); } }
-  seal(t, 1110, 330, 125, sq);
+  { X.save(); X.globalAlpha = 1; const zz = 1 + 13 * ex * ex; X.translate(lerp(1110, 640, ex), 330); X.scale(zz, zz); seal(t, 0, 0, 125, sq); X.restore(); }
   const C2 = [['REGULATORY TROUBLE', ev(78.1), -2.5, 560, -1], ['LOST TRUST', ev(79.2), 2, 640, 1]];
   C2.forEach(([w, t0, rot, y, dir]) => {
     const q = E.expo((t - t0) / .4); if (q <= 0) return;
@@ -468,7 +478,7 @@ S(ev(66.3), 'the law', (u) => {
     }, dir * -(1 - q) * 400);
   });
   X.restore();
-  if (ex > 0) post.vblur(260 * Math.sin(ex * Math.PI * .6));
+  if (ex > 0) post.zoomblur(.18 * ex, 640, 330);
   hud(t);
 }, { push: 0, punch: false, nocut: true, cam: (u) => ({ z: 1 + .025 * pr(u, 0, 12.6) }) });
 
@@ -505,7 +515,7 @@ S(ev(82.1), 'the cost', (u) => {
   }
   const hx = 1 - E.i3(pr(t, ev(85.8) - .45, ev(85.8)));
   X.save(); X.translate(0, en * 700 - (1 - hx) * 300); X.globalAlpha *= hx;
-  const st = 'IBM · COST OF A DATA BREACH REPORT · 2026', n = Math.floor(clamp((t - T - .1) / .9) * st.length);
+  const st = 'THE COST OF ONE LEAK', n = Math.floor(clamp((t - T - .1) / .9) * st.length);
   gl(st.slice(0, n) + (n < st.length ? '_' : ''), { f: 'mono', s: 16, x: 92, y: 210, al: 'l', c: PL.amber, tr: 3 });
   riseL('COST OF A', { f: 'fx9', s: 120, x: 92, y: 330, al: 'l', c: PL.cream, tr: -3 }, t, ev(83.6), .03, .5);
   riseL('DATA BREACH', { f: 'fx9', s: 120, x: 92, y: 465, al: 'l', c: PL.g, tr: -3 }, t, ev(83.6) + .2, .03, .5);
@@ -514,15 +524,19 @@ S(ev(82.1), 'the cost', (u) => {
   if (np > 0) {
     const cq = pr(t, ev(85.8), ev(93.0)), v = Math.min(4.99, 4.99 * (E.qo(cq) * .6 + cq * .4));
     const land = t > ev(93.0) ? 1 + .05 * (1 - E.qo(pr(t, ev(93.0), ev(93.0) + .5))) : 1;
-    X.save(); X.translate(640, 330 + (1 - np) * 500); X.scale(land, land);
+    const cxs = E.i3(pr(t, ev(95.7) - .35, ev(95.7)));
+    X.save(); X.translate(640, 330 + (1 - np) * 500); X.scale(land * (1 + cxs * .3), land * Math.max(.02, 1 - cxs));
     if (t > ev(92.9)) glow(0, 0, 560, 200, PL.g, .3 * (1 - pr(t, ev(93.0), ev(95)) * .6));
     bigNum(v, 0, 0, 300, PL.g);
     X.restore();
-    wseq([['RECORD', ev(86.0), PL.cream], ['GLOBAL', ev(86.25)], ['AVERAGE', ev(86.5)], ['COST', ev(87.3)], ['OF', ev(87.5)], ['A', ev(87.6)], ['DATA', ev(87.75)], ['BREACH', ev(88.0)]], t, 640 - txW('RECORD GLOBAL AVERAGE COST OF A DATA BREACH', 'fx8', 30, 1) / 2, 520, { f: 'fx8', s: 30, c: '#bcd6d2', tr: 1, du: .35 });
-    gl('SOURCE: IBM COST OF A DATA BREACH REPORT 2026', { f: 'mono', s: 11, x: 640, y: 590, c: PL.mute, tr: 2, a: E.qo(pr(t, ev(88.5), ev(89.5))) });
+    if (cxs > 0) rr(-470 * 1.0 + 640, 328, 940, 4, 2, PL.g, null, 2, cxs);
+    X.save(); X.globalAlpha *= 1 - cxs;
+    wseq([['ONE', ev(86.0), PL.cream], ['LEAK', ev(86.25)], ['CAN', ev(86.5)], ['COST', ev(87.3)], ['YOU', ev(87.5)], ['MILLIONS', ev(87.6)]], t, 640 - txW('RECORD GLOBAL AVERAGE COST OF A DATA BREACH', 'fx8', 30, 1) / 2, 520, { f: 'fx8', s: 30, c: '#bcd6d2', tr: 1, du: .35 });
+    if (0) gl('', { f: 'mono', s: 11, x: 640, y: 590, c: PL.mute, tr: 2, a: E.qo(pr(t, ev(88.5), ev(89.5))) });
+    X.restore();
   }
   const cx2 = E.i3(pr(t, ev(95.7) - .35, ev(95.7)));
-  if (cx2 > 0) { post.zoomblur(.3 * cx2, 640, 330); rect(-10, -10, SW + 20, SH + 20, '#041416', cx2 * .85); }
+  if (cx2 > 0) post.zoomblur(.12 * cx2, 640, 330);
   hud(t);
 }, { push: 0, punch: false, nocut: true, cam: (u) => ({ z: 1 + .03 * E.io(pr(u, 3, 10.8)) }) });
 
@@ -556,13 +570,15 @@ S(ev(95.7), 'the rules', (u) => {
   X.save(); X.translate(0, (1 - ent) * 300); X.globalAlpha *= clamp(ent * 2);
   ruleRail(t);
   X.restore();
+  const lm = E.io(pr(t, ev(95.7), ev(95.7) + .5)), la = 1 - pr(t, ev(95.7) + .4, ev(95.7) + .7);
+  if (la > 0) { X.save(); X.translate(lerp(640, 440.75, lm), lerp(330, 360, lm)); X.rotate(lm * Math.PI / 2); const Lw = lerp(940, 420, lm); rr(-Lw / 2, -2, Lw, 4, 2, PL.g, null, 2, la); X.restore(); }
   panel(t, ev(95.7), ev(102.9), () => {
     wseq([['USE', ev(95.7)], ['ONLY', ev(96.1)], ['\n'], ['APPROVED', ev(96.35), PL.g], ['\n'], ['AI', ev(96.45)], ['TOOLS', ev(96.6)]], t, RX, 205, { f: 'fx9', s: 96, c: PL.cream, lh: 104, tr: -2.5, du: .4 });
     const ck = E.spr(pr(t, ev(96.6), ev(96.6) + .5));
     if (ck > 0) { const x = RX + txW('APPROVED', 'fx9', 96, -2.5) + 60; X.save(); X.translate(x, 309); X.scale(ck, ck); circ(0, 0, 36, PL.g); X.beginPath(); X.moveTo(-15, 1); X.lineTo(-4, 12); X.lineTo(16, -10); X.lineWidth = 7; X.lineCap = 'round'; X.lineJoin = 'round'; X.strokeStyle = PL.ink; X.setLineDash([60 * E.io(pr(t, ev(96.7), ev(96.7) + .35)), 60]); X.stroke(); X.restore(); }
     wseq([['for', ev(98.85)], ['the', ev(99.05)], ['kind', ev(99.25)], ['of', ev(99.45)], ['data', ev(99.65), PL.g], ['you’re', ev(100.1)], ['working', ev(100.35)], ['with.', ev(100.85)]], t, RX + 4, 540, { f: 'fx6', s: 30, c: '#bcd6d2', du: .35, pad: 12 });
   });
-  const FL = [['PARTNER NAMES', ev(104.55)], ['STAFF NAMES', ev(104.95)], ['PRICING FIGURES', ev(105.55)], ['GHANA CARD NO.', ev(106.75)]];
+  const FL = [['PARTNER NAMES', ev(104.55)], ['STAFF NAMES', ev(104.95)], ['PRICING FIGURES', ev(105.55)], ['ID NUMBERS', ev(106.75)]];
   panel(t, ev(102.9), ev(110.0), () => {
     wseq([['SHARE', ev(102.95)], ['THE', ev(103.05)], ['\n'], ['MINIMUM.', ev(103.15), PL.g]], t, RX, 205, { f: 'fx9', s: 96, c: PL.cream, lh: 104, tr: -2.5, du: .4 });
     FL.forEach(([w, t0], i) => {
@@ -621,7 +637,7 @@ S(ev(95.7), 'the rules', (u) => {
     duo('c6', r.x, r.y, r.w, r.h, { r: lerp(34, 0, fv), z: 1.06 + .04 * pr(t, 103.6, 106.4) });
   }
   const gq = E.i3(pr(t, 106.0, 106.4));
-  if (gq > 0) { X.save(); X.beginPath(); X.rect(-200, lerp(SH + 200, -200, gq), SW + 400, SH + 600); X.fillStyle = PL.g; X.fill(); X.restore(); }
+  if (gq > 0) { X.save(); X.beginPath(); X.arc(640, 360, gq * 800 + 1, 0, 7); X.fillStyle = PL.g; X.fill(); X.restore(); }
   hud(t);
 }, { push: 0, punch: false, nocut: true, cam: (u) => ({ z: 1 + .015 * Math.sin(u * .4) }) });
 
@@ -651,16 +667,16 @@ S(106.40, 'remember', (u) => {
   hud(t, { dark: true });
 }, { push: 0, punch: false, nocut: true, cam: (u) => ({ z: 1 + .03 * pr(u, 0, 7.2) }) });
 
-S(113.60, 'nimdio', (u) => {
+S(113.60, 'usman haider', (u) => {
   const t = 113.6 + u;
   inkBg(t, { gx: 640, gy: 260, gc: '#0f5a52' });
   const pq = E.spr(pr(t, 113.65, 114.3));
   if (pq > 0) {
     for (let i = 0; i < 2; i++) { const ph = pr(t, 113.8 + i * .25, 114.9 + i * .25); if (ph > 0 && ph < 1) circ(640, 252, 60 + ph * 150, null, PL.g, 2, (1 - ph) * .6); }
-    parrot(640, 252, 58 * pq, { rot: (1 - pq) * -.6, blink: t > 115.6 && t < 115.72 ? .15 : 1, look: Math.sin(Math.max(0, t - 114.5) * 1.3) * .6 });
+    X.save(); X.translate(640, 252); X.rotate((1 - pq) * -.6); umark(0, 0, 58 * pq, 1); X.restore();
   }
-  riseL('nimdio', { f: 'fx8', s: 96, x: 640, y: 378, al: 'c', c: PL.cream, tr: -1 }, t, 113.95, .05, .55);
-  wseq([['Where', 114.6], ['intelligence', 114.7], ['takes', 114.8], ['flight', 114.9]], t, 640 - txW('Where intelligence takes flight', 'fx5', 26, 0) / 2, 446, { f: 'fx5', s: 26, c: '#cfe0de', du: .35, pad: 10 });
+  riseL('Usman Haider', { f: 'fx8', s: 86, x: 640, y: 378, al: 'c', c: PL.cream, tr: -1 }, t, 113.95, .05, .55);
+  wseq([['Motion', 114.6], ['built', 114.7], ['in', 114.8], ['code.', 114.9]], t, 640 - txW('Motion built in code.', 'fx5', 26, 0) / 2, 446, { f: 'fx5', s: 26, c: '#cfe0de', du: .35, pad: 10 });
   const bq = E.io(pr(t, 115.0, 115.6));
   if (bq > 0) {
     X.save(); X.beginPath(); X.roundRect(640 - 210, 520 - 25, 420, 50, 25); X.setLineDash([920 * bq, 920]); X.lineWidth = 2.2; X.strokeStyle = PL.g; X.stroke(); X.restore();
@@ -669,3 +685,98 @@ S(113.60, 'nimdio', (u) => {
   const fo = pr(t, 116.4, 117.1);
   if (fo > 0) rect(-10, -10, SW + 20, SH + 20, '#000', E.io(fo));
 }, { push: 0, punch: false, nocut: true, cam: (u) => ({ z: 1.04 - .04 * E.qo(pr(u, 0, 2)) + .015 * pr(u, 2, 3.5) }) });
+
+const GLITCH = [[18.70, .35, 1], [20.48, .3, .8], [21.45, .14, .55], [22.35, .18, .7], [23.24, .12, .5], [23.79, .12, .5], [24.34, .12, .55], [24.89, .14, .6], [ev(43.5), .3, .8], [ev(78.1), .2, .7], [ev(79.2), .2, .7], [ev(113.85), .4, .5], [ev(115.95), .2, .5]];
+const IMPACT = [[1.06, .6], [ev(16.5), .5], [ev(17.95), .4], [ev(19.0), .4], [18.74, 1], [20.5, .4], [ev(33.3) + .3, .8], [ev(38.5) + .2, .4], [ev(40.9) + .2, .4], [ev(43.5) + .2, .6], [ev(47.8) + .2, .5], [ev(67.55), .4], [ev(73.45), 1], [ev(78.1) + .1, .7], [ev(79.2) + .1, .7], [ev(82.1) + .2, .6], [ev(93.0), .9], [ev(95.7) + .3, .4], [ev(102.9) + .2, .4], [ev(115.2) + .1, .4], [ev(124.9) + .2, .4], [ev(127.6), .5], [112.1, .7]];
+function glitchAt(t) {
+  for (const [t0, d, a] of GLITCH) {
+    const p = pr(t, t0, t0 + d); if (p <= 0 || p >= 1) continue;
+    const f = Math.floor(t * FPS), amp = a * (1 - p * .6);
+    if (f % 3 === 2) continue;
+    post.slices(f * 7 + 3, 4 + (f % 4), 70 * amp); post.rgb(7 * amp);
+  }
+}
+function shakeAt(t) {
+  let x = 0, y = 0, z = 0;
+  for (const [t0, a] of IMPACT) {
+    const p = pr(t, t0, t0 + .45); if (p <= 0 || p >= 1) continue;
+    const d = Math.pow(1 - p, 2.2) * a;
+    x += Math.sin(t * 93 + t0) * 11 * d; y += Math.cos(t * 71 + t0 * 2) * 8 * d; z += .035 * d;
+  }
+  return { x, y, z };
+}
+SHOTS.forEach(sh => {
+  const f = sh.fn, cm = sh.cam;
+  sh.fn = (u, d) => { f(u, d); glitchAt(sh.t + u); };
+  sh.cam = (u, d) => { const c = cm ? cm(u, d) : {}, k = shakeAt(sh.t + u); return { z: (c.z ?? 1) * (1 + k.z), x: (c.x || 0) + k.x, y: (c.y || 0) + k.y, r: c.r || 0 }; };
+});
+const SFX = [];
+[[1.0, 1], [1.04, .8], [9.8, 1], [9.84, .8], [12.05, 1], [12.09, .8], [112.05, 1], [112.09, .8]].forEach(([t, g]) => SFX.push([t, 'key', g]));
+for (let t = 1.55; t < 2.25; t += .055) SFX.push([t, 'type', .35]);
+for (let t = ev(82.1) + .1; t < ev(82.1) + 1.0; t += .045) SFX.push([t, 'type', .3]);
+[3.45, 4.6, 11.2, 20.45, 22.74, ev(33.3) - .1, 30.5, 37.9, 39.3, 52.65, 65.33, 76.2, ev(102.9) - .1, ev(110) - .1, ev(115.2) - .1, ev(124.9) - .1, 103.3, 106.0, 113.2].forEach(t => SFX.push([t, 'whoosh', .7]));
+SFX.push([24.4, 'riser', .6, 2.2]);
+IMPACT.forEach(([t, a]) => SFX.push([t, 'impact', a]));
+GLITCH.forEach(([t, d, a]) => SFX.push([t, 'glitch', a * .6, d]));
+SL.forEach(r => SFX.push([r[2], 'tick', .6]));
+SFX.push([ev(85.8), 'roll', .45, ev(93.0) - ev(85.8)]);
+[[ev(21.3) - .05, .6], [ev(96.6), .7], [ev(116.7) + .35, .4], [ev(117.3) + .35, .4], [ev(118.9) + .35, .4], [ev(115.95) + .35, .4]].forEach(([t, g]) => SFX.push([t, 'pop', g]));
+SFX.push([113.7, 'chime', .6]);
+SFX.sort((a, b) => a[0] - b[0]);
+
+const REEL_END = 43.0;
+const WARP = [
+  [[0, .2], [3.54, 4.0]], [[3.54, 4.0], [5.25, 6.5]], [[5.25, 13.3], [7.66, 16.6]], [[7.66, 8.0], [8.72, 9.5]],
+  [[8.72, 11.2], [10.48, 13.0]], [[10.48, 16.8], [13.05, 18.95]], [[13.05, 20.5], [15.08, 23.4]],
+  [[15.08, 23.4], [16.0, 26.7], [17.22, 28.4]], [[17.22, 30.6], [18.49, 33.6], [19.69, 35.6], [21.86, 38.3]],
+  [[21.86, 40.0], [22.7, 42.3]], [[22.7, 44.8], [23.45, 46.6]], [[23.45, 47.0], [24.15, 48.4]], [[24.15, 51.9], [25.0, 53.0]],
+  [[25.0, 38.6], [26.42, 40.0]], [[26.42, 62.3], [28.5, 65.6]], [[28.5, 68.8], [30.01, 74.6]], [[30.01, 76.4], [31.02, 77.2]],
+  [[31.02, 77.2], [32.34, 79.0]], [[32.34, 85.4], [33.34, 87.6]], [[33.34, 92.4], [36.11, 96.2]], [[36.11, 100.3], [37.25, 101.4]],
+  [[37.25, 101.4], [38.61, 103.55]], [[38.61, 111.7], [39.84, 113.55]], [[39.84, 113.6], [REEL_END, 116.76]],
+];
+function warpSeg(t) { for (const s of WARP) if (t < s[s.length - 1][0]) return s; return WARP[WARP.length - 1]; }
+function warpT(t) {
+  const s = warpSeg(t);
+  if (t <= s[0][0]) return s[0][1];
+  for (let i = 1; i < s.length; i++) if (t <= s[i][0]) return s[i - 1][1] + (s[i][1] - s[i - 1][1]) * (t - s[i - 1][0]) / (s[i][0] - s[i - 1][0]);
+  return s[s.length - 1][1];
+}
+function warpRate(t) { const d = 1 / 120; return Math.max(.1, (warpT(t + d) - warpT(t - d)) / (2 * d)); }
+const JUMPS = WARP.slice(1).filter((s, i) => Math.abs(s[0][1] - WARP[i][WARP[i].length - 1][1]) > .05).map(s => s[0][0]);
+const NGL = JUMPS.map(t => [t - .03, .14, .65]);
+const NHIT = [[3.54, .7], [12.26, .6], [15.04, .8], [27.04, .9], [30.04, .8], [37.25, .6], [39.04, .7]];
+let NEWT = 0;
+const _renderScreen = renderScreen, _syncClips = syncClips, _glitchAt = glitchAt, _shakeAt = shakeAt;
+renderScreen = (t, N, sh) => { NEWT = t; return _renderScreen(warpT(t), N, sh); };
+syncClips = (t, t1 = t) => _syncClips(warpT(t), warpT(t1));
+glitchAt = t => {
+  _glitchAt(t);
+  for (const [t0, d, a] of NGL) {
+    const p = pr(NEWT, t0, t0 + d); if (p <= 0 || p >= 1) continue;
+    const f = Math.floor(NEWT * FPS), amp = a * (1 - p * .5);
+    post.slices(f * 11 + 5, 5 + (f % 3), 80 * amp); post.rgb(8 * amp);
+  }
+};
+shakeAt = t => {
+  const k = _shakeAt(t);
+  for (const [t0, a] of NHIT) {
+    const p = pr(NEWT, t0, t0 + .45); if (p <= 0 || p >= 1) continue;
+    const d = Math.pow(1 - p, 2.2) * a;
+    k.x += Math.sin(NEWT * 93 + t0) * 11 * d; k.y += Math.cos(NEWT * 71 + t0 * 2) * 8 * d; k.z += .035 * d;
+  }
+  return k;
+};
+{
+  const old = SFX.splice(0, SFX.length), out = [];
+  for (const c of old) {
+    for (const s of WARP) {
+      for (let i = 1; i < s.length; i++) {
+        const [n0, o0] = s[i - 1], [n1, o1] = s[i];
+        if (c[0] >= o0 && c[0] < o1) out.push([n0 + (c[0] - o0) * (n1 - n0) / (o1 - o0), c[1], c[2] * .7, c[3] ? c[3] * (n1 - n0) / (o1 - o0) : c[3]]);
+      }
+    }
+  }
+  JUMPS.forEach(t => out.push([t - .08, 'whoosh', .45]));
+  [[12.26, .6], [37.25, .55]].forEach(([t, a]) => out.push([t, 'impact', a]));
+  out.sort((a, b) => a[0] - b[0]).forEach(c => SFX.push(c));
+}
