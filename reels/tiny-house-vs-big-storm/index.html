@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tiny House vs Big Storm</title>
 <style>
   :root { color-scheme: dark; }
@@ -27,6 +28,8 @@
   #marks { position: absolute; inset: -4px 0 auto 0; height: 6px; pointer-events: none; }
   #marks i { position: absolute; top: 0; width: 1px; height: 6px; background: #4a4a58; }
   .hint { color: #6e6e7a; font-size: 12px; }
+  #view { cursor: pointer; }
+  @media (max-width: 800px) { body { grid-template-columns: 1fr; height: 100dvh; } #side, .hint { display: none; } #stage { padding: 6px; } }
   #loading { position: fixed; inset: 0; display: grid; place-items: center; background: #0b0b0e; font-size: 15px; z-index: 9; }
 </style>
 </head>

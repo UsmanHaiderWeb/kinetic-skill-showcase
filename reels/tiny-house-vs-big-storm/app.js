@@ -134,6 +134,7 @@
     else { audio.pause(); btnPlay.textContent = '▶ Play'; draw(); }
   }
   btnPlay.onclick = toggle;
+  view.onclick = toggle;
   scrub.oninput = () => seek(+scrub.value);
   selView.onchange = () => { mode = selView.value; fit(); };
   selQ.onchange = applyQuality;
