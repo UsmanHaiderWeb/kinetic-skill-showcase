@@ -23,5 +23,7 @@ addEventListener('resize', size); size();
 const $ = s => document.querySelector(s), sync = () => { $('#spin').setAttribute('aria-pressed', ctl.autoRotate); };
 $('#spin').onclick = () => { ctl.autoRotate = !ctl.autoRotate; locked = false; sync(); };
 $('#view').onclick = () => { ctl.autoRotate = false; ref(); ctl.target.copy(TG); locked = true; sync(); };
-document.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { M.body.color.set(b.dataset.c); M.recess.color.set(b.dataset.c).multiplyScalar(.6); M.groove.color.set(b.dataset.c).multiplyScalar(.22); document.querySelectorAll('[data-c]').forEach(o => o.setAttribute('aria-pressed', o === b)); });
+const paint = (c, b) => { M.body.color.set(c); M.recess.color.set(c).multiplyScalar(.6); M.groove.color.set(c).multiplyScalar(.22); document.querySelectorAll('[data-c]').forEach(o => o.setAttribute('aria-pressed', o === b)); $('#pick').toggleAttribute('data-on', !b); };
+document.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { paint(b.dataset.c, b); $('#any').value = b.dataset.c; });
+$('#any').oninput = e => { $('#pick').style.setProperty('--c', e.target.value); paint(e.target.value); };
 const tick = () => { if (!locked) ctl.update(); r.render(scene, cam); }; if (q.has('shot')) { document.body.classList.add('shot'); tick(); window.__ready = 1; } else r.setAnimationLoop(tick);
