@@ -1,0 +1,42 @@
+import * as T from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { build, COLORS } from './model.js';
+import { studio } from './kit.js';
+import { bakeLight } from './bakelight.js';
+const q = new URLSearchParams(location.search), shot = q.has('shot'), BG = '#ffffff', UNIT = .001, $ = s => document.querySelector(s);
+const r = new T.WebGLRenderer({ antialias: true, stencil: true, alpha: true, preserveDrawingBuffer: shot }); r.setPixelRatio(shot ? 1 : Math.min(devicePixelRatio, 1.75)); r.shadowMap.enabled = true; r.shadowMap.type = T.PCFSoftShadowMap; r.toneMapping = T.CustomToneMapping;
+T.ShaderChunk.tonemapping_pars_fragment = T.ShaderChunk.tonemapping_pars_fragment.replace('vec3 CustomToneMapping( vec3 color ) { return color; }', 'vec3 CustomToneMapping( vec3 color ) { color *= toneMappingExposure; vec3 h = .55 + .45 * ( 1. - exp( - ( color - .55 ) / .45 ) ); return mix( color, h, step( .55, color ) ); }');
+T.ShaderChunk.lights_physical_pars_fragment = T.ShaderChunk.lights_physical_pars_fragment.replace(/(clearcoatSpecularDirect|reflectedLight\.directSpecular) \+= irradiance/g, '$1 += 0. * irradiance').replace('clearcoatSpecularDirect += ccIrradiance', 'clearcoatSpecularDirect += 0. * ccIrradiance');
+document.body.prepend(r.domElement); r.domElement.addEventListener('webglcontextrestored', () => location.reload());
+const scene = new T.Scene(); scene.background = new T.Color(BG); scene.environment = studio(r, [[0, 10, 1, 12, 10, 2.6], [0, -10, .01, 22, 22, 1.15], ...[[-60, 9, 2.1], [0, 9, 1.9], [60, 9, 2.1], [122, 2, 2.9], [-122, 2, 2.9], [180, 6, 1.2]].map(([a, w, v]) => [10 * Math.sin(a / 57.3), -.5, 10 * Math.cos(a / 57.3), w, 24, v])], 1.25); scene.environmentIntensity = .67;
+const { root, M, paint, stage, turn, showBrand } = build(), bb = new T.Box3().setFromObject(root), S = bb.getSize(new T.Vector3()), C = bb.getCenter(new T.Vector3()), R = S.length() / 2;
+root.traverse(o => { if (o.isMesh) { o.castShadow = !o.material.transparent; o.receiveShadow = true; } });
+const light = async (f, flat) => { const { w, h, v } = await (await fetch(f)).json(), K = 6, W = w * K, H = h * K, d = new Float32Array(W * H * 4), ss = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); }, at = (x, y) => v[Math.max(0, Math.min(h - 1, y)) * w + (x + w) % w];
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const fx = (x + .5) / K - .5, fy = (y + .5) / K - .5, X = Math.floor(fx), Y = Math.floor(fy), a = fx - X, b = fy - Y; let q = (at(X, Y) * (1 - a) + at(X + 1, Y) * a) * (1 - b) + (at(X, Y + 1) * (1 - a) + at(X + 1, Y + 1) * a) * b; const az = Math.abs(((x + .5) / W * 360 - 270 + 540) % 360 - 180), el = (y + .5) / H * 180 - 90, up = ss(flat ? -34 : -19, flat ? -30 : -16, el) * (1 - ss(35, 60, el)), gap = (1 - ss(flat ? 4 : 7, flat ? 5 : 9, az)) + (flat ? 0 : ss(111, 112.5, az) * (1 - ss(117, 119, az))), i = (y * W + x) * 4; if (flat) q = .98 + .75 * ss(100, 104, az) * (1 - ss(150, 160, az)) * up + .16 * ss(20, 60, el) + .06 * ss(10, 60, az); else q += (.72 + .12 * ss(0, 40, az) - q) * (1 - ss(48, 75, az)) * (1 - ss(-19, -16, el)) * .85; q += (.06 - q) * Math.min(1, gap) * up; if (!flat) q *= 1 - .75 * ss(146, 158, az) * ss(-40, -20, el); d[i] = d[i + 1] = d[i + 2] = q; d[i + 3] = 1; }
+  const t = new T.DataTexture(d, W, H, T.RGBAFormat, T.FloatType); t.mapping = T.EquirectangularReflectionMapping; t.magFilter = t.minFilter = T.LinearFilter; t.wrapS = T.RepeatWrapping; t.needsUpdate = true; return new T.PMREMGenerator(r).fromEquirectangular(t).texture; };
+const metal = new Set(), LC = await light('light-chrome.json'), LS = await light('light-chrome.json', true); for (const g of [root, stage]) g.traverse(o => { if (!o.isMesh) return; const e = { chrome: LC, lip: LS, bump: LC, satin: LS, skirt: LS, logo: LS }[o.material.name]; if (e) { o.material.envMap = e; metal.add(o.material); } });
+const follow = () => { const a = Math.atan2(cam.position.x - C.x, cam.position.z - C.z); for (const m of metal) m.envMapRotation.y = m.envMap === LS ? a * .55 : a; scene.environmentRotation.y = a; };
+const blocker = new T.Mesh(new T.PlaneGeometry(R * 12, R * 12).rotateX(-Math.PI / 2)); blocker.position.y = bb.min.y - R * .004;
+const U = bakeLight(r, root, { pad: 1, occluders: [blocker], bounce: .62 }); scene.add(root, stage);
+const floor = new T.Mesh(new T.PlaneGeometry(U.uSz.value.x, U.uSz.value.z).rotateX(-Math.PI / 2), new T.ShaderMaterial({ uniforms: U, transparent: true, depthWrite: false, vertexShader: 'varying vec3 p;varying vec2 u;void main(){u=uv;p=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}', fragmentShader: 'varying vec3 p;varying vec2 u;uniform highp sampler3D uVis;uniform vec3 uMn,uSz;uniform float uK;void main(){vec4 v=vec4(0.);for(int i=0;i<49;i++){float a=float(i)*2.39996,q=sqrt((float(i)+.5)/49.)*.3*uK;v+=texture(uVis,(p+vec3(cos(a)*q,.14*uK,sin(a)*q)-uMn)/uSz);}v/=49.;vec2 e=smoothstep(0.,.18,u)*smoothstep(0.,.18,1.-u);gl_FragColor=vec4(0.,0.,0.,.62*pow(1.-clamp(v.x+2.*v.z,0.,1.),1.35)*e.x*e.y);}' }));
+floor.position.set(U.uMn.value.x + U.uSz.value.x / 2, bb.min.y - R * .002, U.uMn.value.z + U.uSz.value.z / 2); scene.add(floor);
+const key = new T.DirectionalLight('#fff', .6); key.position.copy(C).add(new T.Vector3(-R * 1.2, R * 2.6, R * 2)); key.target.position.copy(C); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.radius = 6; key.shadow.normalBias = R * .008; Object.assign(key.shadow.camera, { left: -R, right: R, top: R, bottom: -R, near: R, far: R * 5.5 }); scene.add(key, key.target); r.shadowMap.autoUpdate = false; r.shadowMap.needsUpdate = true;
+const V = await (await fetch('views.json')).json(), cam = new T.PerspectiveCamera(20, 1, R * .2, R * 60);
+const pose = v => { turn(v.wand || [0, 0, 0]); if (v.cam) { cam.position.set(...v.cam.slice(0, 3)); cam.rotation.set(v.cam[4], v.cam[3], v.cam[5], 'YXZ'); cam.fov = v.cam[6]; } else { cam.position.set(...v.pos); cam.up.set(0, 1, 0); cam.fov = v.fov || 20; cam.lookAt(...v.target); } cam.updateProjectionMatrix(); cam.updateMatrixWorld(); };
+if (shot) {
+  document.body.classList.add('shot');
+  window.__m = { T, UNIT, stage,  V, r, scene, root, cam, paint, showBrand, view(n, mask) { const v = V[n], [w, h] = v.size; r.setSize(w, h); cam.aspect = w / h; pose(v); follow(); floor.visible = !mask; scene.background = mask ? null : new T.Color(v.bg || BG); r.setClearColor(0, 0); r.render(scene, cam); return r.domElement.toDataURL('image/png'); } };
+  window.__ready = 1;
+} else {
+  const main = V[Object.keys(V)[0]], ctl = new OrbitControls(cam, r.domElement); ctl.enableDamping = true; ctl.minDistance = R * 1.6; ctl.maxDistance = R * 40; ctl.maxPolarAngle = Math.PI * .52; ctl.autoRotateSpeed = 1.2;
+  let locked = true, base = 20;
+  const home = () => { pose(main); base = cam.fov; const d = cam.getWorldDirection(new T.Vector3()); ctl.target.copy(cam.position).addScaledVector(d, C.clone().sub(cam.position).dot(d)); size(); locked = true; };
+  const size = () => { const w = innerWidth, h = innerHeight; r.setSize(w, h); cam.aspect = w / h; const t = Math.tan(base * Math.PI / 360) * 1.12; cam.fov = 2 * Math.atan(w >= h ? t : t * h / w) * 180 / Math.PI; cam.setViewOffset(w, h, 0, h * .035, w, h); cam.updateProjectionMatrix(); };
+  const sync = () => $('#spin').setAttribute('aria-pressed', ctl.autoRotate);
+  const tint = (c, b) => { paint(c); document.querySelectorAll('[data-c]').forEach(o => o.setAttribute('aria-pressed', o === b)); $('#pick').toggleAttribute('data-on', !b); };
+  Object.entries(COLORS).forEach(([n, c], i) => { const b = document.createElement('button'); b.dataset.c = c; b.style.setProperty('--c', c); b.setAttribute('aria-label', n); b.setAttribute('aria-pressed', !i); b.onclick = () => { tint(c, b); $('#any').value = c; }; $('#colors').append(b); });
+  $('#any').value = Object.values(COLORS)[0]; $('#any').oninput = e => { $('#pick').style.setProperty('--c', e.target.value); tint(e.target.value); };
+  ctl.addEventListener('start', () => { locked = false; ctl.autoRotate = false; sync(); });
+  $('#spin').onclick = () => { ctl.autoRotate = !ctl.autoRotate; locked = false; sync(); }; $('#view').onclick = () => { ctl.autoRotate = false; home(); sync(); };
+  addEventListener('resize', size); home(); r.setAnimationLoop(() => { if (!locked) ctl.update(); follow(); r.render(scene, cam); }); window.__ready = 1;
+}
