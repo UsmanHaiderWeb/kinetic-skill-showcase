@@ -4,10 +4,11 @@
 
 Live gallery: https://usmanhaiderweb.github.io/kinetic-skill-showcase/
 
-Each folder is a website or video reel rebuilt by an AI agent using the kinetic skill, to show what the skill can do.
+Each folder is a website, video reel or 3D model rebuilt by an AI agent using the kinetic skill, to show what the skill can do.
 
 | Clone | Original | What the skill was given and did |
 |---|---|---|
+| [Console robot (3D model)](models/console-robot/) | Illustration by [THDARK](https://www.artstation.com/thdark), 3D model by [Benavidmark](https://www.artstation.com/artwork/4NBY34) | Given only the artist's published reference images. Camera solved from the picture, parts measured from the pixels, and everything built in code with three.js. Fan recreation, not for sale, no model download. |
 | [Active Theory (creative studio site)](activetheory/) | https://activetheory.net/ | Given only a URL; a side agent rebuilt it in about 1 h 26 min under the made-up name "haider": the site's own WebGL engine read as text and its shaders ported to three.js, home scene, scroll-driven spiral of work cards, tree room, lab, footer, wipe transitions, particles that move away from the cursor. Video textures and card art are generated stand-ins. |
 | [Who Ate the Moon? (kids story, 2:52)](reels/who-ate-the-moon/) | none (original) | An original kids mystery with original characters: a lunar eclipse "bites" the moon and Momo is blamed. Live 2D canvas with a night lighting pass, local AI voices (Kokoro), music composed in code. |
 | [Who Ate the Moon? (kids Short, 0:48)](reels/who-ate-the-moon-short/) | none (original) | A vertical 9:16 kids mystery Short with original characters: something bites the moon and Momo is blamed. Live 2D canvas at 1080x1920, local AI voices (Kokoro), music composed in code. |

@@ -1,0 +1,27 @@
+import * as T from 'three';
+import { OrbitControls } from './vendor/addons/controls/OrbitControls.js';
+import { build } from './model.js';
+import { bakeLight } from './ao.js';
+T.ShaderChunk.tonemapping_pars_fragment = T.ShaderChunk.tonemapping_pars_fragment.replace('vec3 CustomToneMapping( vec3 color ) { return color; }', 'vec3 CustomToneMapping( vec3 color ) { color *= toneMappingExposure; vec3 h = .55 + .45 * ( 1. - exp( - ( color - .55 ) / .45 ) ); return mix( color, h, step( .55, color ) ); }');
+const q = new URLSearchParams(location.search), BG = '#c4c6c3';
+const r = new T.WebGLRenderer({ antialias: true, preserveDrawingBuffer: q.has('shot') }); r.setPixelRatio(q.has('shot') ? 1 : Math.min(devicePixelRatio, 1.75)); r.shadowMap.enabled = true; r.shadowMap.type = T.PCFShadowMap; r.toneMapping = T.CustomToneMapping; r.toneMappingExposure = 1; document.body.prepend(r.domElement);
+r.domElement.addEventListener('webglcontextrestored', () => location.reload());
+const scene = new T.Scene(); scene.background = new T.Color(BG);
+const env = new T.Scene(); env.background = new T.Color(.17, .165, .165);
+const box = (x, y, z, w, h, i, c = '#fff') => { const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ color: new T.Color(c).multiplyScalar(i), side: T.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); env.add(m); };
+box(6, 9, -1, 5, 4, 11, '#fff0dc'); box(-10, 5, 1, 1.6, 8, 5, '#cfe0ff'); box(9, 4, 5, 3, 6, 4, '#fff4e4'); box(-3, 5, 11, 5, 1, 4, '#eaf1ff'); box(-3, 10, -4, 3, 3, 5, '#fff2de');
+{ const f = new T.Mesh(new T.PlaneGeometry(40, 40), new T.MeshBasicMaterial({ color: '#5b3a22' })); f.rotation.x = -Math.PI / 2; f.position.y = -4; env.add(f); }
+const pm = new T.PMREMGenerator(r); scene.environment = pm.fromScene(env, .02).texture; scene.environmentIntensity = .85;
+const { root, M } = build(); bakeLight(r, root); scene.add(root);
+const key = new T.DirectionalLight('#fff0da', 8.4); key.position.set(3.4, 9, 11); key.target.position.set(-.4, .6, 1.8); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.radius = 7; key.shadow.bias = -.0006; key.shadow.normalBias = .025; Object.assign(key.shadow.camera, { left: -5, right: 5, top: 5, bottom: -5, near: 1, far: 24 }); scene.add(key, key.target); r.shadowMap.autoUpdate = false; r.shadowMap.needsUpdate = true;
+const cam = new T.PerspectiveCamera(13.756, 1, 1, 200), RP = [-17.2622, 16.5346, 24.4571], RR = [-.49, -.6419, -.0183], TG = new T.Vector3();
+const ref = () => { cam.position.set(...RP); cam.rotation.set(...RR, 'YXZ'); cam.updateMatrixWorld(); const d = new T.Vector3(); cam.getWorldDirection(d); TG.copy(cam.position).addScaledVector(d, 32.6); };
+const ctl = new OrbitControls(cam, r.domElement); ctl.enableDamping = true; ctl.minDistance = 9; ctl.maxDistance = 65; ctl.maxPolarAngle = Math.PI * .52; ctl.autoRotateSpeed = 1.1;
+ref(); ctl.target.copy(TG); let locked = true; ctl.addEventListener('start', () => { locked = false; ctl.autoRotate = false; sync(); });
+const size = () => { const w = innerWidth, h = innerHeight; r.setSize(w, h); cam.aspect = w / h; cam.fov = w >= h ? (q.has('shot') ? 13.756 : 15.8) : T.MathUtils.radToDeg(2 * Math.atan(Math.tan(T.MathUtils.degToRad(6.9)) * h / w)); if (!q.has('shot')) cam.setViewOffset(w, h, 0, h * .035, w, h); cam.updateProjectionMatrix(); };
+addEventListener('resize', size); size();
+const $ = s => document.querySelector(s), sync = () => { $('#spin').setAttribute('aria-pressed', ctl.autoRotate); };
+$('#spin').onclick = () => { ctl.autoRotate = !ctl.autoRotate; locked = false; sync(); };
+$('#view').onclick = () => { ctl.autoRotate = false; ref(); ctl.target.copy(TG); locked = true; sync(); };
+document.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { M.body.color.set(b.dataset.c); M.recess.color.set(b.dataset.c).multiplyScalar(.6); M.groove.color.set(b.dataset.c).multiplyScalar(.22); document.querySelectorAll('[data-c]').forEach(o => o.setAttribute('aria-pressed', o === b)); });
+const tick = () => { if (!locked) ctl.update(); r.render(scene, cam); }; if (q.has('shot')) { document.body.classList.add('shot'); tick(); window.__ready = 1; } else r.setAnimationLoop(tick);
