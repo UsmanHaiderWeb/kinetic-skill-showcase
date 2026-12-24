@@ -8,6 +8,7 @@ Each folder is a website, video reel or 3D model rebuilt by an AI agent using th
 
 | Clone | Original | What the skill was given and did |
 |---|---|---|
+| [Leather briefcase (interactive 3D model)](models/leather-briefcase/) | [Saddleback Leather](https://saddlebackleather.com) Classic Briefcase | Given only product photos. Leather cut as flat patterns in code and bent into place. Follows the mouse, names parts, opens at the buckle, comes apart, moves in the wind, presses in on click. Unofficial, not for sale, no model download. |
 | [Cordless drill (3D model)](models/cordless-drill/) | [DeWalt](https://www.dewalt.com) DCD800B | Given only product photos. Three cameras solved together, shape measured from the pixels, soft moulded body sculpted in code and drawn with three.js. The left side is mirrored. Unofficial, not for sale, no model download. |
 | [Espresso machine (3D model)](models/espresso-machine/) | [Smeg](https://www.smeg.com) ECF02 | Given only product photos. Six cameras solved together, shape measured from the pixels, studio lighting read back from the chrome, everything built in code with three.js. Unofficial, not for sale, no model download. |
 | [Console robot (3D model)](models/console-robot/) | Illustration by [THDARK](https://www.artstation.com/thdark), 3D model by [Benavidmark](https://www.artstation.com/artwork/4NBY34) | Given only the artist's published reference images. Camera solved from the picture, parts measured from the pixels, and everything built in code with three.js. Fan recreation, not for sale, no model download. |
