@@ -8,6 +8,7 @@ Each folder is a website, video reel or 3D model rebuilt by an AI agent using th
 
 | Clone | Original | What the skill was given and did |
 |---|---|---|
+| [Sport brakes (3D model)](models/sport-brakes/) | Sport Disc Brake Model Kit by [Alex Tsekot](https://www.artstation.com/artwork/gJVX5e) | Given only the artist's published images. Built by a side agent from the written skill alone: cameras solved from the pictures, caliper sculpted in code, disc, hub and studs built to measure with three.js. Fan recreation, not for sale, no model download. |
 | [Leather briefcase (interactive 3D model)](models/leather-briefcase/) | [Saddleback Leather](https://saddlebackleather.com) Classic Briefcase | Given only product photos. Leather cut as flat patterns in code and bent into place. Follows the mouse, names parts, opens at the buckle, comes apart, moves in the wind, presses in on click. Unofficial, not for sale, no model download. |
 | [Cordless drill (3D model)](models/cordless-drill/) | [DeWalt](https://www.dewalt.com) DCD800B | Given only product photos. Three cameras solved together, shape measured from the pixels, soft moulded body sculpted in code and drawn with three.js. The left side is mirrored. Unofficial, not for sale, no model download. |
 | [Espresso machine (3D model)](models/espresso-machine/) | [Smeg](https://www.smeg.com) ECF02 | Given only product photos. Six cameras solved together, shape measured from the pixels, studio lighting read back from the chrome, everything built in code with three.js. Unofficial, not for sale, no model download. |
