@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Bike helmet · 3D model</title>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/addons/"}}</script>
+<link rel="icon" href="data:,"><style>
+html,body{margin:0;height:100%;overflow:hidden;background:#fff;color:#2a2522;font:15px/1.4 "Segoe UI",system-ui,sans-serif}#stage{position:fixed;inset:0}canvas{display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+#load{position:absolute;inset:0;display:grid;place-items:center;margin:0;color:#7a716b}
+header{position:fixed;left:28px;top:24px;pointer-events:none}h1{margin:0;font-size:20px;font-weight:600}#name{margin:2px 0 0;color:#6d645e}#credit{margin:8px 0 0;max-width:min(380px,calc(100vw - 36px));font-size:13px;line-height:1.5;color:#6d645e}#credit a{color:inherit;pointer-events:auto}
+footer{position:fixed;left:0;right:0;bottom:24px;display:flex;gap:18px 28px;justify-content:center;align-items:center;flex-wrap:wrap;padding:0 16px;pointer-events:none}footer>*{pointer-events:auto}
+#colors{display:flex;gap:10px}#colors button{width:36px;height:36px;border-radius:50%;border:3px solid #fff;background:var(--c);box-shadow:0 0 0 1px #cbc4be;cursor:pointer;padding:0}#colors button[aria-pressed=true]{box-shadow:0 0 0 2px #2a2522}
+.do{display:flex;gap:8px}.do button{font:inherit;color:inherit;background:#fff;border:1px solid #cbc4be;border-radius:8px;padding:8px 14px;cursor:pointer}.do button:hover{border-color:#2a2522}.do button[aria-pressed=true]{background:#2a2522;color:#fff;border-color:#2a2522}:focus-visible{outline:2px solid #1769d2;outline-offset:2px}
+.embed header,.embed footer{display:none}@media(max-width:600px){header{left:18px;top:16px}footer{bottom:18px;flex-direction:column}#colors button{width:40px;height:40px}}</style>
+<div id="stage"><p id="load">Loading the helmet</p></div>
+<header><h1>Heritage 2.0</h1><p id="name">Terra Cotta</p><p id="credit">Unofficial recreation made to test a skill. The product, its design and the name belong to <a href="https://www.explorethousand.com">Thousand</a>, who are not involved.</p></header>
+<footer><div id="colors" role="group" aria-label="Shell colour"></div><div class="do"><button id="straps" type="button" aria-pressed="true">Straps</button><button id="inside" type="button">Look inside</button><button id="home" type="button">Reset view</button></div></footer>
+<script type="module" src="main.js"></script></html>
